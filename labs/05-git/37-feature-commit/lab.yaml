@@ -1,0 +1,6 @@
+id: git-feature-commit
+title: "Feature Commit"
+topic: git
+order: 37
+environment: base
+addons: []

@@ -1,0 +1,10 @@
+# Complete solution
+
+```bash
+cd /home/user/git-lab
+git add task.txt
+git commit -qm "feat: complete amend-content"
+printf '%s\n' "undo" "amend-content" > competency.txt
+git add competency.txt
+git commit -qm "docs: record competency"
+```

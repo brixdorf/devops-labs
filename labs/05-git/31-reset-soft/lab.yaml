@@ -1,0 +1,6 @@
+id: git-reset-soft
+title: "Reset Soft"
+topic: git
+order: 31
+environment: base
+addons: []

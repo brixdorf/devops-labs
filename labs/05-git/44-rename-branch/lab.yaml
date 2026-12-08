@@ -1,0 +1,6 @@
+id: git-rename-branch
+title: "Rename Branch"
+topic: git
+order: 44
+environment: base
+addons: []

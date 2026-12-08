@@ -1,0 +1,6 @@
+id: git-empty-directory
+title: "Empty Directory"
+topic: git
+order: 15
+environment: base
+addons: []

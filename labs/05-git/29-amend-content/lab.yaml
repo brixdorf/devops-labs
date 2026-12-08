@@ -1,0 +1,6 @@
+id: git-amend-content
+title: "Amend Content"
+topic: git
+order: 29
+environment: base
+addons: []

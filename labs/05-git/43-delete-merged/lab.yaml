@@ -1,0 +1,6 @@
+id: git-delete-merged
+title: "Delete Merged"
+topic: git
+order: 43
+environment: base
+addons: []

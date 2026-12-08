@@ -1,0 +1,6 @@
+id: git-reset-mixed
+title: "Reset Mixed"
+topic: git
+order: 32
+environment: base
+addons: []

@@ -1,0 +1,6 @@
+id: git-fast-forward
+title: "Fast Forward"
+topic: git
+order: 39
+environment: base
+addons: []

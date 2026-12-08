@@ -1,0 +1,6 @@
+id: git-gitignore
+title: "Gitignore"
+topic: git
+order: 11
+environment: base
+addons: []

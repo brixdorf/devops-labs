@@ -1,0 +1,6 @@
+id: git-show-commit
+title: "Show Commit"
+topic: git
+order: 18
+environment: base
+addons: []

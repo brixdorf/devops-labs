@@ -1,0 +1,6 @@
+id: git-move-file
+title: "Move File"
+topic: git
+order: 14
+environment: base
+addons: []

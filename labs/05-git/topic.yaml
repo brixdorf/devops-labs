@@ -1,4 +1,4 @@
 id: git
 name: "Git and GitHub"
 order: 5
-description: "Branches, history, pushing to a remote, pull requests and merge conflicts."
+description: "Fifty hands-on labs covering Git fundamentals, history, undo, branching, merges, conflicts and recovery workflows for DevOps."

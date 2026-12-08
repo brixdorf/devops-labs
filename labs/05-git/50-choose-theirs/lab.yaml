@@ -1,0 +1,6 @@
+id: git-choose-theirs
+title: "Choose Theirs"
+topic: git
+order: 50
+environment: base
+addons: []

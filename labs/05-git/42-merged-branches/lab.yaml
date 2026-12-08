@@ -1,0 +1,6 @@
+id: git-merged-branches
+title: "Merged Branches"
+topic: git
+order: 42
+environment: base
+addons: []
