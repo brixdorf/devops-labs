@@ -1,0 +1,6 @@
+id: shell-file-validation
+title: "Validate Files and Directories"
+topic: shell-scripting
+order: 11
+environment: base
+addons: []

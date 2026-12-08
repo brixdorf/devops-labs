@@ -1,0 +1,6 @@
+id: networking-health-endpoint
+title: "Test a Health Endpoint"
+topic: networking
+order: 22
+environment: base
+addons: []

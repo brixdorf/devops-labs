@@ -1,0 +1,6 @@
+id: shell-exit-codes
+title: "Return Meaningful Exit Codes"
+topic: shell-scripting
+order: 8
+environment: base
+addons: []

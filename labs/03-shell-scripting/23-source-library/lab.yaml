@@ -1,0 +1,6 @@
+id: shell-source-library
+title: "Source a Shared Library"
+topic: shell-scripting
+order: 23
+environment: base
+addons: []

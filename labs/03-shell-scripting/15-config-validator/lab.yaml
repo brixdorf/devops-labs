@@ -1,0 +1,6 @@
+id: shell-config-validator
+title: "Validate an Environment File"
+topic: shell-scripting
+order: 15
+environment: base
+addons: []

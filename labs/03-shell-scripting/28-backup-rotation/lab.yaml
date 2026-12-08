@@ -1,0 +1,6 @@
+id: shell-backup-rotation
+title: "Rotate Timestamped Backups"
+topic: shell-scripting
+order: 28
+environment: base
+addons: []

@@ -1,0 +1,6 @@
+id: shell-getopts
+title: "Parse Options Safely"
+topic: shell-scripting
+order: 27
+environment: base
+addons: []

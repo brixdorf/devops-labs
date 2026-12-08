@@ -1,0 +1,6 @@
+id: networking-hosts-precedence
+title: "Compare Hosts and DNS"
+topic: networking
+order: 13
+environment: base
+addons: []

@@ -1,0 +1,6 @@
+id: shell-function-status
+title: "Use Function Return Codes"
+topic: shell-scripting
+order: 21
+environment: base
+addons: []

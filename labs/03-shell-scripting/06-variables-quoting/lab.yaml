@@ -1,0 +1,6 @@
+id: shell-variables-quoting
+title: "Handle Variables and Quoting"
+topic: shell-scripting
+order: 6
+environment: base
+addons: []

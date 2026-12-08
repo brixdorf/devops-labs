@@ -1,0 +1,6 @@
+id: shell-string-validation
+title: "Validate String Inputs"
+topic: shell-scripting
+order: 12
+environment: base
+addons: []

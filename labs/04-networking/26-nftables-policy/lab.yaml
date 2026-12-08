@@ -1,0 +1,6 @@
+id: networking-nftables-policy
+title: "Write an nftables Firewall Policy"
+topic: networking
+order: 26
+environment: base
+addons: []

@@ -1,0 +1,6 @@
+id: networking-traffic-capture
+title: "Analyze a Traffic Capture"
+topic: networking
+order: 27
+environment: base
+addons: []

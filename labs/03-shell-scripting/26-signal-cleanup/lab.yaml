@@ -1,0 +1,6 @@
+id: shell-signal-cleanup
+title: "Handle Signals Gracefully"
+topic: shell-scripting
+order: 26
+environment: base
+addons: []

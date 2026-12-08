@@ -1,0 +1,6 @@
+id: shell-numeric-comparison
+title: "Compare Numeric Thresholds"
+topic: shell-scripting
+order: 13
+environment: base
+addons: []

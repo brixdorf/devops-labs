@@ -1,0 +1,6 @@
+id: shell-temporary-cleanup
+title: "Clean Up Temporary Files"
+topic: shell-scripting
+order: 25
+environment: base
+addons: []

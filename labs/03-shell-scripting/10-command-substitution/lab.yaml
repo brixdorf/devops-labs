@@ -1,0 +1,6 @@
+id: shell-command-substitution
+title: "Use Command Substitution"
+topic: shell-scripting
+order: 10
+environment: base
+addons: []

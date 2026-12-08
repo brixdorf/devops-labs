@@ -1,0 +1,6 @@
+id: networking-http-headers
+title: "Inspect HTTP Headers"
+topic: networking
+order: 20
+environment: base
+addons: []

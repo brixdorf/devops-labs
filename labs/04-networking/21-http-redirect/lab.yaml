@@ -1,0 +1,6 @@
+id: networking-http-redirect
+title: "Follow HTTP Redirects"
+topic: networking
+order: 21
+environment: base
+addons: []
