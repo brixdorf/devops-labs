@@ -1,0 +1,6 @@
+id: docker-networking-volumes-create-bridge
+title: "Create a User-Defined Bridge"
+topic: docker-networking-volumes
+order: 5
+environment: docker
+addons: []

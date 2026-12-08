@@ -1,0 +1,6 @@
+id: docker-networking-volumes-host-container-port
+title: "Compare Host and Container Ports"
+topic: docker-networking-volumes
+order: 17
+environment: docker
+addons: []

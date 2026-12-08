@@ -1,0 +1,6 @@
+id: docker-layer-cache
+title: "Use Layer Caching"
+topic: docker
+order: 29
+environment: docker
+addons: []

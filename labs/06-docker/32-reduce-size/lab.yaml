@@ -1,0 +1,6 @@
+id: docker-reduce-size
+title: "Reduce Image Size"
+topic: docker
+order: 32
+environment: docker
+addons: []

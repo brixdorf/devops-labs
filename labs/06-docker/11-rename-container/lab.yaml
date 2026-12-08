@@ -1,0 +1,6 @@
+id: docker-rename-container
+title: "Rename a Container"
+topic: docker
+order: 11
+environment: docker
+addons: []

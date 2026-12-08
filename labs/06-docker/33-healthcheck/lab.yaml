@@ -1,0 +1,6 @@
+id: docker-healthcheck
+title: "Add a HEALTHCHECK"
+topic: docker
+order: 33
+environment: docker
+addons: []

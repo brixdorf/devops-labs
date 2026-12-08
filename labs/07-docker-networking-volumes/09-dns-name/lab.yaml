@@ -1,0 +1,6 @@
+id: docker-networking-volumes-dns-name
+title: "Resolve Containers by Name"
+topic: docker-networking-volumes
+order: 9
+environment: docker
+addons: []

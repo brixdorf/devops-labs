@@ -1,0 +1,6 @@
+id: docker-cmd-entrypoint
+title: "Compare CMD and ENTRYPOINT"
+topic: docker
+order: 24
+environment: docker
+addons: []

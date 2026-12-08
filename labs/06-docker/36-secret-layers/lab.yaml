@@ -1,0 +1,6 @@
+id: docker-secret-layers
+title: "Prevent Secrets in Layers"
+topic: docker
+order: 36
+environment: docker
+addons: []

@@ -1,0 +1,6 @@
+id: docker-expose-ports
+title: "Document Exposed Ports"
+topic: docker
+order: 27
+environment: docker
+addons: []
