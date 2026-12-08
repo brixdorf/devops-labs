@@ -1,0 +1,6 @@
+id: aws-s3-lifecycle
+title: "Create an S3 Lifecycle Policy"
+topic: aws
+order: 16
+environment: base
+addons: [moto]

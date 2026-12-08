@@ -1,0 +1,6 @@
+id: aws-cloudwatch-alarm
+title: "Create a CloudWatch Alarm"
+topic: aws
+order: 35
+environment: base
+addons: [moto]

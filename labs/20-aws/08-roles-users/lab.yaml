@@ -1,0 +1,6 @@
+id: aws-roles-users
+title: "Compare Roles and Users"
+topic: aws
+order: 8
+environment: base
+addons: [moto]

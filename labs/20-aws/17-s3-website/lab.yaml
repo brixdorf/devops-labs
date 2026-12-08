@@ -1,0 +1,6 @@
+id: aws-s3-website
+title: "Configure an S3 Website"
+topic: aws
+order: 17
+environment: base
+addons: [moto]

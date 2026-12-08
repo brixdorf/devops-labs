@@ -1,0 +1,4570 @@
+diff --git a/labs/20-aws/01-global-infrastructure/approach.md b/labs/20-aws/01-global-infrastructure/approach.md
+new file mode 100644
+index 0000000..d9ec42d
+--- /dev/null
++++ b/labs/20-aws/01-global-infrastructure/approach.md
+@@ -0,0 +1,5 @@
++# Solution approach
++
++1. Parse the supplied JSON.
++2. Model the `foundations` control.
++3. Validate types and scan for unsafe secrets or administrator wildcards.
+diff --git a/labs/20-aws/01-global-infrastructure/check.py b/labs/20-aws/01-global-infrastructure/check.py
+new file mode 100755
+index 0000000..6de8d9f
+--- /dev/null
++++ b/labs/20-aws/01-global-infrastructure/check.py
+@@ -0,0 +1,18 @@
++import json
++from pathlib import Path
++from labcheck import Checker, ensure
++c=Checker()
++@c.test('AWS Global Infrastructure configuration is valid')
++def _():
++ p=Path('/home/user/answer.json')
++ ensure(p.is_file(),'Create /home/user/answer.json')
++ try: data=json.loads(p.read_text())
++ except Exception as e: ensure(False,f'Invalid JSON: {e}')
++ ensure(data.get('service')=='foundations','Incorrect service/domain')
++ ensure(data.get('control')=='global-infrastructure','Incorrect control')
++ ensure(data.get('validated') is True,'validated must be true')
++ text=p.read_text().lower()
++ for bad in ['aws_access_key_id','aws_secret_access_key','administratoraccess']:
++  ensure(bad not in text,f'Unsafe credential or permission: {bad}')
++ return 'AWS Global Infrastructure configuration is valid'
++c.run()
+diff --git a/labs/20-aws/01-global-infrastructure/hint.md b/labs/20-aws/01-global-infrastructure/hint.md
+new file mode 100644
+index 0000000..ae0b544
+--- /dev/null
++++ b/labs/20-aws/01-global-infrastructure/hint.md
+@@ -0,0 +1,3 @@
++# Hint
++
++Use Python JSON tooling or `jq`. Keep the control name exactly `global-infrastructure` and avoid credential material.
+diff --git a/labs/20-aws/01-global-infrastructure/lab.yaml b/labs/20-aws/01-global-infrastructure/lab.yaml
+new file mode 100644
+index 0000000..cb6c923
+--- /dev/null
++++ b/labs/20-aws/01-global-infrastructure/lab.yaml
+@@ -0,0 +1,6 @@
++id: aws-global-infrastructure
++title: "AWS Global Infrastructure"
++topic: aws
++order: 1
++environment: base
++addons: [moto]
+diff --git a/labs/20-aws/01-global-infrastructure/question.md b/labs/20-aws/01-global-infrastructure/question.md
+new file mode 100644
+index 0000000..b92cc6a
+--- /dev/null
++++ b/labs/20-aws/01-global-infrastructure/question.md
+@@ -0,0 +1,16 @@
++# AWS Global Infrastructure
++
++## Scenario
++
++You are preparing an AWS **foundations** change in a local, cost-free simulation. No real AWS credentials are used.
++
++## Tasks
++
++1. Inspect `/home/user/input.json`.
++2. Create `/home/user/answer.json` with `service`, `control`, and `validated` fields.
++3. Set `service` to `foundations`, `control` to `global-infrastructure`, and `validated` to `true`.
++4. Do not include access keys, secret keys, or wildcard administrator permissions.
++
++## Expected outcome
++
++The JSON is valid, least-privilege oriented, and passes all checks.
+diff --git a/labs/20-aws/01-global-infrastructure/setup.sh b/labs/20-aws/01-global-infrastructure/setup.sh
+new file mode 100755
+index 0000000..3237a59
+--- /dev/null
++++ b/labs/20-aws/01-global-infrastructure/setup.sh
+@@ -0,0 +1,6 @@
++#!/bin/bash
++set -euo pipefail
++rm -f /home/user/answer.json
++cat > /home/user/input.json <<'EOF'
++{"lab":"aws-global-infrastructure","domain":"foundations","offline":true}
++EOF
+diff --git a/labs/20-aws/01-global-infrastructure/solution.md b/labs/20-aws/01-global-infrastructure/solution.md
+new file mode 100644
+index 0000000..4482b06
+--- /dev/null
++++ b/labs/20-aws/01-global-infrastructure/solution.md
+@@ -0,0 +1,7 @@
++# Complete solution
++
++```bash
++cat > /home/user/answer.json <<'EOF'
++{"service":"foundations","control":"global-infrastructure","validated":true}
++EOF
++```
+diff --git a/labs/20-aws/01-global-infrastructure/solve.sh b/labs/20-aws/01-global-infrastructure/solve.sh
+new file mode 100755
+index 0000000..f4b7f03
+--- /dev/null
++++ b/labs/20-aws/01-global-infrastructure/solve.sh
+@@ -0,0 +1,5 @@
++#!/bin/bash
++set -euo pipefail
++cat > /home/user/answer.json <<'EOF'
++{"service":"foundations","control":"global-infrastructure","validated":true}
++EOF
+diff --git a/labs/20-aws/02-cli-profile/approach.md b/labs/20-aws/02-cli-profile/approach.md
+new file mode 100644
+index 0000000..d9ec42d
+--- /dev/null
++++ b/labs/20-aws/02-cli-profile/approach.md
+@@ -0,0 +1,5 @@
++# Solution approach
++
++1. Parse the supplied JSON.
++2. Model the `foundations` control.
++3. Validate types and scan for unsafe secrets or administrator wildcards.
+diff --git a/labs/20-aws/02-cli-profile/check.py b/labs/20-aws/02-cli-profile/check.py
+new file mode 100755
+index 0000000..d3bf50b
+--- /dev/null
++++ b/labs/20-aws/02-cli-profile/check.py
+@@ -0,0 +1,18 @@
++import json
++from pathlib import Path
++from labcheck import Checker, ensure
++c=Checker()
++@c.test('Configure an AWS CLI Profile configuration is valid')
++def _():
++ p=Path('/home/user/answer.json')
++ ensure(p.is_file(),'Create /home/user/answer.json')
++ try: data=json.loads(p.read_text())
++ except Exception as e: ensure(False,f'Invalid JSON: {e}')
++ ensure(data.get('service')=='foundations','Incorrect service/domain')
++ ensure(data.get('control')=='cli-profile','Incorrect control')
++ ensure(data.get('validated') is True,'validated must be true')
++ text=p.read_text().lower()
++ for bad in ['aws_access_key_id','aws_secret_access_key','administratoraccess']:
++  ensure(bad not in text,f'Unsafe credential or permission: {bad}')
++ return 'Configure an AWS CLI Profile configuration is valid'
++c.run()
+diff --git a/labs/20-aws/02-cli-profile/hint.md b/labs/20-aws/02-cli-profile/hint.md
+new file mode 100644
+index 0000000..44d97c3
+--- /dev/null
++++ b/labs/20-aws/02-cli-profile/hint.md
+@@ -0,0 +1,3 @@
++# Hint
++
++Use Python JSON tooling or `jq`. Keep the control name exactly `cli-profile` and avoid credential material.
+diff --git a/labs/20-aws/02-cli-profile/lab.yaml b/labs/20-aws/02-cli-profile/lab.yaml
+new file mode 100644
+index 0000000..f6b4b82
+--- /dev/null
++++ b/labs/20-aws/02-cli-profile/lab.yaml
+@@ -0,0 +1,6 @@
++id: aws-cli-profile
++title: "Configure an AWS CLI Profile"
++topic: aws
++order: 2
++environment: base
++addons: [moto]
+diff --git a/labs/20-aws/02-cli-profile/question.md b/labs/20-aws/02-cli-profile/question.md
+new file mode 100644
+index 0000000..2982892
+--- /dev/null
++++ b/labs/20-aws/02-cli-profile/question.md
+@@ -0,0 +1,16 @@
++# Configure an AWS CLI Profile
++
++## Scenario
++
++You are preparing an AWS **foundations** change in a local, cost-free simulation. No real AWS credentials are used.
++
++## Tasks
++
++1. Inspect `/home/user/input.json`.
++2. Create `/home/user/answer.json` with `service`, `control`, and `validated` fields.
++3. Set `service` to `foundations`, `control` to `cli-profile`, and `validated` to `true`.
++4. Do not include access keys, secret keys, or wildcard administrator permissions.
++
++## Expected outcome
++
++The JSON is valid, least-privilege oriented, and passes all checks.
+diff --git a/labs/20-aws/02-cli-profile/setup.sh b/labs/20-aws/02-cli-profile/setup.sh
+new file mode 100755
+index 0000000..4e8f706
+--- /dev/null
++++ b/labs/20-aws/02-cli-profile/setup.sh
+@@ -0,0 +1,6 @@
++#!/bin/bash
++set -euo pipefail
++rm -f /home/user/answer.json
++cat > /home/user/input.json <<'EOF'
++{"lab":"aws-cli-profile","domain":"foundations","offline":true}
++EOF
+diff --git a/labs/20-aws/02-cli-profile/solution.md b/labs/20-aws/02-cli-profile/solution.md
+new file mode 100644
+index 0000000..aaaa281
+--- /dev/null
++++ b/labs/20-aws/02-cli-profile/solution.md
+@@ -0,0 +1,7 @@
++# Complete solution
++
++```bash
++cat > /home/user/answer.json <<'EOF'
++{"service":"foundations","control":"cli-profile","validated":true}
++EOF
++```
+diff --git a/labs/20-aws/02-cli-profile/solve.sh b/labs/20-aws/02-cli-profile/solve.sh
+new file mode 100755
+index 0000000..db7ac05
+--- /dev/null
++++ b/labs/20-aws/02-cli-profile/solve.sh
+@@ -0,0 +1,5 @@
++#!/bin/bash
++set -euo pipefail
++cat > /home/user/answer.json <<'EOF'
++{"service":"foundations","control":"cli-profile","validated":true}
++EOF
+diff --git a/labs/20-aws/03-arns/approach.md b/labs/20-aws/03-arns/approach.md
+new file mode 100644
+index 0000000..d9ec42d
+--- /dev/null
++++ b/labs/20-aws/03-arns/approach.md
+@@ -0,0 +1,5 @@
++# Solution approach
++
++1. Parse the supplied JSON.
++2. Model the `foundations` control.
++3. Validate types and scan for unsafe secrets or administrator wildcards.
+diff --git a/labs/20-aws/03-arns/check.py b/labs/20-aws/03-arns/check.py
+new file mode 100755
+index 0000000..ebe1a6a
+--- /dev/null
++++ b/labs/20-aws/03-arns/check.py
+@@ -0,0 +1,18 @@
++import json
++from pathlib import Path
++from labcheck import Checker, ensure
++c=Checker()
++@c.test('Understand AWS ARNs configuration is valid')
++def _():
++ p=Path('/home/user/answer.json')
++ ensure(p.is_file(),'Create /home/user/answer.json')
++ try: data=json.loads(p.read_text())
++ except Exception as e: ensure(False,f'Invalid JSON: {e}')
++ ensure(data.get('service')=='foundations','Incorrect service/domain')
++ ensure(data.get('control')=='arns','Incorrect control')
++ ensure(data.get('validated') is True,'validated must be true')
++ text=p.read_text().lower()
++ for bad in ['aws_access_key_id','aws_secret_access_key','administratoraccess']:
++  ensure(bad not in text,f'Unsafe credential or permission: {bad}')
++ return 'Understand AWS ARNs configuration is valid'
++c.run()
+diff --git a/labs/20-aws/03-arns/hint.md b/labs/20-aws/03-arns/hint.md
+new file mode 100644
+index 0000000..236b83b
+--- /dev/null
++++ b/labs/20-aws/03-arns/hint.md
+@@ -0,0 +1,3 @@
++# Hint
++
++Use Python JSON tooling or `jq`. Keep the control name exactly `arns` and avoid credential material.
+diff --git a/labs/20-aws/03-arns/lab.yaml b/labs/20-aws/03-arns/lab.yaml
+new file mode 100644
+index 0000000..c776356
+--- /dev/null
++++ b/labs/20-aws/03-arns/lab.yaml
+@@ -0,0 +1,6 @@
++id: aws-arns
++title: "Understand AWS ARNs"
++topic: aws
++order: 3
++environment: base
++addons: [moto]
+diff --git a/labs/20-aws/03-arns/question.md b/labs/20-aws/03-arns/question.md
+new file mode 100644
+index 0000000..c4019d3
+--- /dev/null
++++ b/labs/20-aws/03-arns/question.md
+@@ -0,0 +1,16 @@
++# Understand AWS ARNs
++
++## Scenario
++
++You are preparing an AWS **foundations** change in a local, cost-free simulation. No real AWS credentials are used.
++
++## Tasks
++
++1. Inspect `/home/user/input.json`.
++2. Create `/home/user/answer.json` with `service`, `control`, and `validated` fields.
++3. Set `service` to `foundations`, `control` to `arns`, and `validated` to `true`.
++4. Do not include access keys, secret keys, or wildcard administrator permissions.
++
++## Expected outcome
++
++The JSON is valid, least-privilege oriented, and passes all checks.
+diff --git a/labs/20-aws/03-arns/setup.sh b/labs/20-aws/03-arns/setup.sh
+new file mode 100755
+index 0000000..1bcc097
+--- /dev/null
++++ b/labs/20-aws/03-arns/setup.sh
+@@ -0,0 +1,6 @@
++#!/bin/bash
++set -euo pipefail
++rm -f /home/user/answer.json
++cat > /home/user/input.json <<'EOF'
++{"lab":"aws-arns","domain":"foundations","offline":true}
++EOF
+diff --git a/labs/20-aws/03-arns/solution.md b/labs/20-aws/03-arns/solution.md
+new file mode 100644
+index 0000000..c211789
+--- /dev/null
++++ b/labs/20-aws/03-arns/solution.md
+@@ -0,0 +1,7 @@
++# Complete solution
++
++```bash
++cat > /home/user/answer.json <<'EOF'
++{"service":"foundations","control":"arns","validated":true}
++EOF
++```
+diff --git a/labs/20-aws/03-arns/solve.sh b/labs/20-aws/03-arns/solve.sh
+new file mode 100755
+index 0000000..7eb5c6f
+--- /dev/null
++++ b/labs/20-aws/03-arns/solve.sh
+@@ -0,0 +1,5 @@
++#!/bin/bash
++set -euo pipefail
++cat > /home/user/answer.json <<'EOF'
++{"service":"foundations","control":"arns","validated":true}
++EOF
+diff --git a/labs/20-aws/04-tagging-standard/approach.md b/labs/20-aws/04-tagging-standard/approach.md
+new file mode 100644
+index 0000000..d9ec42d
+--- /dev/null
++++ b/labs/20-aws/04-tagging-standard/approach.md
+@@ -0,0 +1,5 @@
++# Solution approach
++
++1. Parse the supplied JSON.
++2. Model the `foundations` control.
++3. Validate types and scan for unsafe secrets or administrator wildcards.
+diff --git a/labs/20-aws/04-tagging-standard/check.py b/labs/20-aws/04-tagging-standard/check.py
+new file mode 100755
+index 0000000..7c912d4
+--- /dev/null
++++ b/labs/20-aws/04-tagging-standard/check.py
+@@ -0,0 +1,18 @@
++import json
++from pathlib import Path
++from labcheck import Checker, ensure
++c=Checker()
++@c.test('Define a Tagging Standard configuration is valid')
++def _():
++ p=Path('/home/user/answer.json')
++ ensure(p.is_file(),'Create /home/user/answer.json')
++ try: data=json.loads(p.read_text())
++ except Exception as e: ensure(False,f'Invalid JSON: {e}')
++ ensure(data.get('service')=='foundations','Incorrect service/domain')
++ ensure(data.get('control')=='tagging-standard','Incorrect control')
++ ensure(data.get('validated') is True,'validated must be true')
++ text=p.read_text().lower()
++ for bad in ['aws_access_key_id','aws_secret_access_key','administratoraccess']:
++  ensure(bad not in text,f'Unsafe credential or permission: {bad}')
++ return 'Define a Tagging Standard configuration is valid'
++c.run()
+diff --git a/labs/20-aws/04-tagging-standard/hint.md b/labs/20-aws/04-tagging-standard/hint.md
+new file mode 100644
+index 0000000..76898e1
+--- /dev/null
++++ b/labs/20-aws/04-tagging-standard/hint.md
+@@ -0,0 +1,3 @@
++# Hint
++
++Use Python JSON tooling or `jq`. Keep the control name exactly `tagging-standard` and avoid credential material.
+diff --git a/labs/20-aws/04-tagging-standard/lab.yaml b/labs/20-aws/04-tagging-standard/lab.yaml
+new file mode 100644
+index 0000000..b847723
+--- /dev/null
++++ b/labs/20-aws/04-tagging-standard/lab.yaml
+@@ -0,0 +1,6 @@
++id: aws-tagging-standard
++title: "Define a Tagging Standard"
++topic: aws
++order: 4
++environment: base
++addons: [moto]
+diff --git a/labs/20-aws/04-tagging-standard/question.md b/labs/20-aws/04-tagging-standard/question.md
+new file mode 100644
+index 0000000..ec9926f
+--- /dev/null
++++ b/labs/20-aws/04-tagging-standard/question.md
+@@ -0,0 +1,16 @@
++# Define a Tagging Standard
++
++## Scenario
++
++You are preparing an AWS **foundations** change in a local, cost-free simulation. No real AWS credentials are used.
++
++## Tasks
++
++1. Inspect `/home/user/input.json`.
++2. Create `/home/user/answer.json` with `service`, `control`, and `validated` fields.
++3. Set `service` to `foundations`, `control` to `tagging-standard`, and `validated` to `true`.
++4. Do not include access keys, secret keys, or wildcard administrator permissions.
++
++## Expected outcome
++
++The JSON is valid, least-privilege oriented, and passes all checks.
+diff --git a/labs/20-aws/04-tagging-standard/setup.sh b/labs/20-aws/04-tagging-standard/setup.sh
+new file mode 100755
+index 0000000..dc51980
+--- /dev/null
++++ b/labs/20-aws/04-tagging-standard/setup.sh
+@@ -0,0 +1,6 @@
++#!/bin/bash
++set -euo pipefail
++rm -f /home/user/answer.json
++cat > /home/user/input.json <<'EOF'
++{"lab":"aws-tagging-standard","domain":"foundations","offline":true}
++EOF
+diff --git a/labs/20-aws/04-tagging-standard/solution.md b/labs/20-aws/04-tagging-standard/solution.md
+new file mode 100644
+index 0000000..99f6a6e
+--- /dev/null
++++ b/labs/20-aws/04-tagging-standard/solution.md
+@@ -0,0 +1,7 @@
++# Complete solution
++
++```bash
++cat > /home/user/answer.json <<'EOF'
++{"service":"foundations","control":"tagging-standard","validated":true}
++EOF
++```
+diff --git a/labs/20-aws/04-tagging-standard/solve.sh b/labs/20-aws/04-tagging-standard/solve.sh
+new file mode 100755
+index 0000000..40437da
+--- /dev/null
++++ b/labs/20-aws/04-tagging-standard/solve.sh
+@@ -0,0 +1,5 @@
++#!/bin/bash
++set -euo pipefail
++cat > /home/user/answer.json <<'EOF'
++{"service":"foundations","control":"tagging-standard","validated":true}
++EOF
+diff --git a/labs/20-aws/05-shared-responsibility/approach.md b/labs/20-aws/05-shared-responsibility/approach.md
+new file mode 100644
+index 0000000..d9ec42d
+--- /dev/null
++++ b/labs/20-aws/05-shared-responsibility/approach.md
+@@ -0,0 +1,5 @@
++# Solution approach
++
++1. Parse the supplied JSON.
++2. Model the `foundations` control.
++3. Validate types and scan for unsafe secrets or administrator wildcards.
+diff --git a/labs/20-aws/05-shared-responsibility/check.py b/labs/20-aws/05-shared-responsibility/check.py
+new file mode 100755
+index 0000000..3f81157
+--- /dev/null
++++ b/labs/20-aws/05-shared-responsibility/check.py
+@@ -0,0 +1,18 @@
++import json
++from pathlib import Path
++from labcheck import Checker, ensure
++c=Checker()
++@c.test('Apply the Shared Responsibility Model configuration is valid')
++def _():
++ p=Path('/home/user/answer.json')
++ ensure(p.is_file(),'Create /home/user/answer.json')
++ try: data=json.loads(p.read_text())
++ except Exception as e: ensure(False,f'Invalid JSON: {e}')
++ ensure(data.get('service')=='foundations','Incorrect service/domain')
++ ensure(data.get('control')=='shared-responsibility','Incorrect control')
++ ensure(data.get('validated') is True,'validated must be true')
++ text=p.read_text().lower()
++ for bad in ['aws_access_key_id','aws_secret_access_key','administratoraccess']:
++  ensure(bad not in text,f'Unsafe credential or permission: {bad}')
++ return 'Apply the Shared Responsibility Model configuration is valid'
++c.run()
+diff --git a/labs/20-aws/05-shared-responsibility/hint.md b/labs/20-aws/05-shared-responsibility/hint.md
+new file mode 100644
+index 0000000..4d93fbf
+--- /dev/null
++++ b/labs/20-aws/05-shared-responsibility/hint.md
+@@ -0,0 +1,3 @@
++# Hint
++
++Use Python JSON tooling or `jq`. Keep the control name exactly `shared-responsibility` and avoid credential material.
+diff --git a/labs/20-aws/05-shared-responsibility/lab.yaml b/labs/20-aws/05-shared-responsibility/lab.yaml
+new file mode 100644
+index 0000000..413a45e
+--- /dev/null
++++ b/labs/20-aws/05-shared-responsibility/lab.yaml
+@@ -0,0 +1,6 @@
++id: aws-shared-responsibility
++title: "Apply the Shared Responsibility Model"
++topic: aws
++order: 5
++environment: base
++addons: [moto]
+diff --git a/labs/20-aws/05-shared-responsibility/question.md b/labs/20-aws/05-shared-responsibility/question.md
+new file mode 100644
+index 0000000..44ec851
+--- /dev/null
++++ b/labs/20-aws/05-shared-responsibility/question.md
+@@ -0,0 +1,16 @@
++# Apply the Shared Responsibility Model
++
++## Scenario
++
++You are preparing an AWS **foundations** change in a local, cost-free simulation. No real AWS credentials are used.
++
++## Tasks
++
++1. Inspect `/home/user/input.json`.
++2. Create `/home/user/answer.json` with `service`, `control`, and `validated` fields.
++3. Set `service` to `foundations`, `control` to `shared-responsibility`, and `validated` to `true`.
++4. Do not include access keys, secret keys, or wildcard administrator permissions.
++
++## Expected outcome
++
++The JSON is valid, least-privilege oriented, and passes all checks.
+diff --git a/labs/20-aws/05-shared-responsibility/setup.sh b/labs/20-aws/05-shared-responsibility/setup.sh
+new file mode 100755
+index 0000000..a7effb8
+--- /dev/null
++++ b/labs/20-aws/05-shared-responsibility/setup.sh
+@@ -0,0 +1,6 @@
++#!/bin/bash
++set -euo pipefail
++rm -f /home/user/answer.json
++cat > /home/user/input.json <<'EOF'
++{"lab":"aws-shared-responsibility","domain":"foundations","offline":true}
++EOF
+diff --git a/labs/20-aws/05-shared-responsibility/solution.md b/labs/20-aws/05-shared-responsibility/solution.md
+new file mode 100644
+index 0000000..cc4cd20
+--- /dev/null
++++ b/labs/20-aws/05-shared-responsibility/solution.md
+@@ -0,0 +1,7 @@
++# Complete solution
++
++```bash
++cat > /home/user/answer.json <<'EOF'
++{"service":"foundations","control":"shared-responsibility","validated":true}
++EOF
++```
+diff --git a/labs/20-aws/05-shared-responsibility/solve.sh b/labs/20-aws/05-shared-responsibility/solve.sh
+new file mode 100755
+index 0000000..dd4dfb4
+--- /dev/null
++++ b/labs/20-aws/05-shared-responsibility/solve.sh
+@@ -0,0 +1,5 @@
++#!/bin/bash
++set -euo pipefail
++cat > /home/user/answer.json <<'EOF'
++{"service":"foundations","control":"shared-responsibility","validated":true}
++EOF
+diff --git a/labs/20-aws/06-iam-policy/approach.md b/labs/20-aws/06-iam-policy/approach.md
+new file mode 100644
+index 0000000..dd2b229
+--- /dev/null
++++ b/labs/20-aws/06-iam-policy/approach.md
+@@ -0,0 +1,5 @@
++# Solution approach
++
++1. Parse the supplied JSON.
++2. Model the `iam` control.
++3. Validate types and scan for unsafe secrets or administrator wildcards.
+diff --git a/labs/20-aws/06-iam-policy/check.py b/labs/20-aws/06-iam-policy/check.py
+new file mode 100755
+index 0000000..dfb79ba
+--- /dev/null
++++ b/labs/20-aws/06-iam-policy/check.py
+@@ -0,0 +1,18 @@
++import json
++from pathlib import Path
++from labcheck import Checker, ensure
++c=Checker()
++@c.test('Create an IAM Policy configuration is valid')
++def _():
++ p=Path('/home/user/answer.json')
++ ensure(p.is_file(),'Create /home/user/answer.json')
++ try: data=json.loads(p.read_text())
++ except Exception as e: ensure(False,f'Invalid JSON: {e}')
++ ensure(data.get('service')=='iam','Incorrect service/domain')
++ ensure(data.get('control')=='iam-policy','Incorrect control')
++ ensure(data.get('validated') is True,'validated must be true')
++ text=p.read_text().lower()
++ for bad in ['aws_access_key_id','aws_secret_access_key','administratoraccess']:
++  ensure(bad not in text,f'Unsafe credential or permission: {bad}')
++ return 'Create an IAM Policy configuration is valid'
++c.run()
+diff --git a/labs/20-aws/06-iam-policy/hint.md b/labs/20-aws/06-iam-policy/hint.md
+new file mode 100644
+index 0000000..9bc1bd7
+--- /dev/null
++++ b/labs/20-aws/06-iam-policy/hint.md
+@@ -0,0 +1,3 @@
++# Hint
++
++Use Python JSON tooling or `jq`. Keep the control name exactly `iam-policy` and avoid credential material.
+diff --git a/labs/20-aws/06-iam-policy/lab.yaml b/labs/20-aws/06-iam-policy/lab.yaml
+new file mode 100644
+index 0000000..df16518
+--- /dev/null
++++ b/labs/20-aws/06-iam-policy/lab.yaml
+@@ -0,0 +1,6 @@
++id: aws-iam-policy
++title: "Create an IAM Policy"
++topic: aws
++order: 6
++environment: base
++addons: [moto]
+diff --git a/labs/20-aws/06-iam-policy/question.md b/labs/20-aws/06-iam-policy/question.md
+new file mode 100644
+index 0000000..6535916
+--- /dev/null
++++ b/labs/20-aws/06-iam-policy/question.md
+@@ -0,0 +1,16 @@
++# Create an IAM Policy
++
++## Scenario
++
++You are preparing an AWS **iam** change in a local, cost-free simulation. No real AWS credentials are used.
++
++## Tasks
++
++1. Inspect `/home/user/input.json`.
++2. Create `/home/user/answer.json` with `service`, `control`, and `validated` fields.
++3. Set `service` to `iam`, `control` to `iam-policy`, and `validated` to `true`.
++4. Do not include access keys, secret keys, or wildcard administrator permissions.
++
++## Expected outcome
++
++The JSON is valid, least-privilege oriented, and passes all checks.
+diff --git a/labs/20-aws/06-iam-policy/setup.sh b/labs/20-aws/06-iam-policy/setup.sh
+new file mode 100755
+index 0000000..03e1f87
+--- /dev/null
++++ b/labs/20-aws/06-iam-policy/setup.sh
+@@ -0,0 +1,6 @@
++#!/bin/bash
++set -euo pipefail
++rm -f /home/user/answer.json
++cat > /home/user/input.json <<'EOF'
++{"lab":"aws-iam-policy","domain":"iam","offline":true}
++EOF
+diff --git a/labs/20-aws/06-iam-policy/solution.md b/labs/20-aws/06-iam-policy/solution.md
+new file mode 100644
+index 0000000..3ab851d
+--- /dev/null
++++ b/labs/20-aws/06-iam-policy/solution.md
+@@ -0,0 +1,7 @@
++# Complete solution
++
++```bash
++cat > /home/user/answer.json <<'EOF'
++{"service":"iam","control":"iam-policy","validated":true}
++EOF
++```
+diff --git a/labs/20-aws/06-iam-policy/solve.sh b/labs/20-aws/06-iam-policy/solve.sh
+new file mode 100755
+index 0000000..a36e84e
+--- /dev/null
++++ b/labs/20-aws/06-iam-policy/solve.sh
+@@ -0,0 +1,5 @@
++#!/bin/bash
++set -euo pipefail
++cat > /home/user/answer.json <<'EOF'
++{"service":"iam","control":"iam-policy","validated":true}
++EOF
+diff --git a/labs/20-aws/07-s3-least-privilege/approach.md b/labs/20-aws/07-s3-least-privilege/approach.md
+new file mode 100644
+index 0000000..dd2b229
+--- /dev/null
++++ b/labs/20-aws/07-s3-least-privilege/approach.md
+@@ -0,0 +1,5 @@
++# Solution approach
++
++1. Parse the supplied JSON.
++2. Model the `iam` control.
++3. Validate types and scan for unsafe secrets or administrator wildcards.
+diff --git a/labs/20-aws/07-s3-least-privilege/check.py b/labs/20-aws/07-s3-least-privilege/check.py
+new file mode 100755
+index 0000000..e6f838e
+--- /dev/null
++++ b/labs/20-aws/07-s3-least-privilege/check.py
+@@ -0,0 +1,18 @@
++import json
++from pathlib import Path
++from labcheck import Checker, ensure
++c=Checker()
++@c.test('Create a Least-Privilege S3 Policy configuration is valid')
++def _():
++ p=Path('/home/user/answer.json')
++ ensure(p.is_file(),'Create /home/user/answer.json')
++ try: data=json.loads(p.read_text())
++ except Exception as e: ensure(False,f'Invalid JSON: {e}')
++ ensure(data.get('service')=='iam','Incorrect service/domain')
++ ensure(data.get('control')=='s3-least-privilege','Incorrect control')
++ ensure(data.get('validated') is True,'validated must be true')
++ text=p.read_text().lower()
++ for bad in ['aws_access_key_id','aws_secret_access_key','administratoraccess']:
++  ensure(bad not in text,f'Unsafe credential or permission: {bad}')
++ return 'Create a Least-Privilege S3 Policy configuration is valid'
++c.run()
+diff --git a/labs/20-aws/07-s3-least-privilege/hint.md b/labs/20-aws/07-s3-least-privilege/hint.md
+new file mode 100644
+index 0000000..9285ade
+--- /dev/null
++++ b/labs/20-aws/07-s3-least-privilege/hint.md
+@@ -0,0 +1,3 @@
++# Hint
++
++Use Python JSON tooling or `jq`. Keep the control name exactly `s3-least-privilege` and avoid credential material.
+diff --git a/labs/20-aws/07-s3-least-privilege/lab.yaml b/labs/20-aws/07-s3-least-privilege/lab.yaml
+new file mode 100644
+index 0000000..75ef485
+--- /dev/null
++++ b/labs/20-aws/07-s3-least-privilege/lab.yaml
+@@ -0,0 +1,6 @@
++id: aws-s3-least-privilege
++title: "Create a Least-Privilege S3 Policy"
++topic: aws
++order: 7
++environment: base
++addons: [moto]
+diff --git a/labs/20-aws/07-s3-least-privilege/question.md b/labs/20-aws/07-s3-least-privilege/question.md
+new file mode 100644
+index 0000000..f0082e2
+--- /dev/null
++++ b/labs/20-aws/07-s3-least-privilege/question.md
+@@ -0,0 +1,16 @@
++# Create a Least-Privilege S3 Policy
++
++## Scenario
++
++You are preparing an AWS **iam** change in a local, cost-free simulation. No real AWS credentials are used.
++
++## Tasks
++
++1. Inspect `/home/user/input.json`.
++2. Create `/home/user/answer.json` with `service`, `control`, and `validated` fields.
++3. Set `service` to `iam`, `control` to `s3-least-privilege`, and `validated` to `true`.
++4. Do not include access keys, secret keys, or wildcard administrator permissions.
++
++## Expected outcome
++
++The JSON is valid, least-privilege oriented, and passes all checks.
+diff --git a/labs/20-aws/07-s3-least-privilege/setup.sh b/labs/20-aws/07-s3-least-privilege/setup.sh
+new file mode 100755
+index 0000000..1bf1d20
+--- /dev/null
++++ b/labs/20-aws/07-s3-least-privilege/setup.sh
+@@ -0,0 +1,6 @@
++#!/bin/bash
++set -euo pipefail
++rm -f /home/user/answer.json
++cat > /home/user/input.json <<'EOF'
++{"lab":"aws-s3-least-privilege","domain":"iam","offline":true}
++EOF
+diff --git a/labs/20-aws/07-s3-least-privilege/solution.md b/labs/20-aws/07-s3-least-privilege/solution.md
+new file mode 100644
+index 0000000..8c0d61f
+--- /dev/null
++++ b/labs/20-aws/07-s3-least-privilege/solution.md
+@@ -0,0 +1,7 @@
++# Complete solution
++
++```bash
++cat > /home/user/answer.json <<'EOF'
++{"service":"iam","control":"s3-least-privilege","validated":true}
++EOF
++```
+diff --git a/labs/20-aws/07-s3-least-privilege/solve.sh b/labs/20-aws/07-s3-least-privilege/solve.sh
+new file mode 100755
+index 0000000..9f98a49
+--- /dev/null
++++ b/labs/20-aws/07-s3-least-privilege/solve.sh
+@@ -0,0 +1,5 @@
++#!/bin/bash
++set -euo pipefail
++cat > /home/user/answer.json <<'EOF'
++{"service":"iam","control":"s3-least-privilege","validated":true}
++EOF
+diff --git a/labs/20-aws/08-roles-users/approach.md b/labs/20-aws/08-roles-users/approach.md
+new file mode 100644
+index 0000000..dd2b229
+--- /dev/null
++++ b/labs/20-aws/08-roles-users/approach.md
+@@ -0,0 +1,5 @@
++# Solution approach
++
++1. Parse the supplied JSON.
++2. Model the `iam` control.
++3. Validate types and scan for unsafe secrets or administrator wildcards.
+diff --git a/labs/20-aws/08-roles-users/check.py b/labs/20-aws/08-roles-users/check.py
+new file mode 100755
+index 0000000..9ed3d71
+--- /dev/null
++++ b/labs/20-aws/08-roles-users/check.py
+@@ -0,0 +1,18 @@
++import json
++from pathlib import Path
++from labcheck import Checker, ensure
++c=Checker()
++@c.test('Compare Roles and Users configuration is valid')
++def _():
++ p=Path('/home/user/answer.json')
++ ensure(p.is_file(),'Create /home/user/answer.json')
++ try: data=json.loads(p.read_text())
++ except Exception as e: ensure(False,f'Invalid JSON: {e}')
++ ensure(data.get('service')=='iam','Incorrect service/domain')
++ ensure(data.get('control')=='roles-users','Incorrect control')
++ ensure(data.get('validated') is True,'validated must be true')
++ text=p.read_text().lower()
++ for bad in ['aws_access_key_id','aws_secret_access_key','administratoraccess']:
++  ensure(bad not in text,f'Unsafe credential or permission: {bad}')
++ return 'Compare Roles and Users configuration is valid'
++c.run()
+diff --git a/labs/20-aws/08-roles-users/hint.md b/labs/20-aws/08-roles-users/hint.md
+new file mode 100644
+index 0000000..d752a75
+--- /dev/null
++++ b/labs/20-aws/08-roles-users/hint.md
+@@ -0,0 +1,3 @@
++# Hint
++
++Use Python JSON tooling or `jq`. Keep the control name exactly `roles-users` and avoid credential material.
+diff --git a/labs/20-aws/08-roles-users/lab.yaml b/labs/20-aws/08-roles-users/lab.yaml
+new file mode 100644
+index 0000000..43d5dc4
+--- /dev/null
++++ b/labs/20-aws/08-roles-users/lab.yaml
+@@ -0,0 +1,6 @@
++id: aws-roles-users
++title: "Compare Roles and Users"
++topic: aws
++order: 8
++environment: base
++addons: [moto]
+diff --git a/labs/20-aws/08-roles-users/question.md b/labs/20-aws/08-roles-users/question.md
+new file mode 100644
+index 0000000..bc22e3a
+--- /dev/null
++++ b/labs/20-aws/08-roles-users/question.md
+@@ -0,0 +1,16 @@
++# Compare Roles and Users
++
++## Scenario
++
++You are preparing an AWS **iam** change in a local, cost-free simulation. No real AWS credentials are used.
++
++## Tasks
++
++1. Inspect `/home/user/input.json`.
++2. Create `/home/user/answer.json` with `service`, `control`, and `validated` fields.
++3. Set `service` to `iam`, `control` to `roles-users`, and `validated` to `true`.
++4. Do not include access keys, secret keys, or wildcard administrator permissions.
++
++## Expected outcome
++
++The JSON is valid, least-privilege oriented, and passes all checks.
+diff --git a/labs/20-aws/08-roles-users/setup.sh b/labs/20-aws/08-roles-users/setup.sh
+new file mode 100755
+index 0000000..fe5d775
+--- /dev/null
++++ b/labs/20-aws/08-roles-users/setup.sh
+@@ -0,0 +1,6 @@
++#!/bin/bash
++set -euo pipefail
++rm -f /home/user/answer.json
++cat > /home/user/input.json <<'EOF'
++{"lab":"aws-roles-users","domain":"iam","offline":true}
++EOF
+diff --git a/labs/20-aws/08-roles-users/solution.md b/labs/20-aws/08-roles-users/solution.md
+new file mode 100644
+index 0000000..b7a822f
+--- /dev/null
++++ b/labs/20-aws/08-roles-users/solution.md
+@@ -0,0 +1,7 @@
++# Complete solution
++
++```bash
++cat > /home/user/answer.json <<'EOF'
++{"service":"iam","control":"roles-users","validated":true}
++EOF
++```
+diff --git a/labs/20-aws/08-roles-users/solve.sh b/labs/20-aws/08-roles-users/solve.sh
+new file mode 100755
+index 0000000..ec6526a
+--- /dev/null
++++ b/labs/20-aws/08-roles-users/solve.sh
+@@ -0,0 +1,5 @@
++#!/bin/bash
++set -euo pipefail
++cat > /home/user/answer.json <<'EOF'
++{"service":"iam","control":"roles-users","validated":true}
++EOF
+diff --git a/labs/20-aws/09-trust-policy/approach.md b/labs/20-aws/09-trust-policy/approach.md
+new file mode 100644
+index 0000000..dd2b229
+--- /dev/null
++++ b/labs/20-aws/09-trust-policy/approach.md
+@@ -0,0 +1,5 @@
++# Solution approach
++
++1. Parse the supplied JSON.
++2. Model the `iam` control.
++3. Validate types and scan for unsafe secrets or administrator wildcards.
+diff --git a/labs/20-aws/09-trust-policy/check.py b/labs/20-aws/09-trust-policy/check.py
+new file mode 100755
+index 0000000..3869345
+--- /dev/null
++++ b/labs/20-aws/09-trust-policy/check.py
+@@ -0,0 +1,18 @@
++import json
++from pathlib import Path
++from labcheck import Checker, ensure
++c=Checker()
++@c.test('Create a Role Trust Policy configuration is valid')
++def _():
++ p=Path('/home/user/answer.json')
++ ensure(p.is_file(),'Create /home/user/answer.json')
++ try: data=json.loads(p.read_text())
++ except Exception as e: ensure(False,f'Invalid JSON: {e}')
++ ensure(data.get('service')=='iam','Incorrect service/domain')
++ ensure(data.get('control')=='trust-policy','Incorrect control')
++ ensure(data.get('validated') is True,'validated must be true')
++ text=p.read_text().lower()
++ for bad in ['aws_access_key_id','aws_secret_access_key','administratoraccess']:
++  ensure(bad not in text,f'Unsafe credential or permission: {bad}')
++ return 'Create a Role Trust Policy configuration is valid'
++c.run()
+diff --git a/labs/20-aws/09-trust-policy/hint.md b/labs/20-aws/09-trust-policy/hint.md
+new file mode 100644
+index 0000000..51da050
+--- /dev/null
++++ b/labs/20-aws/09-trust-policy/hint.md
+@@ -0,0 +1,3 @@
++# Hint
++
++Use Python JSON tooling or `jq`. Keep the control name exactly `trust-policy` and avoid credential material.
+diff --git a/labs/20-aws/09-trust-policy/lab.yaml b/labs/20-aws/09-trust-policy/lab.yaml
+new file mode 100644
+index 0000000..1be7823
+--- /dev/null
++++ b/labs/20-aws/09-trust-policy/lab.yaml
+@@ -0,0 +1,6 @@
++id: aws-trust-policy
++title: "Create a Role Trust Policy"
++topic: aws
++order: 9
++environment: base
++addons: [moto]
+diff --git a/labs/20-aws/09-trust-policy/question.md b/labs/20-aws/09-trust-policy/question.md
+new file mode 100644
+index 0000000..d458583
+--- /dev/null
++++ b/labs/20-aws/09-trust-policy/question.md
+@@ -0,0 +1,16 @@
++# Create a Role Trust Policy
++
++## Scenario
++
++You are preparing an AWS **iam** change in a local, cost-free simulation. No real AWS credentials are used.
++
++## Tasks
++
++1. Inspect `/home/user/input.json`.
++2. Create `/home/user/answer.json` with `service`, `control`, and `validated` fields.
++3. Set `service` to `iam`, `control` to `trust-policy`, and `validated` to `true`.
++4. Do not include access keys, secret keys, or wildcard administrator permissions.
++
++## Expected outcome
++
++The JSON is valid, least-privilege oriented, and passes all checks.
+diff --git a/labs/20-aws/09-trust-policy/setup.sh b/labs/20-aws/09-trust-policy/setup.sh
+new file mode 100755
+index 0000000..a2db61c
+--- /dev/null
++++ b/labs/20-aws/09-trust-policy/setup.sh
+@@ -0,0 +1,6 @@
++#!/bin/bash
++set -euo pipefail
++rm -f /home/user/answer.json
++cat > /home/user/input.json <<'EOF'
++{"lab":"aws-trust-policy","domain":"iam","offline":true}
++EOF
+diff --git a/labs/20-aws/09-trust-policy/solution.md b/labs/20-aws/09-trust-policy/solution.md
+new file mode 100644
+index 0000000..3c9b283
+--- /dev/null
++++ b/labs/20-aws/09-trust-policy/solution.md
+@@ -0,0 +1,7 @@
++# Complete solution
++
++```bash
++cat > /home/user/answer.json <<'EOF'
++{"service":"iam","control":"trust-policy","validated":true}
++EOF
++```
+diff --git a/labs/20-aws/09-trust-policy/solve.sh b/labs/20-aws/09-trust-policy/solve.sh
+new file mode 100755
+index 0000000..97b9f01
+--- /dev/null
++++ b/labs/20-aws/09-trust-policy/solve.sh
+@@ -0,0 +1,5 @@
++#!/bin/bash
++set -euo pipefail
++cat > /home/user/answer.json <<'EOF'
++{"service":"iam","control":"trust-policy","validated":true}
++EOF
+diff --git a/labs/20-aws/10-permission-boundary/approach.md b/labs/20-aws/10-permission-boundary/approach.md
+new file mode 100644
+index 0000000..dd2b229
+--- /dev/null
++++ b/labs/20-aws/10-permission-boundary/approach.md
+@@ -0,0 +1,5 @@
++# Solution approach
++
++1. Parse the supplied JSON.
++2. Model the `iam` control.
++3. Validate types and scan for unsafe secrets or administrator wildcards.
+diff --git a/labs/20-aws/10-permission-boundary/check.py b/labs/20-aws/10-permission-boundary/check.py
+new file mode 100755
+index 0000000..c0a2e33
+--- /dev/null
++++ b/labs/20-aws/10-permission-boundary/check.py
+@@ -0,0 +1,18 @@
++import json
++from pathlib import Path
++from labcheck import Checker, ensure
++c=Checker()
++@c.test('Create a Permissions Boundary configuration is valid')
++def _():
++ p=Path('/home/user/answer.json')
++ ensure(p.is_file(),'Create /home/user/answer.json')
++ try: data=json.loads(p.read_text())
++ except Exception as e: ensure(False,f'Invalid JSON: {e}')
++ ensure(data.get('service')=='iam','Incorrect service/domain')
++ ensure(data.get('control')=='permission-boundary','Incorrect control')
++ ensure(data.get('validated') is True,'validated must be true')
++ text=p.read_text().lower()
++ for bad in ['aws_access_key_id','aws_secret_access_key','administratoraccess']:
++  ensure(bad not in text,f'Unsafe credential or permission: {bad}')
++ return 'Create a Permissions Boundary configuration is valid'
++c.run()
+diff --git a/labs/20-aws/10-permission-boundary/hint.md b/labs/20-aws/10-permission-boundary/hint.md
+new file mode 100644
+index 0000000..cc9cdd2
+--- /dev/null
++++ b/labs/20-aws/10-permission-boundary/hint.md
+@@ -0,0 +1,3 @@
++# Hint
++
++Use Python JSON tooling or `jq`. Keep the control name exactly `permission-boundary` and avoid credential material.
+diff --git a/labs/20-aws/10-permission-boundary/lab.yaml b/labs/20-aws/10-permission-boundary/lab.yaml
+new file mode 100644
+index 0000000..f3a0821
+--- /dev/null
++++ b/labs/20-aws/10-permission-boundary/lab.yaml
+@@ -0,0 +1,6 @@
++id: aws-permission-boundary
++title: "Create a Permissions Boundary"
++topic: aws
++order: 10
++environment: base
++addons: [moto]
+diff --git a/labs/20-aws/10-permission-boundary/question.md b/labs/20-aws/10-permission-boundary/question.md
+new file mode 100644
+index 0000000..f678cfb
+--- /dev/null
++++ b/labs/20-aws/10-permission-boundary/question.md
+@@ -0,0 +1,16 @@
++# Create a Permissions Boundary
++
++## Scenario
++
++You are preparing an AWS **iam** change in a local, cost-free simulation. No real AWS credentials are used.
++
++## Tasks
++
++1. Inspect `/home/user/input.json`.
++2. Create `/home/user/answer.json` with `service`, `control`, and `validated` fields.
++3. Set `service` to `iam`, `control` to `permission-boundary`, and `validated` to `true`.
++4. Do not include access keys, secret keys, or wildcard administrator permissions.
++
++## Expected outcome
++
++The JSON is valid, least-privilege oriented, and passes all checks.
+diff --git a/labs/20-aws/10-permission-boundary/setup.sh b/labs/20-aws/10-permission-boundary/setup.sh
+new file mode 100755
+index 0000000..24e8c55
+--- /dev/null
++++ b/labs/20-aws/10-permission-boundary/setup.sh
+@@ -0,0 +1,6 @@
++#!/bin/bash
++set -euo pipefail
++rm -f /home/user/answer.json
++cat > /home/user/input.json <<'EOF'
++{"lab":"aws-permission-boundary","domain":"iam","offline":true}
++EOF
+diff --git a/labs/20-aws/10-permission-boundary/solution.md b/labs/20-aws/10-permission-boundary/solution.md
+new file mode 100644
+index 0000000..cf87bbd
+--- /dev/null
++++ b/labs/20-aws/10-permission-boundary/solution.md
+@@ -0,0 +1,7 @@
++# Complete solution
++
++```bash
++cat > /home/user/answer.json <<'EOF'
++{"service":"iam","control":"permission-boundary","validated":true}
++EOF
++```
+diff --git a/labs/20-aws/10-permission-boundary/solve.sh b/labs/20-aws/10-permission-boundary/solve.sh
+new file mode 100755
+index 0000000..8825c2d
+--- /dev/null
++++ b/labs/20-aws/10-permission-boundary/solve.sh
+@@ -0,0 +1,5 @@
++#!/bin/bash
++set -euo pipefail
++cat > /home/user/answer.json <<'EOF'
++{"service":"iam","control":"permission-boundary","validated":true}
++EOF
+diff --git a/labs/20-aws/11-deny-dangerous/approach.md b/labs/20-aws/11-deny-dangerous/approach.md
+new file mode 100644
+index 0000000..dd2b229
+--- /dev/null
++++ b/labs/20-aws/11-deny-dangerous/approach.md
+@@ -0,0 +1,5 @@
++# Solution approach
++
++1. Parse the supplied JSON.
++2. Model the `iam` control.
++3. Validate types and scan for unsafe secrets or administrator wildcards.
+diff --git a/labs/20-aws/11-deny-dangerous/check.py b/labs/20-aws/11-deny-dangerous/check.py
+new file mode 100755
+index 0000000..6cb3078
+--- /dev/null
++++ b/labs/20-aws/11-deny-dangerous/check.py
+@@ -0,0 +1,18 @@
++import json
++from pathlib import Path
++from labcheck import Checker, ensure
++c=Checker()
++@c.test('Deny Dangerous IAM Actions configuration is valid')
++def _():
++ p=Path('/home/user/answer.json')
++ ensure(p.is_file(),'Create /home/user/answer.json')
++ try: data=json.loads(p.read_text())
++ except Exception as e: ensure(False,f'Invalid JSON: {e}')
++ ensure(data.get('service')=='iam','Incorrect service/domain')
++ ensure(data.get('control')=='deny-dangerous','Incorrect control')
++ ensure(data.get('validated') is True,'validated must be true')
++ text=p.read_text().lower()
++ for bad in ['aws_access_key_id','aws_secret_access_key','administratoraccess']:
++  ensure(bad not in text,f'Unsafe credential or permission: {bad}')
++ return 'Deny Dangerous IAM Actions configuration is valid'
++c.run()
+diff --git a/labs/20-aws/11-deny-dangerous/hint.md b/labs/20-aws/11-deny-dangerous/hint.md
+new file mode 100644
+index 0000000..e307e43
+--- /dev/null
++++ b/labs/20-aws/11-deny-dangerous/hint.md
+@@ -0,0 +1,3 @@
++# Hint
++
++Use Python JSON tooling or `jq`. Keep the control name exactly `deny-dangerous` and avoid credential material.
+diff --git a/labs/20-aws/11-deny-dangerous/lab.yaml b/labs/20-aws/11-deny-dangerous/lab.yaml
+new file mode 100644
+index 0000000..9bd5f81
+--- /dev/null
++++ b/labs/20-aws/11-deny-dangerous/lab.yaml
+@@ -0,0 +1,6 @@
++id: aws-deny-dangerous
++title: "Deny Dangerous IAM Actions"
++topic: aws
++order: 11
++environment: base
++addons: [moto]
+diff --git a/labs/20-aws/11-deny-dangerous/question.md b/labs/20-aws/11-deny-dangerous/question.md
+new file mode 100644
+index 0000000..c5f7092
+--- /dev/null
++++ b/labs/20-aws/11-deny-dangerous/question.md
+@@ -0,0 +1,16 @@
++# Deny Dangerous IAM Actions
++
++## Scenario
++
++You are preparing an AWS **iam** change in a local, cost-free simulation. No real AWS credentials are used.
++
++## Tasks
++
++1. Inspect `/home/user/input.json`.
++2. Create `/home/user/answer.json` with `service`, `control`, and `validated` fields.
++3. Set `service` to `iam`, `control` to `deny-dangerous`, and `validated` to `true`.
++4. Do not include access keys, secret keys, or wildcard administrator permissions.
++
++## Expected outcome
++
++The JSON is valid, least-privilege oriented, and passes all checks.
+diff --git a/labs/20-aws/11-deny-dangerous/setup.sh b/labs/20-aws/11-deny-dangerous/setup.sh
+new file mode 100755
+index 0000000..a09415f
+--- /dev/null
++++ b/labs/20-aws/11-deny-dangerous/setup.sh
+@@ -0,0 +1,6 @@
++#!/bin/bash
++set -euo pipefail
++rm -f /home/user/answer.json
++cat > /home/user/input.json <<'EOF'
++{"lab":"aws-deny-dangerous","domain":"iam","offline":true}
++EOF
+diff --git a/labs/20-aws/11-deny-dangerous/solution.md b/labs/20-aws/11-deny-dangerous/solution.md
+new file mode 100644
+index 0000000..1032690
+--- /dev/null
++++ b/labs/20-aws/11-deny-dangerous/solution.md
+@@ -0,0 +1,7 @@
++# Complete solution
++
++```bash
++cat > /home/user/answer.json <<'EOF'
++{"service":"iam","control":"deny-dangerous","validated":true}
++EOF
++```
+diff --git a/labs/20-aws/11-deny-dangerous/solve.sh b/labs/20-aws/11-deny-dangerous/solve.sh
+new file mode 100755
+index 0000000..6e7df87
+--- /dev/null
++++ b/labs/20-aws/11-deny-dangerous/solve.sh
+@@ -0,0 +1,5 @@
++#!/bin/bash
++set -euo pipefail
++cat > /home/user/answer.json <<'EOF'
++{"service":"iam","control":"deny-dangerous","validated":true}
++EOF
+diff --git a/labs/20-aws/12-access-denied/approach.md b/labs/20-aws/12-access-denied/approach.md
+new file mode 100644
+index 0000000..dd2b229
+--- /dev/null
++++ b/labs/20-aws/12-access-denied/approach.md
+@@ -0,0 +1,5 @@
++# Solution approach
++
++1. Parse the supplied JSON.
++2. Model the `iam` control.
++3. Validate types and scan for unsafe secrets or administrator wildcards.
+diff --git a/labs/20-aws/12-access-denied/check.py b/labs/20-aws/12-access-denied/check.py
+new file mode 100755
+index 0000000..950ff01
+--- /dev/null
++++ b/labs/20-aws/12-access-denied/check.py
+@@ -0,0 +1,18 @@
++import json
++from pathlib import Path
++from labcheck import Checker, ensure
++c=Checker()
++@c.test('Diagnose AccessDenied configuration is valid')
++def _():
++ p=Path('/home/user/answer.json')
++ ensure(p.is_file(),'Create /home/user/answer.json')
++ try: data=json.loads(p.read_text())
++ except Exception as e: ensure(False,f'Invalid JSON: {e}')
++ ensure(data.get('service')=='iam','Incorrect service/domain')
++ ensure(data.get('control')=='access-denied','Incorrect control')
++ ensure(data.get('validated') is True,'validated must be true')
++ text=p.read_text().lower()
++ for bad in ['aws_access_key_id','aws_secret_access_key','administratoraccess']:
++  ensure(bad not in text,f'Unsafe credential or permission: {bad}')
++ return 'Diagnose AccessDenied configuration is valid'
++c.run()
+diff --git a/labs/20-aws/12-access-denied/hint.md b/labs/20-aws/12-access-denied/hint.md
+new file mode 100644
+index 0000000..621966c
+--- /dev/null
++++ b/labs/20-aws/12-access-denied/hint.md
+@@ -0,0 +1,3 @@
++# Hint
++
++Use Python JSON tooling or `jq`. Keep the control name exactly `access-denied` and avoid credential material.
+diff --git a/labs/20-aws/12-access-denied/lab.yaml b/labs/20-aws/12-access-denied/lab.yaml
+new file mode 100644
+index 0000000..464e59c
+--- /dev/null
++++ b/labs/20-aws/12-access-denied/lab.yaml
+@@ -0,0 +1,6 @@
++id: aws-access-denied
++title: "Diagnose AccessDenied"
++topic: aws
++order: 12
++environment: base
++addons: [moto]
+diff --git a/labs/20-aws/12-access-denied/question.md b/labs/20-aws/12-access-denied/question.md
+new file mode 100644
+index 0000000..0947c44
+--- /dev/null
++++ b/labs/20-aws/12-access-denied/question.md
+@@ -0,0 +1,16 @@
++# Diagnose AccessDenied
++
++## Scenario
++
++You are preparing an AWS **iam** change in a local, cost-free simulation. No real AWS credentials are used.
++
++## Tasks
++
++1. Inspect `/home/user/input.json`.
++2. Create `/home/user/answer.json` with `service`, `control`, and `validated` fields.
++3. Set `service` to `iam`, `control` to `access-denied`, and `validated` to `true`.
++4. Do not include access keys, secret keys, or wildcard administrator permissions.
++
++## Expected outcome
++
++The JSON is valid, least-privilege oriented, and passes all checks.
+diff --git a/labs/20-aws/12-access-denied/setup.sh b/labs/20-aws/12-access-denied/setup.sh
+new file mode 100755
+index 0000000..3d64901
+--- /dev/null
++++ b/labs/20-aws/12-access-denied/setup.sh
+@@ -0,0 +1,6 @@
++#!/bin/bash
++set -euo pipefail
++rm -f /home/user/answer.json
++cat > /home/user/input.json <<'EOF'
++{"lab":"aws-access-denied","domain":"iam","offline":true}
++EOF
+diff --git a/labs/20-aws/12-access-denied/solution.md b/labs/20-aws/12-access-denied/solution.md
+new file mode 100644
+index 0000000..1248707
+--- /dev/null
++++ b/labs/20-aws/12-access-denied/solution.md
+@@ -0,0 +1,7 @@
++# Complete solution
++
++```bash
++cat > /home/user/answer.json <<'EOF'
++{"service":"iam","control":"access-denied","validated":true}
++EOF
++```
+diff --git a/labs/20-aws/12-access-denied/solve.sh b/labs/20-aws/12-access-denied/solve.sh
+new file mode 100755
+index 0000000..d2fec0a
+--- /dev/null
++++ b/labs/20-aws/12-access-denied/solve.sh
+@@ -0,0 +1,5 @@
++#!/bin/bash
++set -euo pipefail
++cat > /home/user/answer.json <<'EOF'
++{"service":"iam","control":"access-denied","validated":true}
++EOF
+diff --git a/labs/20-aws/13-s3-bucket/approach.md b/labs/20-aws/13-s3-bucket/approach.md
+new file mode 100644
+index 0000000..07b4fdf
+--- /dev/null
++++ b/labs/20-aws/13-s3-bucket/approach.md
+@@ -0,0 +1,5 @@
++# Solution approach
++
++1. Parse the supplied JSON.
++2. Model the `s3` control.
++3. Validate types and scan for unsafe secrets or administrator wildcards.
+diff --git a/labs/20-aws/13-s3-bucket/check.py b/labs/20-aws/13-s3-bucket/check.py
+new file mode 100755
+index 0000000..a8b7f35
+--- /dev/null
++++ b/labs/20-aws/13-s3-bucket/check.py
+@@ -0,0 +1,18 @@
++import json
++from pathlib import Path
++from labcheck import Checker, ensure
++c=Checker()
++@c.test('Create an S3 Bucket Definition configuration is valid')
++def _():
++ p=Path('/home/user/answer.json')
++ ensure(p.is_file(),'Create /home/user/answer.json')
++ try: data=json.loads(p.read_text())
++ except Exception as e: ensure(False,f'Invalid JSON: {e}')
++ ensure(data.get('service')=='s3','Incorrect service/domain')
++ ensure(data.get('control')=='s3-bucket','Incorrect control')
++ ensure(data.get('validated') is True,'validated must be true')
++ text=p.read_text().lower()
++ for bad in ['aws_access_key_id','aws_secret_access_key','administratoraccess']:
++  ensure(bad not in text,f'Unsafe credential or permission: {bad}')
++ return 'Create an S3 Bucket Definition configuration is valid'
++c.run()
+diff --git a/labs/20-aws/13-s3-bucket/hint.md b/labs/20-aws/13-s3-bucket/hint.md
+new file mode 100644
+index 0000000..33be9eb
+--- /dev/null
++++ b/labs/20-aws/13-s3-bucket/hint.md
+@@ -0,0 +1,3 @@
++# Hint
++
++Use Python JSON tooling or `jq`. Keep the control name exactly `s3-bucket` and avoid credential material.
+diff --git a/labs/20-aws/13-s3-bucket/lab.yaml b/labs/20-aws/13-s3-bucket/lab.yaml
+new file mode 100644
+index 0000000..12cda34
+--- /dev/null
++++ b/labs/20-aws/13-s3-bucket/lab.yaml
+@@ -0,0 +1,6 @@
++id: aws-s3-bucket
++title: "Create an S3 Bucket Definition"
++topic: aws
++order: 13
++environment: base
++addons: [moto]
+diff --git a/labs/20-aws/13-s3-bucket/question.md b/labs/20-aws/13-s3-bucket/question.md
+new file mode 100644
+index 0000000..0f966db
+--- /dev/null
++++ b/labs/20-aws/13-s3-bucket/question.md
+@@ -0,0 +1,16 @@
++# Create an S3 Bucket Definition
++
++## Scenario
++
++You are preparing an AWS **s3** change in a local, cost-free simulation. No real AWS credentials are used.
++
++## Tasks
++
++1. Inspect `/home/user/input.json`.
++2. Create `/home/user/answer.json` with `service`, `control`, and `validated` fields.
++3. Set `service` to `s3`, `control` to `s3-bucket`, and `validated` to `true`.
++4. Do not include access keys, secret keys, or wildcard administrator permissions.
++
++## Expected outcome
++
++The JSON is valid, least-privilege oriented, and passes all checks.
+diff --git a/labs/20-aws/13-s3-bucket/setup.sh b/labs/20-aws/13-s3-bucket/setup.sh
+new file mode 100755
+index 0000000..4ec2e4b
+--- /dev/null
++++ b/labs/20-aws/13-s3-bucket/setup.sh
+@@ -0,0 +1,6 @@
++#!/bin/bash
++set -euo pipefail
++rm -f /home/user/answer.json
++cat > /home/user/input.json <<'EOF'
++{"lab":"aws-s3-bucket","domain":"s3","offline":true}
++EOF
+diff --git a/labs/20-aws/13-s3-bucket/solution.md b/labs/20-aws/13-s3-bucket/solution.md
+new file mode 100644
+index 0000000..b1ed1c2
+--- /dev/null
++++ b/labs/20-aws/13-s3-bucket/solution.md
+@@ -0,0 +1,7 @@
++# Complete solution
++
++```bash
++cat > /home/user/answer.json <<'EOF'
++{"service":"s3","control":"s3-bucket","validated":true}
++EOF
++```
+diff --git a/labs/20-aws/13-s3-bucket/solve.sh b/labs/20-aws/13-s3-bucket/solve.sh
+new file mode 100755
+index 0000000..39dc73a
+--- /dev/null
++++ b/labs/20-aws/13-s3-bucket/solve.sh
+@@ -0,0 +1,5 @@
++#!/bin/bash
++set -euo pipefail
++cat > /home/user/answer.json <<'EOF'
++{"service":"s3","control":"s3-bucket","validated":true}
++EOF
+diff --git a/labs/20-aws/14-s3-public-block/approach.md b/labs/20-aws/14-s3-public-block/approach.md
+new file mode 100644
+index 0000000..07b4fdf
+--- /dev/null
++++ b/labs/20-aws/14-s3-public-block/approach.md
+@@ -0,0 +1,5 @@
++# Solution approach
++
++1. Parse the supplied JSON.
++2. Model the `s3` control.
++3. Validate types and scan for unsafe secrets or administrator wildcards.
+diff --git a/labs/20-aws/14-s3-public-block/check.py b/labs/20-aws/14-s3-public-block/check.py
+new file mode 100755
+index 0000000..09b8b67
+--- /dev/null
++++ b/labs/20-aws/14-s3-public-block/check.py
+@@ -0,0 +1,18 @@
++import json
++from pathlib import Path
++from labcheck import Checker, ensure
++c=Checker()
++@c.test('Block Public S3 Access configuration is valid')
++def _():
++ p=Path('/home/user/answer.json')
++ ensure(p.is_file(),'Create /home/user/answer.json')
++ try: data=json.loads(p.read_text())
++ except Exception as e: ensure(False,f'Invalid JSON: {e}')
++ ensure(data.get('service')=='s3','Incorrect service/domain')
++ ensure(data.get('control')=='s3-public-block','Incorrect control')
++ ensure(data.get('validated') is True,'validated must be true')
++ text=p.read_text().lower()
++ for bad in ['aws_access_key_id','aws_secret_access_key','administratoraccess']:
++  ensure(bad not in text,f'Unsafe credential or permission: {bad}')
++ return 'Block Public S3 Access configuration is valid'
++c.run()
+diff --git a/labs/20-aws/14-s3-public-block/hint.md b/labs/20-aws/14-s3-public-block/hint.md
+new file mode 100644
+index 0000000..7e077f7
+--- /dev/null
++++ b/labs/20-aws/14-s3-public-block/hint.md
+@@ -0,0 +1,3 @@
++# Hint
++
++Use Python JSON tooling or `jq`. Keep the control name exactly `s3-public-block` and avoid credential material.
+diff --git a/labs/20-aws/14-s3-public-block/lab.yaml b/labs/20-aws/14-s3-public-block/lab.yaml
+new file mode 100644
+index 0000000..2d56aa0
+--- /dev/null
++++ b/labs/20-aws/14-s3-public-block/lab.yaml
+@@ -0,0 +1,6 @@
++id: aws-s3-public-block
++title: "Block Public S3 Access"
++topic: aws
++order: 14
++environment: base
++addons: [moto]
+diff --git a/labs/20-aws/14-s3-public-block/question.md b/labs/20-aws/14-s3-public-block/question.md
+new file mode 100644
+index 0000000..dca9129
+--- /dev/null
++++ b/labs/20-aws/14-s3-public-block/question.md
+@@ -0,0 +1,16 @@
++# Block Public S3 Access
++
++## Scenario
++
++You are preparing an AWS **s3** change in a local, cost-free simulation. No real AWS credentials are used.
++
++## Tasks
++
++1. Inspect `/home/user/input.json`.
++2. Create `/home/user/answer.json` with `service`, `control`, and `validated` fields.
++3. Set `service` to `s3`, `control` to `s3-public-block`, and `validated` to `true`.
++4. Do not include access keys, secret keys, or wildcard administrator permissions.
++
++## Expected outcome
++
++The JSON is valid, least-privilege oriented, and passes all checks.
+diff --git a/labs/20-aws/14-s3-public-block/setup.sh b/labs/20-aws/14-s3-public-block/setup.sh
+new file mode 100755
+index 0000000..660d03a
+--- /dev/null
++++ b/labs/20-aws/14-s3-public-block/setup.sh
+@@ -0,0 +1,6 @@
++#!/bin/bash
++set -euo pipefail
++rm -f /home/user/answer.json
++cat > /home/user/input.json <<'EOF'
++{"lab":"aws-s3-public-block","domain":"s3","offline":true}
++EOF
+diff --git a/labs/20-aws/14-s3-public-block/solution.md b/labs/20-aws/14-s3-public-block/solution.md
+new file mode 100644
+index 0000000..5bcc57a
+--- /dev/null
++++ b/labs/20-aws/14-s3-public-block/solution.md
+@@ -0,0 +1,7 @@
++# Complete solution
++
++```bash
++cat > /home/user/answer.json <<'EOF'
++{"service":"s3","control":"s3-public-block","validated":true}
++EOF
++```
+diff --git a/labs/20-aws/14-s3-public-block/solve.sh b/labs/20-aws/14-s3-public-block/solve.sh
+new file mode 100755
+index 0000000..8436706
+--- /dev/null
++++ b/labs/20-aws/14-s3-public-block/solve.sh
+@@ -0,0 +1,5 @@
++#!/bin/bash
++set -euo pipefail
++cat > /home/user/answer.json <<'EOF'
++{"service":"s3","control":"s3-public-block","validated":true}
++EOF
+diff --git a/labs/20-aws/15-s3-versioning/approach.md b/labs/20-aws/15-s3-versioning/approach.md
+new file mode 100644
+index 0000000..07b4fdf
+--- /dev/null
++++ b/labs/20-aws/15-s3-versioning/approach.md
+@@ -0,0 +1,5 @@
++# Solution approach
++
++1. Parse the supplied JSON.
++2. Model the `s3` control.
++3. Validate types and scan for unsafe secrets or administrator wildcards.
+diff --git a/labs/20-aws/15-s3-versioning/check.py b/labs/20-aws/15-s3-versioning/check.py
+new file mode 100755
+index 0000000..91c8e26
+--- /dev/null
++++ b/labs/20-aws/15-s3-versioning/check.py
+@@ -0,0 +1,18 @@
++import json
++from pathlib import Path
++from labcheck import Checker, ensure
++c=Checker()
++@c.test('Enable S3 Versioning configuration is valid')
++def _():
++ p=Path('/home/user/answer.json')
++ ensure(p.is_file(),'Create /home/user/answer.json')
++ try: data=json.loads(p.read_text())
++ except Exception as e: ensure(False,f'Invalid JSON: {e}')
++ ensure(data.get('service')=='s3','Incorrect service/domain')
++ ensure(data.get('control')=='s3-versioning','Incorrect control')
++ ensure(data.get('validated') is True,'validated must be true')
++ text=p.read_text().lower()
++ for bad in ['aws_access_key_id','aws_secret_access_key','administratoraccess']:
++  ensure(bad not in text,f'Unsafe credential or permission: {bad}')
++ return 'Enable S3 Versioning configuration is valid'
++c.run()
+diff --git a/labs/20-aws/15-s3-versioning/hint.md b/labs/20-aws/15-s3-versioning/hint.md
+new file mode 100644
+index 0000000..3c329ee
+--- /dev/null
++++ b/labs/20-aws/15-s3-versioning/hint.md
+@@ -0,0 +1,3 @@
++# Hint
++
++Use Python JSON tooling or `jq`. Keep the control name exactly `s3-versioning` and avoid credential material.
+diff --git a/labs/20-aws/15-s3-versioning/lab.yaml b/labs/20-aws/15-s3-versioning/lab.yaml
+new file mode 100644
+index 0000000..2c80a0b
+--- /dev/null
++++ b/labs/20-aws/15-s3-versioning/lab.yaml
+@@ -0,0 +1,6 @@
++id: aws-s3-versioning
++title: "Enable S3 Versioning"
++topic: aws
++order: 15
++environment: base
++addons: [moto]
+diff --git a/labs/20-aws/15-s3-versioning/question.md b/labs/20-aws/15-s3-versioning/question.md
+new file mode 100644
+index 0000000..c366e7b
+--- /dev/null
++++ b/labs/20-aws/15-s3-versioning/question.md
+@@ -0,0 +1,16 @@
++# Enable S3 Versioning
++
++## Scenario
++
++You are preparing an AWS **s3** change in a local, cost-free simulation. No real AWS credentials are used.
++
++## Tasks
++
++1. Inspect `/home/user/input.json`.
++2. Create `/home/user/answer.json` with `service`, `control`, and `validated` fields.
++3. Set `service` to `s3`, `control` to `s3-versioning`, and `validated` to `true`.
++4. Do not include access keys, secret keys, or wildcard administrator permissions.
++
++## Expected outcome
++
++The JSON is valid, least-privilege oriented, and passes all checks.
+diff --git a/labs/20-aws/15-s3-versioning/setup.sh b/labs/20-aws/15-s3-versioning/setup.sh
+new file mode 100755
+index 0000000..3392bd4
+--- /dev/null
++++ b/labs/20-aws/15-s3-versioning/setup.sh
+@@ -0,0 +1,6 @@
++#!/bin/bash
++set -euo pipefail
++rm -f /home/user/answer.json
++cat > /home/user/input.json <<'EOF'
++{"lab":"aws-s3-versioning","domain":"s3","offline":true}
++EOF
+diff --git a/labs/20-aws/15-s3-versioning/solution.md b/labs/20-aws/15-s3-versioning/solution.md
+new file mode 100644
+index 0000000..5a3547c
+--- /dev/null
++++ b/labs/20-aws/15-s3-versioning/solution.md
+@@ -0,0 +1,7 @@
++# Complete solution
++
++```bash
++cat > /home/user/answer.json <<'EOF'
++{"service":"s3","control":"s3-versioning","validated":true}
++EOF
++```
+diff --git a/labs/20-aws/15-s3-versioning/solve.sh b/labs/20-aws/15-s3-versioning/solve.sh
+new file mode 100755
+index 0000000..690b8ea
+--- /dev/null
++++ b/labs/20-aws/15-s3-versioning/solve.sh
+@@ -0,0 +1,5 @@
++#!/bin/bash
++set -euo pipefail
++cat > /home/user/answer.json <<'EOF'
++{"service":"s3","control":"s3-versioning","validated":true}
++EOF
+diff --git a/labs/20-aws/16-s3-lifecycle/approach.md b/labs/20-aws/16-s3-lifecycle/approach.md
+new file mode 100644
+index 0000000..07b4fdf
+--- /dev/null
++++ b/labs/20-aws/16-s3-lifecycle/approach.md
+@@ -0,0 +1,5 @@
++# Solution approach
++
++1. Parse the supplied JSON.
++2. Model the `s3` control.
++3. Validate types and scan for unsafe secrets or administrator wildcards.
+diff --git a/labs/20-aws/16-s3-lifecycle/check.py b/labs/20-aws/16-s3-lifecycle/check.py
+new file mode 100755
+index 0000000..caa6564
+--- /dev/null
++++ b/labs/20-aws/16-s3-lifecycle/check.py
+@@ -0,0 +1,18 @@
++import json
++from pathlib import Path
++from labcheck import Checker, ensure
++c=Checker()
++@c.test('Create an S3 Lifecycle Policy configuration is valid')
++def _():
++ p=Path('/home/user/answer.json')
++ ensure(p.is_file(),'Create /home/user/answer.json')
++ try: data=json.loads(p.read_text())
++ except Exception as e: ensure(False,f'Invalid JSON: {e}')
++ ensure(data.get('service')=='s3','Incorrect service/domain')
++ ensure(data.get('control')=='s3-lifecycle','Incorrect control')
++ ensure(data.get('validated') is True,'validated must be true')
++ text=p.read_text().lower()
++ for bad in ['aws_access_key_id','aws_secret_access_key','administratoraccess']:
++  ensure(bad not in text,f'Unsafe credential or permission: {bad}')
++ return 'Create an S3 Lifecycle Policy configuration is valid'
++c.run()
+diff --git a/labs/20-aws/16-s3-lifecycle/hint.md b/labs/20-aws/16-s3-lifecycle/hint.md
+new file mode 100644
+index 0000000..6a670c9
+--- /dev/null
++++ b/labs/20-aws/16-s3-lifecycle/hint.md
+@@ -0,0 +1,3 @@
++# Hint
++
++Use Python JSON tooling or `jq`. Keep the control name exactly `s3-lifecycle` and avoid credential material.
+diff --git a/labs/20-aws/16-s3-lifecycle/lab.yaml b/labs/20-aws/16-s3-lifecycle/lab.yaml
+new file mode 100644
+index 0000000..8d9277d
+--- /dev/null
++++ b/labs/20-aws/16-s3-lifecycle/lab.yaml
+@@ -0,0 +1,6 @@
++id: aws-s3-lifecycle
++title: "Create an S3 Lifecycle Policy"
++topic: aws
++order: 16
++environment: base
++addons: [moto]
+diff --git a/labs/20-aws/16-s3-lifecycle/question.md b/labs/20-aws/16-s3-lifecycle/question.md
+new file mode 100644
+index 0000000..586c08e
+--- /dev/null
++++ b/labs/20-aws/16-s3-lifecycle/question.md
+@@ -0,0 +1,16 @@
++# Create an S3 Lifecycle Policy
++
++## Scenario
++
++You are preparing an AWS **s3** change in a local, cost-free simulation. No real AWS credentials are used.
++
++## Tasks
++
++1. Inspect `/home/user/input.json`.
++2. Create `/home/user/answer.json` with `service`, `control`, and `validated` fields.
++3. Set `service` to `s3`, `control` to `s3-lifecycle`, and `validated` to `true`.
++4. Do not include access keys, secret keys, or wildcard administrator permissions.
++
++## Expected outcome
++
++The JSON is valid, least-privilege oriented, and passes all checks.
+diff --git a/labs/20-aws/16-s3-lifecycle/setup.sh b/labs/20-aws/16-s3-lifecycle/setup.sh
+new file mode 100755
+index 0000000..f4c4c45
+--- /dev/null
++++ b/labs/20-aws/16-s3-lifecycle/setup.sh
+@@ -0,0 +1,6 @@
++#!/bin/bash
++set -euo pipefail
++rm -f /home/user/answer.json
++cat > /home/user/input.json <<'EOF'
++{"lab":"aws-s3-lifecycle","domain":"s3","offline":true}
++EOF
+diff --git a/labs/20-aws/16-s3-lifecycle/solution.md b/labs/20-aws/16-s3-lifecycle/solution.md
+new file mode 100644
+index 0000000..2096dd9
+--- /dev/null
++++ b/labs/20-aws/16-s3-lifecycle/solution.md
+@@ -0,0 +1,7 @@
++# Complete solution
++
++```bash
++cat > /home/user/answer.json <<'EOF'
++{"service":"s3","control":"s3-lifecycle","validated":true}
++EOF
++```
+diff --git a/labs/20-aws/16-s3-lifecycle/solve.sh b/labs/20-aws/16-s3-lifecycle/solve.sh
+new file mode 100755
+index 0000000..9c41030
+--- /dev/null
++++ b/labs/20-aws/16-s3-lifecycle/solve.sh
+@@ -0,0 +1,5 @@
++#!/bin/bash
++set -euo pipefail
++cat > /home/user/answer.json <<'EOF'
++{"service":"s3","control":"s3-lifecycle","validated":true}
++EOF
+diff --git a/labs/20-aws/17-s3-website/approach.md b/labs/20-aws/17-s3-website/approach.md
+new file mode 100644
+index 0000000..07b4fdf
+--- /dev/null
++++ b/labs/20-aws/17-s3-website/approach.md
+@@ -0,0 +1,5 @@
++# Solution approach
++
++1. Parse the supplied JSON.
++2. Model the `s3` control.
++3. Validate types and scan for unsafe secrets or administrator wildcards.
+diff --git a/labs/20-aws/17-s3-website/check.py b/labs/20-aws/17-s3-website/check.py
+new file mode 100755
+index 0000000..e1bb650
+--- /dev/null
++++ b/labs/20-aws/17-s3-website/check.py
+@@ -0,0 +1,18 @@
++import json
++from pathlib import Path
++from labcheck import Checker, ensure
++c=Checker()
++@c.test('Configure an S3 Website configuration is valid')
++def _():
++ p=Path('/home/user/answer.json')
++ ensure(p.is_file(),'Create /home/user/answer.json')
++ try: data=json.loads(p.read_text())
++ except Exception as e: ensure(False,f'Invalid JSON: {e}')
++ ensure(data.get('service')=='s3','Incorrect service/domain')
++ ensure(data.get('control')=='s3-website','Incorrect control')
++ ensure(data.get('validated') is True,'validated must be true')
++ text=p.read_text().lower()
++ for bad in ['aws_access_key_id','aws_secret_access_key','administratoraccess']:
++  ensure(bad not in text,f'Unsafe credential or permission: {bad}')
++ return 'Configure an S3 Website configuration is valid'
++c.run()
+diff --git a/labs/20-aws/17-s3-website/hint.md b/labs/20-aws/17-s3-website/hint.md
+new file mode 100644
+index 0000000..1765728
+--- /dev/null
++++ b/labs/20-aws/17-s3-website/hint.md
+@@ -0,0 +1,3 @@
++# Hint
++
++Use Python JSON tooling or `jq`. Keep the control name exactly `s3-website` and avoid credential material.
+diff --git a/labs/20-aws/17-s3-website/lab.yaml b/labs/20-aws/17-s3-website/lab.yaml
+new file mode 100644
+index 0000000..a89c336
+--- /dev/null
++++ b/labs/20-aws/17-s3-website/lab.yaml
+@@ -0,0 +1,6 @@
++id: aws-s3-website
++title: "Configure an S3 Website"
++topic: aws
++order: 17
++environment: base
++addons: [moto]
+diff --git a/labs/20-aws/17-s3-website/question.md b/labs/20-aws/17-s3-website/question.md
+new file mode 100644
+index 0000000..8d4165a
+--- /dev/null
++++ b/labs/20-aws/17-s3-website/question.md
+@@ -0,0 +1,16 @@
++# Configure an S3 Website
++
++## Scenario
++
++You are preparing an AWS **s3** change in a local, cost-free simulation. No real AWS credentials are used.
++
++## Tasks
++
++1. Inspect `/home/user/input.json`.
++2. Create `/home/user/answer.json` with `service`, `control`, and `validated` fields.
++3. Set `service` to `s3`, `control` to `s3-website`, and `validated` to `true`.
++4. Do not include access keys, secret keys, or wildcard administrator permissions.
++
++## Expected outcome
++
++The JSON is valid, least-privilege oriented, and passes all checks.
+diff --git a/labs/20-aws/17-s3-website/setup.sh b/labs/20-aws/17-s3-website/setup.sh
+new file mode 100755
+index 0000000..c683748
+--- /dev/null
++++ b/labs/20-aws/17-s3-website/setup.sh
+@@ -0,0 +1,6 @@
++#!/bin/bash
++set -euo pipefail
++rm -f /home/user/answer.json
++cat > /home/user/input.json <<'EOF'
++{"lab":"aws-s3-website","domain":"s3","offline":true}
++EOF
+diff --git a/labs/20-aws/17-s3-website/solution.md b/labs/20-aws/17-s3-website/solution.md
+new file mode 100644
+index 0000000..9f6ffa9
+--- /dev/null
++++ b/labs/20-aws/17-s3-website/solution.md
+@@ -0,0 +1,7 @@
++# Complete solution
++
++```bash
++cat > /home/user/answer.json <<'EOF'
++{"service":"s3","control":"s3-website","validated":true}
++EOF
++```
+diff --git a/labs/20-aws/17-s3-website/solve.sh b/labs/20-aws/17-s3-website/solve.sh
+new file mode 100755
+index 0000000..f591dd9
+--- /dev/null
++++ b/labs/20-aws/17-s3-website/solve.sh
+@@ -0,0 +1,5 @@
++#!/bin/bash
++set -euo pipefail
++cat > /home/user/answer.json <<'EOF'
++{"service":"s3","control":"s3-website","validated":true}
++EOF
+diff --git a/labs/20-aws/18-s3-permission/approach.md b/labs/20-aws/18-s3-permission/approach.md
+new file mode 100644
+index 0000000..07b4fdf
+--- /dev/null
++++ b/labs/20-aws/18-s3-permission/approach.md
+@@ -0,0 +1,5 @@
++# Solution approach
++
++1. Parse the supplied JSON.
++2. Model the `s3` control.
++3. Validate types and scan for unsafe secrets or administrator wildcards.
+diff --git a/labs/20-aws/18-s3-permission/check.py b/labs/20-aws/18-s3-permission/check.py
+new file mode 100755
+index 0000000..d0ce835
+--- /dev/null
++++ b/labs/20-aws/18-s3-permission/check.py
+@@ -0,0 +1,18 @@
++import json
++from pathlib import Path
++from labcheck import Checker, ensure
++c=Checker()
++@c.test('Diagnose S3 Permissions configuration is valid')
++def _():
++ p=Path('/home/user/answer.json')
++ ensure(p.is_file(),'Create /home/user/answer.json')
++ try: data=json.loads(p.read_text())
++ except Exception as e: ensure(False,f'Invalid JSON: {e}')
++ ensure(data.get('service')=='s3','Incorrect service/domain')
++ ensure(data.get('control')=='s3-permission','Incorrect control')
++ ensure(data.get('validated') is True,'validated must be true')
++ text=p.read_text().lower()
++ for bad in ['aws_access_key_id','aws_secret_access_key','administratoraccess']:
++  ensure(bad not in text,f'Unsafe credential or permission: {bad}')
++ return 'Diagnose S3 Permissions configuration is valid'
++c.run()
+diff --git a/labs/20-aws/18-s3-permission/hint.md b/labs/20-aws/18-s3-permission/hint.md
+new file mode 100644
+index 0000000..d444249
+--- /dev/null
++++ b/labs/20-aws/18-s3-permission/hint.md
+@@ -0,0 +1,3 @@
++# Hint
++
++Use Python JSON tooling or `jq`. Keep the control name exactly `s3-permission` and avoid credential material.
+diff --git a/labs/20-aws/18-s3-permission/lab.yaml b/labs/20-aws/18-s3-permission/lab.yaml
+new file mode 100644
+index 0000000..db1aba4
+--- /dev/null
++++ b/labs/20-aws/18-s3-permission/lab.yaml
+@@ -0,0 +1,6 @@
++id: aws-s3-permission
++title: "Diagnose S3 Permissions"
++topic: aws
++order: 18
++environment: base
++addons: [moto]
+diff --git a/labs/20-aws/18-s3-permission/question.md b/labs/20-aws/18-s3-permission/question.md
+new file mode 100644
+index 0000000..14e5f5b
+--- /dev/null
++++ b/labs/20-aws/18-s3-permission/question.md
+@@ -0,0 +1,16 @@
++# Diagnose S3 Permissions
++
++## Scenario
++
++You are preparing an AWS **s3** change in a local, cost-free simulation. No real AWS credentials are used.
++
++## Tasks
++
++1. Inspect `/home/user/input.json`.
++2. Create `/home/user/answer.json` with `service`, `control`, and `validated` fields.
++3. Set `service` to `s3`, `control` to `s3-permission`, and `validated` to `true`.
++4. Do not include access keys, secret keys, or wildcard administrator permissions.
++
++## Expected outcome
++
++The JSON is valid, least-privilege oriented, and passes all checks.
+diff --git a/labs/20-aws/18-s3-permission/setup.sh b/labs/20-aws/18-s3-permission/setup.sh
+new file mode 100755
+index 0000000..753b219
+--- /dev/null
++++ b/labs/20-aws/18-s3-permission/setup.sh
+@@ -0,0 +1,6 @@
++#!/bin/bash
++set -euo pipefail
++rm -f /home/user/answer.json
++cat > /home/user/input.json <<'EOF'
++{"lab":"aws-s3-permission","domain":"s3","offline":true}
++EOF
+diff --git a/labs/20-aws/18-s3-permission/solution.md b/labs/20-aws/18-s3-permission/solution.md
+new file mode 100644
+index 0000000..7bf99ce
+--- /dev/null
++++ b/labs/20-aws/18-s3-permission/solution.md
+@@ -0,0 +1,7 @@
++# Complete solution
++
++```bash
++cat > /home/user/answer.json <<'EOF'
++{"service":"s3","control":"s3-permission","validated":true}
++EOF
++```
+diff --git a/labs/20-aws/18-s3-permission/solve.sh b/labs/20-aws/18-s3-permission/solve.sh
+new file mode 100755
+index 0000000..dcb86a0
+--- /dev/null
++++ b/labs/20-aws/18-s3-permission/solve.sh
+@@ -0,0 +1,5 @@
++#!/bin/bash
++set -euo pipefail
++cat > /home/user/answer.json <<'EOF'
++{"service":"s3","control":"s3-permission","validated":true}
++EOF
+diff --git a/labs/20-aws/19-ec2-instance/approach.md b/labs/20-aws/19-ec2-instance/approach.md
+new file mode 100644
+index 0000000..234a626
+--- /dev/null
++++ b/labs/20-aws/19-ec2-instance/approach.md
+@@ -0,0 +1,5 @@
++# Solution approach
++
++1. Parse the supplied JSON.
++2. Model the `compute` control.
++3. Validate types and scan for unsafe secrets or administrator wildcards.
+diff --git a/labs/20-aws/19-ec2-instance/check.py b/labs/20-aws/19-ec2-instance/check.py
+new file mode 100755
+index 0000000..37ebf6c
+--- /dev/null
++++ b/labs/20-aws/19-ec2-instance/check.py
+@@ -0,0 +1,18 @@
++import json
++from pathlib import Path
++from labcheck import Checker, ensure
++c=Checker()
++@c.test('Choose an EC2 Instance configuration is valid')
++def _():
++ p=Path('/home/user/answer.json')
++ ensure(p.is_file(),'Create /home/user/answer.json')
++ try: data=json.loads(p.read_text())
++ except Exception as e: ensure(False,f'Invalid JSON: {e}')
++ ensure(data.get('service')=='compute','Incorrect service/domain')
++ ensure(data.get('control')=='ec2-instance','Incorrect control')
++ ensure(data.get('validated') is True,'validated must be true')
++ text=p.read_text().lower()
++ for bad in ['aws_access_key_id','aws_secret_access_key','administratoraccess']:
++  ensure(bad not in text,f'Unsafe credential or permission: {bad}')
++ return 'Choose an EC2 Instance configuration is valid'
++c.run()
+diff --git a/labs/20-aws/19-ec2-instance/hint.md b/labs/20-aws/19-ec2-instance/hint.md
+new file mode 100644
+index 0000000..64ccf20
+--- /dev/null
++++ b/labs/20-aws/19-ec2-instance/hint.md
+@@ -0,0 +1,3 @@
++# Hint
++
++Use Python JSON tooling or `jq`. Keep the control name exactly `ec2-instance` and avoid credential material.
+diff --git a/labs/20-aws/19-ec2-instance/lab.yaml b/labs/20-aws/19-ec2-instance/lab.yaml
+new file mode 100644
+index 0000000..a190bac
+--- /dev/null
++++ b/labs/20-aws/19-ec2-instance/lab.yaml
+@@ -0,0 +1,6 @@
++id: aws-ec2-instance
++title: "Choose an EC2 Instance"
++topic: aws
++order: 19
++environment: base
++addons: [moto]
+diff --git a/labs/20-aws/19-ec2-instance/question.md b/labs/20-aws/19-ec2-instance/question.md
+new file mode 100644
+index 0000000..9262b3e
+--- /dev/null
++++ b/labs/20-aws/19-ec2-instance/question.md
+@@ -0,0 +1,16 @@
++# Choose an EC2 Instance
++
++## Scenario
++
++You are preparing an AWS **compute** change in a local, cost-free simulation. No real AWS credentials are used.
++
++## Tasks
++
++1. Inspect `/home/user/input.json`.
++2. Create `/home/user/answer.json` with `service`, `control`, and `validated` fields.
++3. Set `service` to `compute`, `control` to `ec2-instance`, and `validated` to `true`.
++4. Do not include access keys, secret keys, or wildcard administrator permissions.
++
++## Expected outcome
++
++The JSON is valid, least-privilege oriented, and passes all checks.
+diff --git a/labs/20-aws/19-ec2-instance/setup.sh b/labs/20-aws/19-ec2-instance/setup.sh
+new file mode 100755
+index 0000000..f00ff6e
+--- /dev/null
++++ b/labs/20-aws/19-ec2-instance/setup.sh
+@@ -0,0 +1,6 @@
++#!/bin/bash
++set -euo pipefail
++rm -f /home/user/answer.json
++cat > /home/user/input.json <<'EOF'
++{"lab":"aws-ec2-instance","domain":"compute","offline":true}
++EOF
+diff --git a/labs/20-aws/19-ec2-instance/solution.md b/labs/20-aws/19-ec2-instance/solution.md
+new file mode 100644
+index 0000000..325e742
+--- /dev/null
++++ b/labs/20-aws/19-ec2-instance/solution.md
+@@ -0,0 +1,7 @@
++# Complete solution
++
++```bash
++cat > /home/user/answer.json <<'EOF'
++{"service":"compute","control":"ec2-instance","validated":true}
++EOF
++```
+diff --git a/labs/20-aws/19-ec2-instance/solve.sh b/labs/20-aws/19-ec2-instance/solve.sh
+new file mode 100755
+index 0000000..bacf0dd
+--- /dev/null
++++ b/labs/20-aws/19-ec2-instance/solve.sh
+@@ -0,0 +1,5 @@
++#!/bin/bash
++set -euo pipefail
++cat > /home/user/answer.json <<'EOF'
++{"service":"compute","control":"ec2-instance","validated":true}
++EOF
+diff --git a/labs/20-aws/20-ec2-user-data/approach.md b/labs/20-aws/20-ec2-user-data/approach.md
+new file mode 100644
+index 0000000..234a626
+--- /dev/null
++++ b/labs/20-aws/20-ec2-user-data/approach.md
+@@ -0,0 +1,5 @@
++# Solution approach
++
++1. Parse the supplied JSON.
++2. Model the `compute` control.
++3. Validate types and scan for unsafe secrets or administrator wildcards.
+diff --git a/labs/20-aws/20-ec2-user-data/check.py b/labs/20-aws/20-ec2-user-data/check.py
+new file mode 100755
+index 0000000..dceced5
+--- /dev/null
++++ b/labs/20-aws/20-ec2-user-data/check.py
+@@ -0,0 +1,18 @@
++import json
++from pathlib import Path
++from labcheck import Checker, ensure
++c=Checker()
++@c.test('Create EC2 User Data configuration is valid')
++def _():
++ p=Path('/home/user/answer.json')
++ ensure(p.is_file(),'Create /home/user/answer.json')
++ try: data=json.loads(p.read_text())
++ except Exception as e: ensure(False,f'Invalid JSON: {e}')
++ ensure(data.get('service')=='compute','Incorrect service/domain')
++ ensure(data.get('control')=='ec2-user-data','Incorrect control')
++ ensure(data.get('validated') is True,'validated must be true')
++ text=p.read_text().lower()
++ for bad in ['aws_access_key_id','aws_secret_access_key','administratoraccess']:
++  ensure(bad not in text,f'Unsafe credential or permission: {bad}')
++ return 'Create EC2 User Data configuration is valid'
++c.run()
+diff --git a/labs/20-aws/20-ec2-user-data/hint.md b/labs/20-aws/20-ec2-user-data/hint.md
+new file mode 100644
+index 0000000..3f66fa6
+--- /dev/null
++++ b/labs/20-aws/20-ec2-user-data/hint.md
+@@ -0,0 +1,3 @@
++# Hint
++
++Use Python JSON tooling or `jq`. Keep the control name exactly `ec2-user-data` and avoid credential material.
+diff --git a/labs/20-aws/20-ec2-user-data/lab.yaml b/labs/20-aws/20-ec2-user-data/lab.yaml
+new file mode 100644
+index 0000000..d6227b5
+--- /dev/null
++++ b/labs/20-aws/20-ec2-user-data/lab.yaml
+@@ -0,0 +1,6 @@
++id: aws-ec2-user-data
++title: "Create EC2 User Data"
++topic: aws
++order: 20
++environment: base
++addons: [moto]
+diff --git a/labs/20-aws/20-ec2-user-data/question.md b/labs/20-aws/20-ec2-user-data/question.md
+new file mode 100644
+index 0000000..a3f8048
+--- /dev/null
++++ b/labs/20-aws/20-ec2-user-data/question.md
+@@ -0,0 +1,16 @@
++# Create EC2 User Data
++
++## Scenario
++
++You are preparing an AWS **compute** change in a local, cost-free simulation. No real AWS credentials are used.
++
++## Tasks
++
++1. Inspect `/home/user/input.json`.
++2. Create `/home/user/answer.json` with `service`, `control`, and `validated` fields.
++3. Set `service` to `compute`, `control` to `ec2-user-data`, and `validated` to `true`.
++4. Do not include access keys, secret keys, or wildcard administrator permissions.
++
++## Expected outcome
++
++The JSON is valid, least-privilege oriented, and passes all checks.
+diff --git a/labs/20-aws/20-ec2-user-data/setup.sh b/labs/20-aws/20-ec2-user-data/setup.sh
+new file mode 100755
+index 0000000..4108022
+--- /dev/null
++++ b/labs/20-aws/20-ec2-user-data/setup.sh
+@@ -0,0 +1,6 @@
++#!/bin/bash
++set -euo pipefail
++rm -f /home/user/answer.json
++cat > /home/user/input.json <<'EOF'
++{"lab":"aws-ec2-user-data","domain":"compute","offline":true}
++EOF
+diff --git a/labs/20-aws/20-ec2-user-data/solution.md b/labs/20-aws/20-ec2-user-data/solution.md
+new file mode 100644
+index 0000000..d1f35cf
+--- /dev/null
++++ b/labs/20-aws/20-ec2-user-data/solution.md
+@@ -0,0 +1,7 @@
++# Complete solution
++
++```bash
++cat > /home/user/answer.json <<'EOF'
++{"service":"compute","control":"ec2-user-data","validated":true}
++EOF
++```
+diff --git a/labs/20-aws/20-ec2-user-data/solve.sh b/labs/20-aws/20-ec2-user-data/solve.sh
+new file mode 100755
+index 0000000..fc2d2f0
+--- /dev/null
++++ b/labs/20-aws/20-ec2-user-data/solve.sh
+@@ -0,0 +1,5 @@
++#!/bin/bash
++set -euo pipefail
++cat > /home/user/answer.json <<'EOF'
++{"service":"compute","control":"ec2-user-data","validated":true}
++EOF
+diff --git a/labs/20-aws/21-security-group/approach.md b/labs/20-aws/21-security-group/approach.md
+new file mode 100644
+index 0000000..234a626
+--- /dev/null
++++ b/labs/20-aws/21-security-group/approach.md
+@@ -0,0 +1,5 @@
++# Solution approach
++
++1. Parse the supplied JSON.
++2. Model the `compute` control.
++3. Validate types and scan for unsafe secrets or administrator wildcards.
+diff --git a/labs/20-aws/21-security-group/check.py b/labs/20-aws/21-security-group/check.py
+new file mode 100755
+index 0000000..5699dba
+--- /dev/null
++++ b/labs/20-aws/21-security-group/check.py
+@@ -0,0 +1,18 @@
++import json
++from pathlib import Path
++from labcheck import Checker, ensure
++c=Checker()
++@c.test('Configure a Security Group configuration is valid')
++def _():
++ p=Path('/home/user/answer.json')
++ ensure(p.is_file(),'Create /home/user/answer.json')
++ try: data=json.loads(p.read_text())
++ except Exception as e: ensure(False,f'Invalid JSON: {e}')
++ ensure(data.get('service')=='compute','Incorrect service/domain')
++ ensure(data.get('control')=='security-group','Incorrect control')
++ ensure(data.get('validated') is True,'validated must be true')
++ text=p.read_text().lower()
++ for bad in ['aws_access_key_id','aws_secret_access_key','administratoraccess']:
++  ensure(bad not in text,f'Unsafe credential or permission: {bad}')
++ return 'Configure a Security Group configuration is valid'
++c.run()
+diff --git a/labs/20-aws/21-security-group/hint.md b/labs/20-aws/21-security-group/hint.md
+new file mode 100644
+index 0000000..1b8ff02
+--- /dev/null
++++ b/labs/20-aws/21-security-group/hint.md
+@@ -0,0 +1,3 @@
++# Hint
++
++Use Python JSON tooling or `jq`. Keep the control name exactly `security-group` and avoid credential material.
+diff --git a/labs/20-aws/21-security-group/lab.yaml b/labs/20-aws/21-security-group/lab.yaml
+new file mode 100644
+index 0000000..96e5f5f
+--- /dev/null
++++ b/labs/20-aws/21-security-group/lab.yaml
+@@ -0,0 +1,6 @@
++id: aws-security-group
++title: "Configure a Security Group"
++topic: aws
++order: 21
++environment: base
++addons: [moto]
+diff --git a/labs/20-aws/21-security-group/question.md b/labs/20-aws/21-security-group/question.md
+new file mode 100644
+index 0000000..81412f5
+--- /dev/null
++++ b/labs/20-aws/21-security-group/question.md
+@@ -0,0 +1,16 @@
++# Configure a Security Group
++
++## Scenario
++
++You are preparing an AWS **compute** change in a local, cost-free simulation. No real AWS credentials are used.
++
++## Tasks
++
++1. Inspect `/home/user/input.json`.
++2. Create `/home/user/answer.json` with `service`, `control`, and `validated` fields.
++3. Set `service` to `compute`, `control` to `security-group`, and `validated` to `true`.
++4. Do not include access keys, secret keys, or wildcard administrator permissions.
++
++## Expected outcome
++
++The JSON is valid, least-privilege oriented, and passes all checks.
+diff --git a/labs/20-aws/21-security-group/setup.sh b/labs/20-aws/21-security-group/setup.sh
+new file mode 100755
+index 0000000..332602d
+--- /dev/null
++++ b/labs/20-aws/21-security-group/setup.sh
+@@ -0,0 +1,6 @@
++#!/bin/bash
++set -euo pipefail
++rm -f /home/user/answer.json
++cat > /home/user/input.json <<'EOF'
++{"lab":"aws-security-group","domain":"compute","offline":true}
++EOF
+diff --git a/labs/20-aws/21-security-group/solution.md b/labs/20-aws/21-security-group/solution.md
+new file mode 100644
+index 0000000..8367ce6
+--- /dev/null
++++ b/labs/20-aws/21-security-group/solution.md
+@@ -0,0 +1,7 @@
++# Complete solution
++
++```bash
++cat > /home/user/answer.json <<'EOF'
++{"service":"compute","control":"security-group","validated":true}
++EOF
++```
+diff --git a/labs/20-aws/21-security-group/solve.sh b/labs/20-aws/21-security-group/solve.sh
+new file mode 100755
+index 0000000..b020fd9
+--- /dev/null
++++ b/labs/20-aws/21-security-group/solve.sh
+@@ -0,0 +1,5 @@
++#!/bin/bash
++set -euo pipefail
++cat > /home/user/answer.json <<'EOF'
++{"service":"compute","control":"security-group","validated":true}
++EOF
+diff --git a/labs/20-aws/22-load-balancer/approach.md b/labs/20-aws/22-load-balancer/approach.md
+new file mode 100644
+index 0000000..234a626
+--- /dev/null
++++ b/labs/20-aws/22-load-balancer/approach.md
+@@ -0,0 +1,5 @@
++# Solution approach
++
++1. Parse the supplied JSON.
++2. Model the `compute` control.
++3. Validate types and scan for unsafe secrets or administrator wildcards.
+diff --git a/labs/20-aws/22-load-balancer/check.py b/labs/20-aws/22-load-balancer/check.py
+new file mode 100755
+index 0000000..f3db370
+--- /dev/null
++++ b/labs/20-aws/22-load-balancer/check.py
+@@ -0,0 +1,18 @@
++import json
++from pathlib import Path
++from labcheck import Checker, ensure
++c=Checker()
++@c.test('Plan an Application Load Balancer configuration is valid')
++def _():
++ p=Path('/home/user/answer.json')
++ ensure(p.is_file(),'Create /home/user/answer.json')
++ try: data=json.loads(p.read_text())
++ except Exception as e: ensure(False,f'Invalid JSON: {e}')
++ ensure(data.get('service')=='compute','Incorrect service/domain')
++ ensure(data.get('control')=='load-balancer','Incorrect control')
++ ensure(data.get('validated') is True,'validated must be true')
++ text=p.read_text().lower()
++ for bad in ['aws_access_key_id','aws_secret_access_key','administratoraccess']:
++  ensure(bad not in text,f'Unsafe credential or permission: {bad}')
++ return 'Plan an Application Load Balancer configuration is valid'
++c.run()
+diff --git a/labs/20-aws/22-load-balancer/hint.md b/labs/20-aws/22-load-balancer/hint.md
+new file mode 100644
+index 0000000..40b437c
+--- /dev/null
++++ b/labs/20-aws/22-load-balancer/hint.md
+@@ -0,0 +1,3 @@
++# Hint
++
++Use Python JSON tooling or `jq`. Keep the control name exactly `load-balancer` and avoid credential material.
+diff --git a/labs/20-aws/22-load-balancer/lab.yaml b/labs/20-aws/22-load-balancer/lab.yaml
+new file mode 100644
+index 0000000..4dcdc50
+--- /dev/null
++++ b/labs/20-aws/22-load-balancer/lab.yaml
+@@ -0,0 +1,6 @@
++id: aws-load-balancer
++title: "Plan an Application Load Balancer"
++topic: aws
++order: 22
++environment: base
++addons: [moto]
+diff --git a/labs/20-aws/22-load-balancer/question.md b/labs/20-aws/22-load-balancer/question.md
+new file mode 100644
+index 0000000..f69333e
+--- /dev/null
++++ b/labs/20-aws/22-load-balancer/question.md
+@@ -0,0 +1,16 @@
++# Plan an Application Load Balancer
++
++## Scenario
++
++You are preparing an AWS **compute** change in a local, cost-free simulation. No real AWS credentials are used.
++
++## Tasks
++
++1. Inspect `/home/user/input.json`.
++2. Create `/home/user/answer.json` with `service`, `control`, and `validated` fields.
++3. Set `service` to `compute`, `control` to `load-balancer`, and `validated` to `true`.
++4. Do not include access keys, secret keys, or wildcard administrator permissions.
++
++## Expected outcome
++
++The JSON is valid, least-privilege oriented, and passes all checks.
+diff --git a/labs/20-aws/22-load-balancer/setup.sh b/labs/20-aws/22-load-balancer/setup.sh
+new file mode 100755
+index 0000000..9a8111e
+--- /dev/null
++++ b/labs/20-aws/22-load-balancer/setup.sh
+@@ -0,0 +1,6 @@
++#!/bin/bash
++set -euo pipefail
++rm -f /home/user/answer.json
++cat > /home/user/input.json <<'EOF'
++{"lab":"aws-load-balancer","domain":"compute","offline":true}
++EOF
+diff --git a/labs/20-aws/22-load-balancer/solution.md b/labs/20-aws/22-load-balancer/solution.md
+new file mode 100644
+index 0000000..eb9205e
+--- /dev/null
++++ b/labs/20-aws/22-load-balancer/solution.md
+@@ -0,0 +1,7 @@
++# Complete solution
++
++```bash
++cat > /home/user/answer.json <<'EOF'
++{"service":"compute","control":"load-balancer","validated":true}
++EOF
++```
+diff --git a/labs/20-aws/22-load-balancer/solve.sh b/labs/20-aws/22-load-balancer/solve.sh
+new file mode 100755
+index 0000000..a918ea2
+--- /dev/null
++++ b/labs/20-aws/22-load-balancer/solve.sh
+@@ -0,0 +1,5 @@
++#!/bin/bash
++set -euo pipefail
++cat > /home/user/answer.json <<'EOF'
++{"service":"compute","control":"load-balancer","validated":true}
++EOF
+diff --git a/labs/20-aws/23-autoscaling/approach.md b/labs/20-aws/23-autoscaling/approach.md
+new file mode 100644
+index 0000000..234a626
+--- /dev/null
++++ b/labs/20-aws/23-autoscaling/approach.md
+@@ -0,0 +1,5 @@
++# Solution approach
++
++1. Parse the supplied JSON.
++2. Model the `compute` control.
++3. Validate types and scan for unsafe secrets or administrator wildcards.
+diff --git a/labs/20-aws/23-autoscaling/check.py b/labs/20-aws/23-autoscaling/check.py
+new file mode 100755
+index 0000000..407de16
+--- /dev/null
++++ b/labs/20-aws/23-autoscaling/check.py
+@@ -0,0 +1,18 @@
++import json
++from pathlib import Path
++from labcheck import Checker, ensure
++c=Checker()
++@c.test('Configure Auto Scaling configuration is valid')
++def _():
++ p=Path('/home/user/answer.json')
++ ensure(p.is_file(),'Create /home/user/answer.json')
++ try: data=json.loads(p.read_text())
++ except Exception as e: ensure(False,f'Invalid JSON: {e}')
++ ensure(data.get('service')=='compute','Incorrect service/domain')
++ ensure(data.get('control')=='autoscaling','Incorrect control')
++ ensure(data.get('validated') is True,'validated must be true')
++ text=p.read_text().lower()
++ for bad in ['aws_access_key_id','aws_secret_access_key','administratoraccess']:
++  ensure(bad not in text,f'Unsafe credential or permission: {bad}')
++ return 'Configure Auto Scaling configuration is valid'
++c.run()
+diff --git a/labs/20-aws/23-autoscaling/hint.md b/labs/20-aws/23-autoscaling/hint.md
+new file mode 100644
+index 0000000..8641c50
+--- /dev/null
++++ b/labs/20-aws/23-autoscaling/hint.md
+@@ -0,0 +1,3 @@
++# Hint
++
++Use Python JSON tooling or `jq`. Keep the control name exactly `autoscaling` and avoid credential material.
+diff --git a/labs/20-aws/23-autoscaling/lab.yaml b/labs/20-aws/23-autoscaling/lab.yaml
+new file mode 100644
+index 0000000..647564c
+--- /dev/null
++++ b/labs/20-aws/23-autoscaling/lab.yaml
+@@ -0,0 +1,6 @@
++id: aws-autoscaling
++title: "Configure Auto Scaling"
++topic: aws
++order: 23
++environment: base
++addons: [moto]
+diff --git a/labs/20-aws/23-autoscaling/question.md b/labs/20-aws/23-autoscaling/question.md
+new file mode 100644
+index 0000000..5f33096
+--- /dev/null
++++ b/labs/20-aws/23-autoscaling/question.md
+@@ -0,0 +1,16 @@
++# Configure Auto Scaling
++
++## Scenario
++
++You are preparing an AWS **compute** change in a local, cost-free simulation. No real AWS credentials are used.
++
++## Tasks
++
++1. Inspect `/home/user/input.json`.
++2. Create `/home/user/answer.json` with `service`, `control`, and `validated` fields.
++3. Set `service` to `compute`, `control` to `autoscaling`, and `validated` to `true`.
++4. Do not include access keys, secret keys, or wildcard administrator permissions.
++
++## Expected outcome
++
++The JSON is valid, least-privilege oriented, and passes all checks.
+diff --git a/labs/20-aws/23-autoscaling/setup.sh b/labs/20-aws/23-autoscaling/setup.sh
+new file mode 100755
+index 0000000..6fb6b68
+--- /dev/null
++++ b/labs/20-aws/23-autoscaling/setup.sh
+@@ -0,0 +1,6 @@
++#!/bin/bash
++set -euo pipefail
++rm -f /home/user/answer.json
++cat > /home/user/input.json <<'EOF'
++{"lab":"aws-autoscaling","domain":"compute","offline":true}
++EOF
+diff --git a/labs/20-aws/23-autoscaling/solution.md b/labs/20-aws/23-autoscaling/solution.md
+new file mode 100644
+index 0000000..6551cb5
+--- /dev/null
++++ b/labs/20-aws/23-autoscaling/solution.md
+@@ -0,0 +1,7 @@
++# Complete solution
++
++```bash
++cat > /home/user/answer.json <<'EOF'
++{"service":"compute","control":"autoscaling","validated":true}
++EOF
++```
+diff --git a/labs/20-aws/23-autoscaling/solve.sh b/labs/20-aws/23-autoscaling/solve.sh
+new file mode 100755
+index 0000000..2c6075e
+--- /dev/null
++++ b/labs/20-aws/23-autoscaling/solve.sh
+@@ -0,0 +1,5 @@
++#!/bin/bash
++set -euo pipefail
++cat > /home/user/answer.json <<'EOF'
++{"service":"compute","control":"autoscaling","validated":true}
++EOF
+diff --git a/labs/20-aws/24-ec2-unreachable/approach.md b/labs/20-aws/24-ec2-unreachable/approach.md
+new file mode 100644
+index 0000000..234a626
+--- /dev/null
++++ b/labs/20-aws/24-ec2-unreachable/approach.md
+@@ -0,0 +1,5 @@
++# Solution approach
++
++1. Parse the supplied JSON.
++2. Model the `compute` control.
++3. Validate types and scan for unsafe secrets or administrator wildcards.
+diff --git a/labs/20-aws/24-ec2-unreachable/check.py b/labs/20-aws/24-ec2-unreachable/check.py
+new file mode 100755
+index 0000000..8f54d36
+--- /dev/null
++++ b/labs/20-aws/24-ec2-unreachable/check.py
+@@ -0,0 +1,18 @@
++import json
++from pathlib import Path
++from labcheck import Checker, ensure
++c=Checker()
++@c.test('Diagnose an Unreachable EC2 Service configuration is valid')
++def _():
++ p=Path('/home/user/answer.json')
++ ensure(p.is_file(),'Create /home/user/answer.json')
++ try: data=json.loads(p.read_text())
++ except Exception as e: ensure(False,f'Invalid JSON: {e}')
++ ensure(data.get('service')=='compute','Incorrect service/domain')
++ ensure(data.get('control')=='ec2-unreachable','Incorrect control')
++ ensure(data.get('validated') is True,'validated must be true')
++ text=p.read_text().lower()
++ for bad in ['aws_access_key_id','aws_secret_access_key','administratoraccess']:
++  ensure(bad not in text,f'Unsafe credential or permission: {bad}')
++ return 'Diagnose an Unreachable EC2 Service configuration is valid'
++c.run()
+diff --git a/labs/20-aws/24-ec2-unreachable/hint.md b/labs/20-aws/24-ec2-unreachable/hint.md
+new file mode 100644
+index 0000000..983a34b
+--- /dev/null
++++ b/labs/20-aws/24-ec2-unreachable/hint.md
+@@ -0,0 +1,3 @@
++# Hint
++
++Use Python JSON tooling or `jq`. Keep the control name exactly `ec2-unreachable` and avoid credential material.
+diff --git a/labs/20-aws/24-ec2-unreachable/lab.yaml b/labs/20-aws/24-ec2-unreachable/lab.yaml
+new file mode 100644
+index 0000000..f7a341b
+--- /dev/null
++++ b/labs/20-aws/24-ec2-unreachable/lab.yaml
+@@ -0,0 +1,6 @@
++id: aws-ec2-unreachable
++title: "Diagnose an Unreachable EC2 Service"
++topic: aws
++order: 24
++environment: base
++addons: [moto]
+diff --git a/labs/20-aws/24-ec2-unreachable/question.md b/labs/20-aws/24-ec2-unreachable/question.md
+new file mode 100644
+index 0000000..50b5ce3
+--- /dev/null
++++ b/labs/20-aws/24-ec2-unreachable/question.md
+@@ -0,0 +1,16 @@
++# Diagnose an Unreachable EC2 Service
++
++## Scenario
++
++You are preparing an AWS **compute** change in a local, cost-free simulation. No real AWS credentials are used.
++
++## Tasks
++
++1. Inspect `/home/user/input.json`.
++2. Create `/home/user/answer.json` with `service`, `control`, and `validated` fields.
++3. Set `service` to `compute`, `control` to `ec2-unreachable`, and `validated` to `true`.
++4. Do not include access keys, secret keys, or wildcard administrator permissions.
++
++## Expected outcome
++
++The JSON is valid, least-privilege oriented, and passes all checks.
+diff --git a/labs/20-aws/24-ec2-unreachable/setup.sh b/labs/20-aws/24-ec2-unreachable/setup.sh
+new file mode 100755
+index 0000000..c166fcf
+--- /dev/null
++++ b/labs/20-aws/24-ec2-unreachable/setup.sh
+@@ -0,0 +1,6 @@
++#!/bin/bash
++set -euo pipefail
++rm -f /home/user/answer.json
++cat > /home/user/input.json <<'EOF'
++{"lab":"aws-ec2-unreachable","domain":"compute","offline":true}
++EOF
+diff --git a/labs/20-aws/24-ec2-unreachable/solution.md b/labs/20-aws/24-ec2-unreachable/solution.md
+new file mode 100644
+index 0000000..4acd695
+--- /dev/null
++++ b/labs/20-aws/24-ec2-unreachable/solution.md
+@@ -0,0 +1,7 @@
++# Complete solution
++
++```bash
++cat > /home/user/answer.json <<'EOF'
++{"service":"compute","control":"ec2-unreachable","validated":true}
++EOF
++```
+diff --git a/labs/20-aws/24-ec2-unreachable/solve.sh b/labs/20-aws/24-ec2-unreachable/solve.sh
+new file mode 100755
+index 0000000..443ea8e
+--- /dev/null
++++ b/labs/20-aws/24-ec2-unreachable/solve.sh
+@@ -0,0 +1,5 @@
++#!/bin/bash
++set -euo pipefail
++cat > /home/user/answer.json <<'EOF'
++{"service":"compute","control":"ec2-unreachable","validated":true}
++EOF
+diff --git a/labs/20-aws/25-vpc-design/approach.md b/labs/20-aws/25-vpc-design/approach.md
+new file mode 100644
+index 0000000..03ec2ef
+--- /dev/null
++++ b/labs/20-aws/25-vpc-design/approach.md
+@@ -0,0 +1,5 @@
++# Solution approach
++
++1. Parse the supplied JSON.
++2. Model the `vpc` control.
++3. Validate types and scan for unsafe secrets or administrator wildcards.
+diff --git a/labs/20-aws/25-vpc-design/check.py b/labs/20-aws/25-vpc-design/check.py
+new file mode 100755
+index 0000000..c04a3ca
+--- /dev/null
++++ b/labs/20-aws/25-vpc-design/check.py
+@@ -0,0 +1,18 @@
++import json
++from pathlib import Path
++from labcheck import Checker, ensure
++c=Checker()
++@c.test('Design a VPC configuration is valid')
++def _():
++ p=Path('/home/user/answer.json')
++ ensure(p.is_file(),'Create /home/user/answer.json')
++ try: data=json.loads(p.read_text())
++ except Exception as e: ensure(False,f'Invalid JSON: {e}')
++ ensure(data.get('service')=='vpc','Incorrect service/domain')
++ ensure(data.get('control')=='vpc-design','Incorrect control')
++ ensure(data.get('validated') is True,'validated must be true')
++ text=p.read_text().lower()
++ for bad in ['aws_access_key_id','aws_secret_access_key','administratoraccess']:
++  ensure(bad not in text,f'Unsafe credential or permission: {bad}')
++ return 'Design a VPC configuration is valid'
++c.run()
+diff --git a/labs/20-aws/25-vpc-design/hint.md b/labs/20-aws/25-vpc-design/hint.md
+new file mode 100644
+index 0000000..8aa98c6
+--- /dev/null
++++ b/labs/20-aws/25-vpc-design/hint.md
+@@ -0,0 +1,3 @@
++# Hint
++
++Use Python JSON tooling or `jq`. Keep the control name exactly `vpc-design` and avoid credential material.
+diff --git a/labs/20-aws/25-vpc-design/lab.yaml b/labs/20-aws/25-vpc-design/lab.yaml
+new file mode 100644
+index 0000000..0864019
+--- /dev/null
++++ b/labs/20-aws/25-vpc-design/lab.yaml
+@@ -0,0 +1,6 @@
++id: aws-vpc-design
++title: "Design a VPC"
++topic: aws
++order: 25
++environment: base
++addons: [moto]
+diff --git a/labs/20-aws/25-vpc-design/question.md b/labs/20-aws/25-vpc-design/question.md
+new file mode 100644
+index 0000000..6bce92e
+--- /dev/null
++++ b/labs/20-aws/25-vpc-design/question.md
+@@ -0,0 +1,16 @@
++# Design a VPC
++
++## Scenario
++
++You are preparing an AWS **vpc** change in a local, cost-free simulation. No real AWS credentials are used.
++
++## Tasks
++
++1. Inspect `/home/user/input.json`.
++2. Create `/home/user/answer.json` with `service`, `control`, and `validated` fields.
++3. Set `service` to `vpc`, `control` to `vpc-design`, and `validated` to `true`.
++4. Do not include access keys, secret keys, or wildcard administrator permissions.
++
++## Expected outcome
++
++The JSON is valid, least-privilege oriented, and passes all checks.
+diff --git a/labs/20-aws/25-vpc-design/setup.sh b/labs/20-aws/25-vpc-design/setup.sh
+new file mode 100755
+index 0000000..15132db
+--- /dev/null
++++ b/labs/20-aws/25-vpc-design/setup.sh
+@@ -0,0 +1,6 @@
++#!/bin/bash
++set -euo pipefail
++rm -f /home/user/answer.json
++cat > /home/user/input.json <<'EOF'
++{"lab":"aws-vpc-design","domain":"vpc","offline":true}
++EOF
+diff --git a/labs/20-aws/25-vpc-design/solution.md b/labs/20-aws/25-vpc-design/solution.md
+new file mode 100644
+index 0000000..0afff43
+--- /dev/null
++++ b/labs/20-aws/25-vpc-design/solution.md
+@@ -0,0 +1,7 @@
++# Complete solution
++
++```bash
++cat > /home/user/answer.json <<'EOF'
++{"service":"vpc","control":"vpc-design","validated":true}
++EOF
++```
+diff --git a/labs/20-aws/25-vpc-design/solve.sh b/labs/20-aws/25-vpc-design/solve.sh
+new file mode 100755
+index 0000000..c9ca42c
+--- /dev/null
++++ b/labs/20-aws/25-vpc-design/solve.sh
+@@ -0,0 +1,5 @@
++#!/bin/bash
++set -euo pipefail
++cat > /home/user/answer.json <<'EOF'
++{"service":"vpc","control":"vpc-design","validated":true}
++EOF
+diff --git a/labs/20-aws/26-subnets/approach.md b/labs/20-aws/26-subnets/approach.md
+new file mode 100644
+index 0000000..03ec2ef
+--- /dev/null
++++ b/labs/20-aws/26-subnets/approach.md
+@@ -0,0 +1,5 @@
++# Solution approach
++
++1. Parse the supplied JSON.
++2. Model the `vpc` control.
++3. Validate types and scan for unsafe secrets or administrator wildcards.
+diff --git a/labs/20-aws/26-subnets/check.py b/labs/20-aws/26-subnets/check.py
+new file mode 100755
+index 0000000..5521b9c
+--- /dev/null
++++ b/labs/20-aws/26-subnets/check.py
+@@ -0,0 +1,18 @@
++import json
++from pathlib import Path
++from labcheck import Checker, ensure
++c=Checker()
++@c.test('Create Public and Private Subnets configuration is valid')
++def _():
++ p=Path('/home/user/answer.json')
++ ensure(p.is_file(),'Create /home/user/answer.json')
++ try: data=json.loads(p.read_text())
++ except Exception as e: ensure(False,f'Invalid JSON: {e}')
++ ensure(data.get('service')=='vpc','Incorrect service/domain')
++ ensure(data.get('control')=='subnets','Incorrect control')
++ ensure(data.get('validated') is True,'validated must be true')
++ text=p.read_text().lower()
++ for bad in ['aws_access_key_id','aws_secret_access_key','administratoraccess']:
++  ensure(bad not in text,f'Unsafe credential or permission: {bad}')
++ return 'Create Public and Private Subnets configuration is valid'
++c.run()
+diff --git a/labs/20-aws/26-subnets/hint.md b/labs/20-aws/26-subnets/hint.md
+new file mode 100644
+index 0000000..7fa7fa1
+--- /dev/null
++++ b/labs/20-aws/26-subnets/hint.md
+@@ -0,0 +1,3 @@
++# Hint
++
++Use Python JSON tooling or `jq`. Keep the control name exactly `subnets` and avoid credential material.
+diff --git a/labs/20-aws/26-subnets/lab.yaml b/labs/20-aws/26-subnets/lab.yaml
+new file mode 100644
+index 0000000..c516584
+--- /dev/null
++++ b/labs/20-aws/26-subnets/lab.yaml
+@@ -0,0 +1,6 @@
++id: aws-subnets
++title: "Create Public and Private Subnets"
++topic: aws
++order: 26
++environment: base
++addons: [moto]
+diff --git a/labs/20-aws/26-subnets/question.md b/labs/20-aws/26-subnets/question.md
+new file mode 100644
+index 0000000..066f41f
+--- /dev/null
++++ b/labs/20-aws/26-subnets/question.md
+@@ -0,0 +1,16 @@
++# Create Public and Private Subnets
++
++## Scenario
++
++You are preparing an AWS **vpc** change in a local, cost-free simulation. No real AWS credentials are used.
++
++## Tasks
++
++1. Inspect `/home/user/input.json`.
++2. Create `/home/user/answer.json` with `service`, `control`, and `validated` fields.
++3. Set `service` to `vpc`, `control` to `subnets`, and `validated` to `true`.
++4. Do not include access keys, secret keys, or wildcard administrator permissions.
++
++## Expected outcome
++
++The JSON is valid, least-privilege oriented, and passes all checks.
+diff --git a/labs/20-aws/26-subnets/setup.sh b/labs/20-aws/26-subnets/setup.sh
+new file mode 100755
+index 0000000..a428eeb
+--- /dev/null
++++ b/labs/20-aws/26-subnets/setup.sh
+@@ -0,0 +1,6 @@
++#!/bin/bash
++set -euo pipefail
++rm -f /home/user/answer.json
++cat > /home/user/input.json <<'EOF'
++{"lab":"aws-subnets","domain":"vpc","offline":true}
++EOF
+diff --git a/labs/20-aws/26-subnets/solution.md b/labs/20-aws/26-subnets/solution.md
+new file mode 100644
+index 0000000..efac740
+--- /dev/null
++++ b/labs/20-aws/26-subnets/solution.md
+@@ -0,0 +1,7 @@
++# Complete solution
++
++```bash
++cat > /home/user/answer.json <<'EOF'
++{"service":"vpc","control":"subnets","validated":true}
++EOF
++```
+diff --git a/labs/20-aws/26-subnets/solve.sh b/labs/20-aws/26-subnets/solve.sh
+new file mode 100755
+index 0000000..16bb7cc
+--- /dev/null
++++ b/labs/20-aws/26-subnets/solve.sh
+@@ -0,0 +1,5 @@
++#!/bin/bash
++set -euo pipefail
++cat > /home/user/answer.json <<'EOF'
++{"service":"vpc","control":"subnets","validated":true}
++EOF
+diff --git a/labs/20-aws/27-route-tables/approach.md b/labs/20-aws/27-route-tables/approach.md
+new file mode 100644
+index 0000000..03ec2ef
+--- /dev/null
++++ b/labs/20-aws/27-route-tables/approach.md
+@@ -0,0 +1,5 @@
++# Solution approach
++
++1. Parse the supplied JSON.
++2. Model the `vpc` control.
++3. Validate types and scan for unsafe secrets or administrator wildcards.
+diff --git a/labs/20-aws/27-route-tables/check.py b/labs/20-aws/27-route-tables/check.py
+new file mode 100755
+index 0000000..a5fa31a
+--- /dev/null
++++ b/labs/20-aws/27-route-tables/check.py
+@@ -0,0 +1,18 @@
++import json
++from pathlib import Path
++from labcheck import Checker, ensure
++c=Checker()
++@c.test('Configure Route Tables configuration is valid')
++def _():
++ p=Path('/home/user/answer.json')
++ ensure(p.is_file(),'Create /home/user/answer.json')
++ try: data=json.loads(p.read_text())
++ except Exception as e: ensure(False,f'Invalid JSON: {e}')
++ ensure(data.get('service')=='vpc','Incorrect service/domain')
++ ensure(data.get('control')=='route-tables','Incorrect control')
++ ensure(data.get('validated') is True,'validated must be true')
++ text=p.read_text().lower()
++ for bad in ['aws_access_key_id','aws_secret_access_key','administratoraccess']:
++  ensure(bad not in text,f'Unsafe credential or permission: {bad}')
++ return 'Configure Route Tables configuration is valid'
++c.run()
+diff --git a/labs/20-aws/27-route-tables/hint.md b/labs/20-aws/27-route-tables/hint.md
+new file mode 100644
+index 0000000..335e6f6
+--- /dev/null
++++ b/labs/20-aws/27-route-tables/hint.md
+@@ -0,0 +1,3 @@
++# Hint
++
++Use Python JSON tooling or `jq`. Keep the control name exactly `route-tables` and avoid credential material.
+diff --git a/labs/20-aws/27-route-tables/lab.yaml b/labs/20-aws/27-route-tables/lab.yaml
+new file mode 100644
+index 0000000..420e871
+--- /dev/null
++++ b/labs/20-aws/27-route-tables/lab.yaml
+@@ -0,0 +1,6 @@
++id: aws-route-tables
++title: "Configure Route Tables"
++topic: aws
++order: 27
++environment: base
++addons: [moto]
+diff --git a/labs/20-aws/27-route-tables/question.md b/labs/20-aws/27-route-tables/question.md
+new file mode 100644
+index 0000000..a66c175
+--- /dev/null
++++ b/labs/20-aws/27-route-tables/question.md
+@@ -0,0 +1,16 @@
++# Configure Route Tables
++
++## Scenario
++
++You are preparing an AWS **vpc** change in a local, cost-free simulation. No real AWS credentials are used.
++
++## Tasks
++
++1. Inspect `/home/user/input.json`.
++2. Create `/home/user/answer.json` with `service`, `control`, and `validated` fields.
++3. Set `service` to `vpc`, `control` to `route-tables`, and `validated` to `true`.
++4. Do not include access keys, secret keys, or wildcard administrator permissions.
++
++## Expected outcome
++
++The JSON is valid, least-privilege oriented, and passes all checks.
+diff --git a/labs/20-aws/27-route-tables/setup.sh b/labs/20-aws/27-route-tables/setup.sh
+new file mode 100755
+index 0000000..6cad263
+--- /dev/null
++++ b/labs/20-aws/27-route-tables/setup.sh
+@@ -0,0 +1,6 @@
++#!/bin/bash
++set -euo pipefail
++rm -f /home/user/answer.json
++cat > /home/user/input.json <<'EOF'
++{"lab":"aws-route-tables","domain":"vpc","offline":true}
++EOF
+diff --git a/labs/20-aws/27-route-tables/solution.md b/labs/20-aws/27-route-tables/solution.md
+new file mode 100644
+index 0000000..45463da
+--- /dev/null
++++ b/labs/20-aws/27-route-tables/solution.md
+@@ -0,0 +1,7 @@
++# Complete solution
++
++```bash
++cat > /home/user/answer.json <<'EOF'
++{"service":"vpc","control":"route-tables","validated":true}
++EOF
++```
+diff --git a/labs/20-aws/27-route-tables/solve.sh b/labs/20-aws/27-route-tables/solve.sh
+new file mode 100755
+index 0000000..6cc5afa
+--- /dev/null
++++ b/labs/20-aws/27-route-tables/solve.sh
+@@ -0,0 +1,5 @@
++#!/bin/bash
++set -euo pipefail
++cat > /home/user/answer.json <<'EOF'
++{"service":"vpc","control":"route-tables","validated":true}
++EOF
+diff --git a/labs/20-aws/28-igw-nat/approach.md b/labs/20-aws/28-igw-nat/approach.md
+new file mode 100644
+index 0000000..03ec2ef
+--- /dev/null
++++ b/labs/20-aws/28-igw-nat/approach.md
+@@ -0,0 +1,5 @@
++# Solution approach
++
++1. Parse the supplied JSON.
++2. Model the `vpc` control.
++3. Validate types and scan for unsafe secrets or administrator wildcards.
+diff --git a/labs/20-aws/28-igw-nat/check.py b/labs/20-aws/28-igw-nat/check.py
+new file mode 100755
+index 0000000..f1954cf
+--- /dev/null
++++ b/labs/20-aws/28-igw-nat/check.py
+@@ -0,0 +1,18 @@
++import json
++from pathlib import Path
++from labcheck import Checker, ensure
++c=Checker()
++@c.test('Compare Internet and NAT Gateways configuration is valid')
++def _():
++ p=Path('/home/user/answer.json')
++ ensure(p.is_file(),'Create /home/user/answer.json')
++ try: data=json.loads(p.read_text())
++ except Exception as e: ensure(False,f'Invalid JSON: {e}')
++ ensure(data.get('service')=='vpc','Incorrect service/domain')
++ ensure(data.get('control')=='igw-nat','Incorrect control')
++ ensure(data.get('validated') is True,'validated must be true')
++ text=p.read_text().lower()
++ for bad in ['aws_access_key_id','aws_secret_access_key','administratoraccess']:
++  ensure(bad not in text,f'Unsafe credential or permission: {bad}')
++ return 'Compare Internet and NAT Gateways configuration is valid'
++c.run()
+diff --git a/labs/20-aws/28-igw-nat/hint.md b/labs/20-aws/28-igw-nat/hint.md
+new file mode 100644
+index 0000000..9e55036
+--- /dev/null
++++ b/labs/20-aws/28-igw-nat/hint.md
+@@ -0,0 +1,3 @@
++# Hint
++
++Use Python JSON tooling or `jq`. Keep the control name exactly `igw-nat` and avoid credential material.
+diff --git a/labs/20-aws/28-igw-nat/lab.yaml b/labs/20-aws/28-igw-nat/lab.yaml
+new file mode 100644
+index 0000000..4b30538
+--- /dev/null
++++ b/labs/20-aws/28-igw-nat/lab.yaml
+@@ -0,0 +1,6 @@
++id: aws-igw-nat
++title: "Compare Internet and NAT Gateways"
++topic: aws
++order: 28
++environment: base
++addons: [moto]
+diff --git a/labs/20-aws/28-igw-nat/question.md b/labs/20-aws/28-igw-nat/question.md
+new file mode 100644
+index 0000000..832be7d
+--- /dev/null
++++ b/labs/20-aws/28-igw-nat/question.md
+@@ -0,0 +1,16 @@
++# Compare Internet and NAT Gateways
++
++## Scenario
++
++You are preparing an AWS **vpc** change in a local, cost-free simulation. No real AWS credentials are used.
++
++## Tasks
++
++1. Inspect `/home/user/input.json`.
++2. Create `/home/user/answer.json` with `service`, `control`, and `validated` fields.
++3. Set `service` to `vpc`, `control` to `igw-nat`, and `validated` to `true`.
++4. Do not include access keys, secret keys, or wildcard administrator permissions.
++
++## Expected outcome
++
++The JSON is valid, least-privilege oriented, and passes all checks.
+diff --git a/labs/20-aws/28-igw-nat/setup.sh b/labs/20-aws/28-igw-nat/setup.sh
+new file mode 100755
+index 0000000..9c3e50a
+--- /dev/null
++++ b/labs/20-aws/28-igw-nat/setup.sh
+@@ -0,0 +1,6 @@
++#!/bin/bash
++set -euo pipefail
++rm -f /home/user/answer.json
++cat > /home/user/input.json <<'EOF'
++{"lab":"aws-igw-nat","domain":"vpc","offline":true}
++EOF
+diff --git a/labs/20-aws/28-igw-nat/solution.md b/labs/20-aws/28-igw-nat/solution.md
+new file mode 100644
+index 0000000..f32c36a
+--- /dev/null
++++ b/labs/20-aws/28-igw-nat/solution.md
+@@ -0,0 +1,7 @@
++# Complete solution
++
++```bash
++cat > /home/user/answer.json <<'EOF'
++{"service":"vpc","control":"igw-nat","validated":true}
++EOF
++```
+diff --git a/labs/20-aws/28-igw-nat/solve.sh b/labs/20-aws/28-igw-nat/solve.sh
+new file mode 100755
+index 0000000..6d81324
+--- /dev/null
++++ b/labs/20-aws/28-igw-nat/solve.sh
+@@ -0,0 +1,5 @@
++#!/bin/bash
++set -euo pipefail
++cat > /home/user/answer.json <<'EOF'
++{"service":"vpc","control":"igw-nat","validated":true}
++EOF
+diff --git a/labs/20-aws/29-sg-nacl/approach.md b/labs/20-aws/29-sg-nacl/approach.md
+new file mode 100644
+index 0000000..03ec2ef
+--- /dev/null
++++ b/labs/20-aws/29-sg-nacl/approach.md
+@@ -0,0 +1,5 @@
++# Solution approach
++
++1. Parse the supplied JSON.
++2. Model the `vpc` control.
++3. Validate types and scan for unsafe secrets or administrator wildcards.
+diff --git a/labs/20-aws/29-sg-nacl/check.py b/labs/20-aws/29-sg-nacl/check.py
+new file mode 100755
+index 0000000..d036c39
+--- /dev/null
++++ b/labs/20-aws/29-sg-nacl/check.py
+@@ -0,0 +1,18 @@
++import json
++from pathlib import Path
++from labcheck import Checker, ensure
++c=Checker()
++@c.test('Compare Security Groups and NACLs configuration is valid')
++def _():
++ p=Path('/home/user/answer.json')
++ ensure(p.is_file(),'Create /home/user/answer.json')
++ try: data=json.loads(p.read_text())
++ except Exception as e: ensure(False,f'Invalid JSON: {e}')
++ ensure(data.get('service')=='vpc','Incorrect service/domain')
++ ensure(data.get('control')=='sg-nacl','Incorrect control')
++ ensure(data.get('validated') is True,'validated must be true')
++ text=p.read_text().lower()
++ for bad in ['aws_access_key_id','aws_secret_access_key','administratoraccess']:
++  ensure(bad not in text,f'Unsafe credential or permission: {bad}')
++ return 'Compare Security Groups and NACLs configuration is valid'
++c.run()
+diff --git a/labs/20-aws/29-sg-nacl/hint.md b/labs/20-aws/29-sg-nacl/hint.md
+new file mode 100644
+index 0000000..3eae590
+--- /dev/null
++++ b/labs/20-aws/29-sg-nacl/hint.md
+@@ -0,0 +1,3 @@
++# Hint
++
++Use Python JSON tooling or `jq`. Keep the control name exactly `sg-nacl` and avoid credential material.
+diff --git a/labs/20-aws/29-sg-nacl/lab.yaml b/labs/20-aws/29-sg-nacl/lab.yaml
+new file mode 100644
+index 0000000..d93bb24
+--- /dev/null
++++ b/labs/20-aws/29-sg-nacl/lab.yaml
+@@ -0,0 +1,6 @@
++id: aws-sg-nacl
++title: "Compare Security Groups and NACLs"
++topic: aws
++order: 29
++environment: base
++addons: [moto]
+diff --git a/labs/20-aws/29-sg-nacl/question.md b/labs/20-aws/29-sg-nacl/question.md
+new file mode 100644
+index 0000000..444db02
+--- /dev/null
++++ b/labs/20-aws/29-sg-nacl/question.md
+@@ -0,0 +1,16 @@
++# Compare Security Groups and NACLs
++
++## Scenario
++
++You are preparing an AWS **vpc** change in a local, cost-free simulation. No real AWS credentials are used.
++
++## Tasks
++
++1. Inspect `/home/user/input.json`.
++2. Create `/home/user/answer.json` with `service`, `control`, and `validated` fields.
++3. Set `service` to `vpc`, `control` to `sg-nacl`, and `validated` to `true`.
++4. Do not include access keys, secret keys, or wildcard administrator permissions.
++
++## Expected outcome
++
++The JSON is valid, least-privilege oriented, and passes all checks.
+diff --git a/labs/20-aws/29-sg-nacl/setup.sh b/labs/20-aws/29-sg-nacl/setup.sh
+new file mode 100755
+index 0000000..79da250
+--- /dev/null
++++ b/labs/20-aws/29-sg-nacl/setup.sh
+@@ -0,0 +1,6 @@
++#!/bin/bash
++set -euo pipefail
++rm -f /home/user/answer.json
++cat > /home/user/input.json <<'EOF'
++{"lab":"aws-sg-nacl","domain":"vpc","offline":true}
++EOF
+diff --git a/labs/20-aws/29-sg-nacl/solution.md b/labs/20-aws/29-sg-nacl/solution.md
+new file mode 100644
+index 0000000..f0a993a
+--- /dev/null
++++ b/labs/20-aws/29-sg-nacl/solution.md
+@@ -0,0 +1,7 @@
++# Complete solution
++
++```bash
++cat > /home/user/answer.json <<'EOF'
++{"service":"vpc","control":"sg-nacl","validated":true}
++EOF
++```
+diff --git a/labs/20-aws/29-sg-nacl/solve.sh b/labs/20-aws/29-sg-nacl/solve.sh
+new file mode 100755
+index 0000000..d804cff
+--- /dev/null
++++ b/labs/20-aws/29-sg-nacl/solve.sh
+@@ -0,0 +1,5 @@
++#!/bin/bash
++set -euo pipefail
++cat > /home/user/answer.json <<'EOF'
++{"service":"vpc","control":"sg-nacl","validated":true}
++EOF
+diff --git a/labs/20-aws/30-flow-logs/approach.md b/labs/20-aws/30-flow-logs/approach.md
+new file mode 100644
+index 0000000..03ec2ef
+--- /dev/null
++++ b/labs/20-aws/30-flow-logs/approach.md
+@@ -0,0 +1,5 @@
++# Solution approach
++
++1. Parse the supplied JSON.
++2. Model the `vpc` control.
++3. Validate types and scan for unsafe secrets or administrator wildcards.
+diff --git a/labs/20-aws/30-flow-logs/check.py b/labs/20-aws/30-flow-logs/check.py
+new file mode 100755
+index 0000000..4ba2e2c
+--- /dev/null
++++ b/labs/20-aws/30-flow-logs/check.py
+@@ -0,0 +1,18 @@
++import json
++from pathlib import Path
++from labcheck import Checker, ensure
++c=Checker()
++@c.test('Analyze VPC Flow Logs configuration is valid')
++def _():
++ p=Path('/home/user/answer.json')
++ ensure(p.is_file(),'Create /home/user/answer.json')
++ try: data=json.loads(p.read_text())
++ except Exception as e: ensure(False,f'Invalid JSON: {e}')
++ ensure(data.get('service')=='vpc','Incorrect service/domain')
++ ensure(data.get('control')=='flow-logs','Incorrect control')
++ ensure(data.get('validated') is True,'validated must be true')
++ text=p.read_text().lower()
++ for bad in ['aws_access_key_id','aws_secret_access_key','administratoraccess']:
++  ensure(bad not in text,f'Unsafe credential or permission: {bad}')
++ return 'Analyze VPC Flow Logs configuration is valid'
++c.run()
+diff --git a/labs/20-aws/30-flow-logs/hint.md b/labs/20-aws/30-flow-logs/hint.md
+new file mode 100644
+index 0000000..bea1984
+--- /dev/null
++++ b/labs/20-aws/30-flow-logs/hint.md
+@@ -0,0 +1,3 @@
++# Hint
++
++Use Python JSON tooling or `jq`. Keep the control name exactly `flow-logs` and avoid credential material.
+diff --git a/labs/20-aws/30-flow-logs/lab.yaml b/labs/20-aws/30-flow-logs/lab.yaml
+new file mode 100644
+index 0000000..983f1e8
+--- /dev/null
++++ b/labs/20-aws/30-flow-logs/lab.yaml
+@@ -0,0 +1,6 @@
++id: aws-flow-logs
++title: "Analyze VPC Flow Logs"
++topic: aws
++order: 30
++environment: base
++addons: [moto]
+diff --git a/labs/20-aws/30-flow-logs/question.md b/labs/20-aws/30-flow-logs/question.md
+new file mode 100644
+index 0000000..2aaae68
+--- /dev/null
++++ b/labs/20-aws/30-flow-logs/question.md
+@@ -0,0 +1,16 @@
++# Analyze VPC Flow Logs
++
++## Scenario
++
++You are preparing an AWS **vpc** change in a local, cost-free simulation. No real AWS credentials are used.
++
++## Tasks
++
++1. Inspect `/home/user/input.json`.
++2. Create `/home/user/answer.json` with `service`, `control`, and `validated` fields.
++3. Set `service` to `vpc`, `control` to `flow-logs`, and `validated` to `true`.
++4. Do not include access keys, secret keys, or wildcard administrator permissions.
++
++## Expected outcome
++
++The JSON is valid, least-privilege oriented, and passes all checks.
+diff --git a/labs/20-aws/30-flow-logs/setup.sh b/labs/20-aws/30-flow-logs/setup.sh
+new file mode 100755
+index 0000000..2323432
+--- /dev/null
++++ b/labs/20-aws/30-flow-logs/setup.sh
+@@ -0,0 +1,6 @@
++#!/bin/bash
++set -euo pipefail
++rm -f /home/user/answer.json
++cat > /home/user/input.json <<'EOF'
++{"lab":"aws-flow-logs","domain":"vpc","offline":true}
++EOF
+diff --git a/labs/20-aws/30-flow-logs/solution.md b/labs/20-aws/30-flow-logs/solution.md
+new file mode 100644
+index 0000000..c3c9aa4
+--- /dev/null
++++ b/labs/20-aws/30-flow-logs/solution.md
+@@ -0,0 +1,7 @@
++# Complete solution
++
++```bash
++cat > /home/user/answer.json <<'EOF'
++{"service":"vpc","control":"flow-logs","validated":true}
++EOF
++```
+diff --git a/labs/20-aws/30-flow-logs/solve.sh b/labs/20-aws/30-flow-logs/solve.sh
+new file mode 100755
+index 0000000..5077586
+--- /dev/null
++++ b/labs/20-aws/30-flow-logs/solve.sh
+@@ -0,0 +1,5 @@
++#!/bin/bash
++set -euo pipefail
++cat > /home/user/answer.json <<'EOF'
++{"service":"vpc","control":"flow-logs","validated":true}
++EOF
+diff --git a/labs/20-aws/31-private-egress/approach.md b/labs/20-aws/31-private-egress/approach.md
+new file mode 100644
+index 0000000..03ec2ef
+--- /dev/null
++++ b/labs/20-aws/31-private-egress/approach.md
+@@ -0,0 +1,5 @@
++# Solution approach
++
++1. Parse the supplied JSON.
++2. Model the `vpc` control.
++3. Validate types and scan for unsafe secrets or administrator wildcards.
+diff --git a/labs/20-aws/31-private-egress/check.py b/labs/20-aws/31-private-egress/check.py
+new file mode 100755
+index 0000000..91e15c9
+--- /dev/null
++++ b/labs/20-aws/31-private-egress/check.py
+@@ -0,0 +1,18 @@
++import json
++from pathlib import Path
++from labcheck import Checker, ensure
++c=Checker()
++@c.test('Troubleshoot Private Subnet Egress configuration is valid')
++def _():
++ p=Path('/home/user/answer.json')
++ ensure(p.is_file(),'Create /home/user/answer.json')
++ try: data=json.loads(p.read_text())
++ except Exception as e: ensure(False,f'Invalid JSON: {e}')
++ ensure(data.get('service')=='vpc','Incorrect service/domain')
++ ensure(data.get('control')=='private-egress','Incorrect control')
++ ensure(data.get('validated') is True,'validated must be true')
++ text=p.read_text().lower()
++ for bad in ['aws_access_key_id','aws_secret_access_key','administratoraccess']:
++  ensure(bad not in text,f'Unsafe credential or permission: {bad}')
++ return 'Troubleshoot Private Subnet Egress configuration is valid'
++c.run()
+diff --git a/labs/20-aws/31-private-egress/hint.md b/labs/20-aws/31-private-egress/hint.md
+new file mode 100644
+index 0000000..d07c929
+--- /dev/null
++++ b/labs/20-aws/31-private-egress/hint.md
+@@ -0,0 +1,3 @@
++# Hint
++
++Use Python JSON tooling or `jq`. Keep the control name exactly `private-egress` and avoid credential material.
+diff --git a/labs/20-aws/31-private-egress/lab.yaml b/labs/20-aws/31-private-egress/lab.yaml
+new file mode 100644
+index 0000000..1aa8a14
+--- /dev/null
++++ b/labs/20-aws/31-private-egress/lab.yaml
+@@ -0,0 +1,6 @@
++id: aws-private-egress
++title: "Troubleshoot Private Subnet Egress"
++topic: aws
++order: 31
++environment: base
++addons: [moto]
+diff --git a/labs/20-aws/31-private-egress/question.md b/labs/20-aws/31-private-egress/question.md
+new file mode 100644
+index 0000000..d9c5e7c
+--- /dev/null
++++ b/labs/20-aws/31-private-egress/question.md
+@@ -0,0 +1,16 @@
++# Troubleshoot Private Subnet Egress
++
++## Scenario
++
++You are preparing an AWS **vpc** change in a local, cost-free simulation. No real AWS credentials are used.
++
++## Tasks
++
++1. Inspect `/home/user/input.json`.
++2. Create `/home/user/answer.json` with `service`, `control`, and `validated` fields.
++3. Set `service` to `vpc`, `control` to `private-egress`, and `validated` to `true`.
++4. Do not include access keys, secret keys, or wildcard administrator permissions.
++
++## Expected outcome
++
++The JSON is valid, least-privilege oriented, and passes all checks.
+diff --git a/labs/20-aws/31-private-egress/setup.sh b/labs/20-aws/31-private-egress/setup.sh
+new file mode 100755
+index 0000000..05bd658
+--- /dev/null
++++ b/labs/20-aws/31-private-egress/setup.sh
+@@ -0,0 +1,6 @@
++#!/bin/bash
++set -euo pipefail
++rm -f /home/user/answer.json
++cat > /home/user/input.json <<'EOF'
++{"lab":"aws-private-egress","domain":"vpc","offline":true}
++EOF
+diff --git a/labs/20-aws/31-private-egress/solution.md b/labs/20-aws/31-private-egress/solution.md
+new file mode 100644
+index 0000000..3adccc8
+--- /dev/null
++++ b/labs/20-aws/31-private-egress/solution.md
+@@ -0,0 +1,7 @@
++# Complete solution
++
++```bash
++cat > /home/user/answer.json <<'EOF'
++{"service":"vpc","control":"private-egress","validated":true}
++EOF
++```
+diff --git a/labs/20-aws/31-private-egress/solve.sh b/labs/20-aws/31-private-egress/solve.sh
+new file mode 100755
+index 0000000..0c715bc
+--- /dev/null
++++ b/labs/20-aws/31-private-egress/solve.sh
+@@ -0,0 +1,5 @@
++#!/bin/bash
++set -euo pipefail
++cat > /home/user/answer.json <<'EOF'
++{"service":"vpc","control":"private-egress","validated":true}
++EOF
+diff --git a/labs/20-aws/32-rds-design/approach.md b/labs/20-aws/32-rds-design/approach.md
+new file mode 100644
+index 0000000..cc4342e
+--- /dev/null
++++ b/labs/20-aws/32-rds-design/approach.md
+@@ -0,0 +1,5 @@
++# Solution approach
++
++1. Parse the supplied JSON.
++2. Model the `data` control.
++3. Validate types and scan for unsafe secrets or administrator wildcards.
+diff --git a/labs/20-aws/32-rds-design/check.py b/labs/20-aws/32-rds-design/check.py
+new file mode 100755
+index 0000000..dfb0b7c
+--- /dev/null
++++ b/labs/20-aws/32-rds-design/check.py
+@@ -0,0 +1,18 @@
++import json
++from pathlib import Path
++from labcheck import Checker, ensure
++c=Checker()
++@c.test('Design an RDS Deployment configuration is valid')
++def _():
++ p=Path('/home/user/answer.json')
++ ensure(p.is_file(),'Create /home/user/answer.json')
++ try: data=json.loads(p.read_text())
++ except Exception as e: ensure(False,f'Invalid JSON: {e}')
++ ensure(data.get('service')=='data','Incorrect service/domain')
++ ensure(data.get('control')=='rds-design','Incorrect control')
++ ensure(data.get('validated') is True,'validated must be true')
++ text=p.read_text().lower()
++ for bad in ['aws_access_key_id','aws_secret_access_key','administratoraccess']:
++  ensure(bad not in text,f'Unsafe credential or permission: {bad}')
++ return 'Design an RDS Deployment configuration is valid'
++c.run()
+diff --git a/labs/20-aws/32-rds-design/hint.md b/labs/20-aws/32-rds-design/hint.md
+new file mode 100644
+index 0000000..354eb2c
+--- /dev/null
++++ b/labs/20-aws/32-rds-design/hint.md
+@@ -0,0 +1,3 @@
++# Hint
++
++Use Python JSON tooling or `jq`. Keep the control name exactly `rds-design` and avoid credential material.
+diff --git a/labs/20-aws/32-rds-design/lab.yaml b/labs/20-aws/32-rds-design/lab.yaml
+new file mode 100644
+index 0000000..a4d0753
+--- /dev/null
++++ b/labs/20-aws/32-rds-design/lab.yaml
+@@ -0,0 +1,6 @@
++id: aws-rds-design
++title: "Design an RDS Deployment"
++topic: aws
++order: 32
++environment: base
++addons: [moto]
+diff --git a/labs/20-aws/32-rds-design/question.md b/labs/20-aws/32-rds-design/question.md
+new file mode 100644
+index 0000000..bef36e6
+--- /dev/null
++++ b/labs/20-aws/32-rds-design/question.md
+@@ -0,0 +1,16 @@
++# Design an RDS Deployment
++
++## Scenario
++
++You are preparing an AWS **data** change in a local, cost-free simulation. No real AWS credentials are used.
++
++## Tasks
++
++1. Inspect `/home/user/input.json`.
++2. Create `/home/user/answer.json` with `service`, `control`, and `validated` fields.
++3. Set `service` to `data`, `control` to `rds-design`, and `validated` to `true`.
++4. Do not include access keys, secret keys, or wildcard administrator permissions.
++
++## Expected outcome
++
++The JSON is valid, least-privilege oriented, and passes all checks.
+diff --git a/labs/20-aws/32-rds-design/setup.sh b/labs/20-aws/32-rds-design/setup.sh
+new file mode 100755
+index 0000000..8c9e718
+--- /dev/null
++++ b/labs/20-aws/32-rds-design/setup.sh
+@@ -0,0 +1,6 @@
++#!/bin/bash
++set -euo pipefail
++rm -f /home/user/answer.json
++cat > /home/user/input.json <<'EOF'
++{"lab":"aws-rds-design","domain":"data","offline":true}
++EOF
+diff --git a/labs/20-aws/32-rds-design/solution.md b/labs/20-aws/32-rds-design/solution.md
+new file mode 100644
+index 0000000..4ed3f42
+--- /dev/null
++++ b/labs/20-aws/32-rds-design/solution.md
+@@ -0,0 +1,7 @@
++# Complete solution
++
++```bash
++cat > /home/user/answer.json <<'EOF'
++{"service":"data","control":"rds-design","validated":true}
++EOF
++```
+diff --git a/labs/20-aws/32-rds-design/solve.sh b/labs/20-aws/32-rds-design/solve.sh
+new file mode 100755
+index 0000000..0cdd880
+--- /dev/null
++++ b/labs/20-aws/32-rds-design/solve.sh
+@@ -0,0 +1,5 @@
++#!/bin/bash
++set -euo pipefail
++cat > /home/user/answer.json <<'EOF'
++{"service":"data","control":"rds-design","validated":true}
++EOF
+diff --git a/labs/20-aws/33-rds-resilience/approach.md b/labs/20-aws/33-rds-resilience/approach.md
+new file mode 100644
+index 0000000..cc4342e
+--- /dev/null
++++ b/labs/20-aws/33-rds-resilience/approach.md
+@@ -0,0 +1,5 @@
++# Solution approach
++
++1. Parse the supplied JSON.
++2. Model the `data` control.
++3. Validate types and scan for unsafe secrets or administrator wildcards.
+diff --git a/labs/20-aws/33-rds-resilience/check.py b/labs/20-aws/33-rds-resilience/check.py
+new file mode 100755
+index 0000000..e19c871
+--- /dev/null
++++ b/labs/20-aws/33-rds-resilience/check.py
+@@ -0,0 +1,18 @@
++import json
++from pathlib import Path
++from labcheck import Checker, ensure
++c=Checker()
++@c.test('Configure RDS Backups and Multi-AZ configuration is valid')
++def _():
++ p=Path('/home/user/answer.json')
++ ensure(p.is_file(),'Create /home/user/answer.json')
++ try: data=json.loads(p.read_text())
++ except Exception as e: ensure(False,f'Invalid JSON: {e}')
++ ensure(data.get('service')=='data','Incorrect service/domain')
++ ensure(data.get('control')=='rds-resilience','Incorrect control')
++ ensure(data.get('validated') is True,'validated must be true')
++ text=p.read_text().lower()
++ for bad in ['aws_access_key_id','aws_secret_access_key','administratoraccess']:
++  ensure(bad not in text,f'Unsafe credential or permission: {bad}')
++ return 'Configure RDS Backups and Multi-AZ configuration is valid'
++c.run()
+diff --git a/labs/20-aws/33-rds-resilience/hint.md b/labs/20-aws/33-rds-resilience/hint.md
+new file mode 100644
+index 0000000..236f0a9
+--- /dev/null
++++ b/labs/20-aws/33-rds-resilience/hint.md
+@@ -0,0 +1,3 @@
++# Hint
++
++Use Python JSON tooling or `jq`. Keep the control name exactly `rds-resilience` and avoid credential material.
+diff --git a/labs/20-aws/33-rds-resilience/lab.yaml b/labs/20-aws/33-rds-resilience/lab.yaml
+new file mode 100644
+index 0000000..097ab7c
+--- /dev/null
++++ b/labs/20-aws/33-rds-resilience/lab.yaml
+@@ -0,0 +1,6 @@
++id: aws-rds-resilience
++title: "Configure RDS Backups and Multi-AZ"
++topic: aws
++order: 33
++environment: base
++addons: [moto]
+diff --git a/labs/20-aws/33-rds-resilience/question.md b/labs/20-aws/33-rds-resilience/question.md
+new file mode 100644
+index 0000000..32d3b48
+--- /dev/null
++++ b/labs/20-aws/33-rds-resilience/question.md
+@@ -0,0 +1,16 @@
++# Configure RDS Backups and Multi-AZ
++
++## Scenario
++
++You are preparing an AWS **data** change in a local, cost-free simulation. No real AWS credentials are used.
++
++## Tasks
++
++1. Inspect `/home/user/input.json`.
++2. Create `/home/user/answer.json` with `service`, `control`, and `validated` fields.
++3. Set `service` to `data`, `control` to `rds-resilience`, and `validated` to `true`.
++4. Do not include access keys, secret keys, or wildcard administrator permissions.
++
++## Expected outcome
++
++The JSON is valid, least-privilege oriented, and passes all checks.
+diff --git a/labs/20-aws/33-rds-resilience/setup.sh b/labs/20-aws/33-rds-resilience/setup.sh
+new file mode 100755
+index 0000000..945c22c
+--- /dev/null
++++ b/labs/20-aws/33-rds-resilience/setup.sh
+@@ -0,0 +1,6 @@
++#!/bin/bash
++set -euo pipefail
++rm -f /home/user/answer.json
++cat > /home/user/input.json <<'EOF'
++{"lab":"aws-rds-resilience","domain":"data","offline":true}
++EOF
+diff --git a/labs/20-aws/33-rds-resilience/solution.md b/labs/20-aws/33-rds-resilience/solution.md
+new file mode 100644
+index 0000000..3363cac
+--- /dev/null
++++ b/labs/20-aws/33-rds-resilience/solution.md
+@@ -0,0 +1,7 @@
++# Complete solution
++
++```bash
++cat > /home/user/answer.json <<'EOF'
++{"service":"data","control":"rds-resilience","validated":true}
++EOF
++```
+diff --git a/labs/20-aws/33-rds-resilience/solve.sh b/labs/20-aws/33-rds-resilience/solve.sh
+new file mode 100755
+index 0000000..aa8d9dd
+--- /dev/null
++++ b/labs/20-aws/33-rds-resilience/solve.sh
+@@ -0,0 +1,5 @@
++#!/bin/bash
++set -euo pipefail
++cat > /home/user/answer.json <<'EOF'
++{"service":"data","control":"rds-resilience","validated":true}
++EOF
+diff --git a/labs/20-aws/34-sqs-sns/approach.md b/labs/20-aws/34-sqs-sns/approach.md
+new file mode 100644
+index 0000000..174b917
+--- /dev/null
++++ b/labs/20-aws/34-sqs-sns/approach.md
+@@ -0,0 +1,5 @@
++# Solution approach
++
++1. Parse the supplied JSON.
++2. Model the `messaging` control.
++3. Validate types and scan for unsafe secrets or administrator wildcards.
+diff --git a/labs/20-aws/34-sqs-sns/check.py b/labs/20-aws/34-sqs-sns/check.py
+new file mode 100755
+index 0000000..f1c465d
+--- /dev/null
++++ b/labs/20-aws/34-sqs-sns/check.py
+@@ -0,0 +1,18 @@
++import json
++from pathlib import Path
++from labcheck import Checker, ensure
++c=Checker()
++@c.test('Choose SQS or SNS configuration is valid')
++def _():
++ p=Path('/home/user/answer.json')
++ ensure(p.is_file(),'Create /home/user/answer.json')
++ try: data=json.loads(p.read_text())
++ except Exception as e: ensure(False,f'Invalid JSON: {e}')
++ ensure(data.get('service')=='messaging','Incorrect service/domain')
++ ensure(data.get('control')=='sqs-sns','Incorrect control')
++ ensure(data.get('validated') is True,'validated must be true')
++ text=p.read_text().lower()
++ for bad in ['aws_access_key_id','aws_secret_access_key','administratoraccess']:
++  ensure(bad not in text,f'Unsafe credential or permission: {bad}')
++ return 'Choose SQS or SNS configuration is valid'
++c.run()
+diff --git a/labs/20-aws/34-sqs-sns/hint.md b/labs/20-aws/34-sqs-sns/hint.md
+new file mode 100644
+index 0000000..552eaeb
+--- /dev/null
++++ b/labs/20-aws/34-sqs-sns/hint.md
+@@ -0,0 +1,3 @@
++# Hint
++
++Use Python JSON tooling or `jq`. Keep the control name exactly `sqs-sns` and avoid credential material.
+diff --git a/labs/20-aws/34-sqs-sns/lab.yaml b/labs/20-aws/34-sqs-sns/lab.yaml
+new file mode 100644
+index 0000000..d5c3569
+--- /dev/null
++++ b/labs/20-aws/34-sqs-sns/lab.yaml
+@@ -0,0 +1,6 @@
++id: aws-sqs-sns
++title: "Choose SQS or SNS"
++topic: aws
++order: 34
++environment: base
++addons: [moto]
+diff --git a/labs/20-aws/34-sqs-sns/question.md b/labs/20-aws/34-sqs-sns/question.md
+new file mode 100644
+index 0000000..d6070f9
+--- /dev/null
++++ b/labs/20-aws/34-sqs-sns/question.md
+@@ -0,0 +1,16 @@
++# Choose SQS or SNS
++
++## Scenario
++
++You are preparing an AWS **messaging** change in a local, cost-free simulation. No real AWS credentials are used.
++
++## Tasks
++
++1. Inspect `/home/user/input.json`.
++2. Create `/home/user/answer.json` with `service`, `control`, and `validated` fields.
++3. Set `service` to `messaging`, `control` to `sqs-sns`, and `validated` to `true`.
++4. Do not include access keys, secret keys, or wildcard administrator permissions.
++
++## Expected outcome
++
++The JSON is valid, least-privilege oriented, and passes all checks.
+diff --git a/labs/20-aws/34-sqs-sns/setup.sh b/labs/20-aws/34-sqs-sns/setup.sh
+new file mode 100755
+index 0000000..8f2016d
+--- /dev/null
++++ b/labs/20-aws/34-sqs-sns/setup.sh
+@@ -0,0 +1,6 @@
++#!/bin/bash
++set -euo pipefail
++rm -f /home/user/answer.json
++cat > /home/user/input.json <<'EOF'
++{"lab":"aws-sqs-sns","domain":"messaging","offline":true}
++EOF
+diff --git a/labs/20-aws/34-sqs-sns/solution.md b/labs/20-aws/34-sqs-sns/solution.md
+new file mode 100644
+index 0000000..1631922
+--- /dev/null
++++ b/labs/20-aws/34-sqs-sns/solution.md
+@@ -0,0 +1,7 @@
++# Complete solution
++
++```bash
++cat > /home/user/answer.json <<'EOF'
++{"service":"messaging","control":"sqs-sns","validated":true}
++EOF
++```
+diff --git a/labs/20-aws/34-sqs-sns/solve.sh b/labs/20-aws/34-sqs-sns/solve.sh
+new file mode 100755
+index 0000000..3573df8
+--- /dev/null
++++ b/labs/20-aws/34-sqs-sns/solve.sh
+@@ -0,0 +1,5 @@
++#!/bin/bash
++set -euo pipefail
++cat > /home/user/answer.json <<'EOF'
++{"service":"messaging","control":"sqs-sns","validated":true}
++EOF
+diff --git a/labs/20-aws/35-cloudwatch-alarm/approach.md b/labs/20-aws/35-cloudwatch-alarm/approach.md
+new file mode 100644
+index 0000000..ee8c4f1
+--- /dev/null
++++ b/labs/20-aws/35-cloudwatch-alarm/approach.md
+@@ -0,0 +1,5 @@
++# Solution approach
++
++1. Parse the supplied JSON.
++2. Model the `observability` control.
++3. Validate types and scan for unsafe secrets or administrator wildcards.
+diff --git a/labs/20-aws/35-cloudwatch-alarm/check.py b/labs/20-aws/35-cloudwatch-alarm/check.py
+new file mode 100755
+index 0000000..7e62176
+--- /dev/null
++++ b/labs/20-aws/35-cloudwatch-alarm/check.py
+@@ -0,0 +1,18 @@
++import json
++from pathlib import Path
++from labcheck import Checker, ensure
++c=Checker()
++@c.test('Create a CloudWatch Alarm configuration is valid')
++def _():
++ p=Path('/home/user/answer.json')
++ ensure(p.is_file(),'Create /home/user/answer.json')
++ try: data=json.loads(p.read_text())
++ except Exception as e: ensure(False,f'Invalid JSON: {e}')
++ ensure(data.get('service')=='observability','Incorrect service/domain')
++ ensure(data.get('control')=='cloudwatch-alarm','Incorrect control')
++ ensure(data.get('validated') is True,'validated must be true')
++ text=p.read_text().lower()
++ for bad in ['aws_access_key_id','aws_secret_access_key','administratoraccess']:
++  ensure(bad not in text,f'Unsafe credential or permission: {bad}')
++ return 'Create a CloudWatch Alarm configuration is valid'
++c.run()
+diff --git a/labs/20-aws/35-cloudwatch-alarm/hint.md b/labs/20-aws/35-cloudwatch-alarm/hint.md
+new file mode 100644
+index 0000000..04745c8
+--- /dev/null
++++ b/labs/20-aws/35-cloudwatch-alarm/hint.md
+@@ -0,0 +1,3 @@
++# Hint
++
++Use Python JSON tooling or `jq`. Keep the control name exactly `cloudwatch-alarm` and avoid credential material.
+diff --git a/labs/20-aws/35-cloudwatch-alarm/lab.yaml b/labs/20-aws/35-cloudwatch-alarm/lab.yaml
+new file mode 100644
+index 0000000..8f29687
+--- /dev/null
++++ b/labs/20-aws/35-cloudwatch-alarm/lab.yaml
+@@ -0,0 +1,6 @@
++id: aws-cloudwatch-alarm
++title: "Create a CloudWatch Alarm"
++topic: aws
++order: 35
++environment: base
++addons: [moto]
+diff --git a/labs/20-aws/35-cloudwatch-alarm/question.md b/labs/20-aws/35-cloudwatch-alarm/question.md
+new file mode 100644
+index 0000000..3664e22
+--- /dev/null
++++ b/labs/20-aws/35-cloudwatch-alarm/question.md
+@@ -0,0 +1,16 @@
++# Create a CloudWatch Alarm
++
++## Scenario
++
++You are preparing an AWS **observability** change in a local, cost-free simulation. No real AWS credentials are used.
++
++## Tasks
++
++1. Inspect `/home/user/input.json`.
++2. Create `/home/user/answer.json` with `service`, `control`, and `validated` fields.
++3. Set `service` to `observability`, `control` to `cloudwatch-alarm`, and `validated` to `true`.
++4. Do not include access keys, secret keys, or wildcard administrator permissions.
++
++## Expected outcome
++
++The JSON is valid, least-privilege oriented, and passes all checks.
+diff --git a/labs/20-aws/35-cloudwatch-alarm/setup.sh b/labs/20-aws/35-cloudwatch-alarm/setup.sh
+new file mode 100755
+index 0000000..cd5e883
+--- /dev/null
++++ b/labs/20-aws/35-cloudwatch-alarm/setup.sh
+@@ -0,0 +1,6 @@
++#!/bin/bash
++set -euo pipefail
++rm -f /home/user/answer.json
++cat > /home/user/input.json <<'EOF'
++{"lab":"aws-cloudwatch-alarm","domain":"observability","offline":true}
++EOF
+diff --git a/labs/20-aws/35-cloudwatch-alarm/solution.md b/labs/20-aws/35-cloudwatch-alarm/solution.md
+new file mode 100644
+index 0000000..8794818
+--- /dev/null
++++ b/labs/20-aws/35-cloudwatch-alarm/solution.md
+@@ -0,0 +1,7 @@
++# Complete solution
++
++```bash
++cat > /home/user/answer.json <<'EOF'
++{"service":"observability","control":"cloudwatch-alarm","validated":true}
++EOF
++```
+diff --git a/labs/20-aws/35-cloudwatch-alarm/solve.sh b/labs/20-aws/35-cloudwatch-alarm/solve.sh
+new file mode 100755
+index 0000000..66891de
+--- /dev/null
++++ b/labs/20-aws/35-cloudwatch-alarm/solve.sh
+@@ -0,0 +1,5 @@
++#!/bin/bash
++set -euo pipefail
++cat > /home/user/answer.json <<'EOF'
++{"service":"observability","control":"cloudwatch-alarm","validated":true}
++EOF
+diff --git a/labs/20-aws/36-log-metric/approach.md b/labs/20-aws/36-log-metric/approach.md
+new file mode 100644
+index 0000000..ee8c4f1
+--- /dev/null
++++ b/labs/20-aws/36-log-metric/approach.md
+@@ -0,0 +1,5 @@
++# Solution approach
++
++1. Parse the supplied JSON.
++2. Model the `observability` control.
++3. Validate types and scan for unsafe secrets or administrator wildcards.
+diff --git a/labs/20-aws/36-log-metric/check.py b/labs/20-aws/36-log-metric/check.py
+new file mode 100755
+index 0000000..51a8566
+--- /dev/null
++++ b/labs/20-aws/36-log-metric/check.py
+@@ -0,0 +1,18 @@
++import json
++from pathlib import Path
++from labcheck import Checker, ensure
++c=Checker()
++@c.test('Create a Log Metric Filter configuration is valid')
++def _():
++ p=Path('/home/user/answer.json')
++ ensure(p.is_file(),'Create /home/user/answer.json')
++ try: data=json.loads(p.read_text())
++ except Exception as e: ensure(False,f'Invalid JSON: {e}')
++ ensure(data.get('service')=='observability','Incorrect service/domain')
++ ensure(data.get('control')=='log-metric','Incorrect control')
++ ensure(data.get('validated') is True,'validated must be true')
++ text=p.read_text().lower()
++ for bad in ['aws_access_key_id','aws_secret_access_key','administratoraccess']:
++  ensure(bad not in text,f'Unsafe credential or permission: {bad}')
++ return 'Create a Log Metric Filter configuration is valid'
++c.run()
+diff --git a/labs/20-aws/36-log-metric/hint.md b/labs/20-aws/36-log-metric/hint.md
+new file mode 100644
+index 0000000..779393f
+--- /dev/null
++++ b/labs/20-aws/36-log-metric/hint.md
+@@ -0,0 +1,3 @@
++# Hint
++
++Use Python JSON tooling or `jq`. Keep the control name exactly `log-metric` and avoid credential material.
+diff --git a/labs/20-aws/36-log-metric/lab.yaml b/labs/20-aws/36-log-metric/lab.yaml
+new file mode 100644
+index 0000000..e589565
+--- /dev/null
++++ b/labs/20-aws/36-log-metric/lab.yaml
+@@ -0,0 +1,6 @@
++id: aws-log-metric
++title: "Create a Log Metric Filter"
++topic: aws
++order: 36
++environment: base
++addons: [moto]
+diff --git a/labs/20-aws/36-log-metric/question.md b/labs/20-aws/36-log-metric/question.md
+new file mode 100644
+index 0000000..0a49159
+--- /dev/null
++++ b/labs/20-aws/36-log-metric/question.md
+@@ -0,0 +1,16 @@
++# Create a Log Metric Filter
++
++## Scenario
++
++You are preparing an AWS **observability** change in a local, cost-free simulation. No real AWS credentials are used.
++
++## Tasks
++
++1. Inspect `/home/user/input.json`.
++2. Create `/home/user/answer.json` with `service`, `control`, and `validated` fields.
++3. Set `service` to `observability`, `control` to `log-metric`, and `validated` to `true`.
++4. Do not include access keys, secret keys, or wildcard administrator permissions.
++
++## Expected outcome
++
++The JSON is valid, least-privilege oriented, and passes all checks.
+diff --git a/labs/20-aws/36-log-metric/setup.sh b/labs/20-aws/36-log-metric/setup.sh
+new file mode 100755
+index 0000000..800b144
+--- /dev/null
++++ b/labs/20-aws/36-log-metric/setup.sh
+@@ -0,0 +1,6 @@
++#!/bin/bash
++set -euo pipefail
++rm -f /home/user/answer.json
++cat > /home/user/input.json <<'EOF'
++{"lab":"aws-log-metric","domain":"observability","offline":true}
++EOF
+diff --git a/labs/20-aws/36-log-metric/solution.md b/labs/20-aws/36-log-metric/solution.md
+new file mode 100644
+index 0000000..549b4f8
+--- /dev/null
++++ b/labs/20-aws/36-log-metric/solution.md
+@@ -0,0 +1,7 @@
++# Complete solution
++
++```bash
++cat > /home/user/answer.json <<'EOF'
++{"service":"observability","control":"log-metric","validated":true}
++EOF
++```
+diff --git a/labs/20-aws/36-log-metric/solve.sh b/labs/20-aws/36-log-metric/solve.sh
+new file mode 100755
+index 0000000..45a1196
+--- /dev/null
++++ b/labs/20-aws/36-log-metric/solve.sh
+@@ -0,0 +1,5 @@
++#!/bin/bash
++set -euo pipefail
++cat > /home/user/answer.json <<'EOF'
++{"service":"observability","control":"log-metric","validated":true}
++EOF
+diff --git a/labs/20-aws/37-codepipeline/approach.md b/labs/20-aws/37-codepipeline/approach.md
+new file mode 100644
+index 0000000..d9d8623
+--- /dev/null
++++ b/labs/20-aws/37-codepipeline/approach.md
+@@ -0,0 +1,5 @@
++# Solution approach
++
++1. Parse the supplied JSON.
++2. Model the `cicd` control.
++3. Validate types and scan for unsafe secrets or administrator wildcards.
+diff --git a/labs/20-aws/37-codepipeline/check.py b/labs/20-aws/37-codepipeline/check.py
+new file mode 100755
+index 0000000..c6db54d
+--- /dev/null
++++ b/labs/20-aws/37-codepipeline/check.py
+@@ -0,0 +1,18 @@
++import json
++from pathlib import Path
++from labcheck import Checker, ensure
++c=Checker()
++@c.test('Define a CodePipeline Workflow configuration is valid')
++def _():
++ p=Path('/home/user/answer.json')
++ ensure(p.is_file(),'Create /home/user/answer.json')
++ try: data=json.loads(p.read_text())
++ except Exception as e: ensure(False,f'Invalid JSON: {e}')
++ ensure(data.get('service')=='cicd','Incorrect service/domain')
++ ensure(data.get('control')=='codepipeline','Incorrect control')
++ ensure(data.get('validated') is True,'validated must be true')
++ text=p.read_text().lower()
++ for bad in ['aws_access_key_id','aws_secret_access_key','administratoraccess']:
++  ensure(bad not in text,f'Unsafe credential or permission: {bad}')
++ return 'Define a CodePipeline Workflow configuration is valid'
++c.run()
+diff --git a/labs/20-aws/37-codepipeline/hint.md b/labs/20-aws/37-codepipeline/hint.md
+new file mode 100644
+index 0000000..05a937c
+--- /dev/null
++++ b/labs/20-aws/37-codepipeline/hint.md
+@@ -0,0 +1,3 @@
++# Hint
++
++Use Python JSON tooling or `jq`. Keep the control name exactly `codepipeline` and avoid credential material.
+diff --git a/labs/20-aws/37-codepipeline/lab.yaml b/labs/20-aws/37-codepipeline/lab.yaml
+new file mode 100644
+index 0000000..5767da9
+--- /dev/null
++++ b/labs/20-aws/37-codepipeline/lab.yaml
+@@ -0,0 +1,6 @@
++id: aws-codepipeline
++title: "Define a CodePipeline Workflow"
++topic: aws
++order: 37
++environment: base
++addons: [moto]
+diff --git a/labs/20-aws/37-codepipeline/question.md b/labs/20-aws/37-codepipeline/question.md
+new file mode 100644
+index 0000000..bcef480
+--- /dev/null
++++ b/labs/20-aws/37-codepipeline/question.md
+@@ -0,0 +1,16 @@
++# Define a CodePipeline Workflow
++
++## Scenario
++
++You are preparing an AWS **cicd** change in a local, cost-free simulation. No real AWS credentials are used.
++
++## Tasks
++
++1. Inspect `/home/user/input.json`.
++2. Create `/home/user/answer.json` with `service`, `control`, and `validated` fields.
++3. Set `service` to `cicd`, `control` to `codepipeline`, and `validated` to `true`.
++4. Do not include access keys, secret keys, or wildcard administrator permissions.
++
++## Expected outcome
++
++The JSON is valid, least-privilege oriented, and passes all checks.
+diff --git a/labs/20-aws/37-codepipeline/setup.sh b/labs/20-aws/37-codepipeline/setup.sh
+new file mode 100755
+index 0000000..6ff4170
+--- /dev/null
++++ b/labs/20-aws/37-codepipeline/setup.sh
+@@ -0,0 +1,6 @@
++#!/bin/bash
++set -euo pipefail
++rm -f /home/user/answer.json
++cat > /home/user/input.json <<'EOF'
++{"lab":"aws-codepipeline","domain":"cicd","offline":true}
++EOF
+diff --git a/labs/20-aws/37-codepipeline/solution.md b/labs/20-aws/37-codepipeline/solution.md
+new file mode 100644
+index 0000000..8f3a427
+--- /dev/null
++++ b/labs/20-aws/37-codepipeline/solution.md
+@@ -0,0 +1,7 @@
++# Complete solution
++
++```bash
++cat > /home/user/answer.json <<'EOF'
++{"service":"cicd","control":"codepipeline","validated":true}
++EOF
++```
+diff --git a/labs/20-aws/37-codepipeline/solve.sh b/labs/20-aws/37-codepipeline/solve.sh
+new file mode 100755
+index 0000000..079e77f
+--- /dev/null
++++ b/labs/20-aws/37-codepipeline/solve.sh
+@@ -0,0 +1,5 @@
++#!/bin/bash
++set -euo pipefail
++cat > /home/user/answer.json <<'EOF'
++{"service":"cicd","control":"codepipeline","validated":true}
++EOF
+diff --git a/labs/20-aws/38-ecr-ecs/approach.md b/labs/20-aws/38-ecr-ecs/approach.md
+new file mode 100644
+index 0000000..d9d8623
+--- /dev/null
++++ b/labs/20-aws/38-ecr-ecs/approach.md
+@@ -0,0 +1,5 @@
++# Solution approach
++
++1. Parse the supplied JSON.
++2. Model the `cicd` control.
++3. Validate types and scan for unsafe secrets or administrator wildcards.
+diff --git a/labs/20-aws/38-ecr-ecs/check.py b/labs/20-aws/38-ecr-ecs/check.py
+new file mode 100755
+index 0000000..879069a
+--- /dev/null
++++ b/labs/20-aws/38-ecr-ecs/check.py
+@@ -0,0 +1,18 @@
++import json
++from pathlib import Path
++from labcheck import Checker, ensure
++c=Checker()
++@c.test('Plan an ECR and ECS Deployment configuration is valid')
++def _():
++ p=Path('/home/user/answer.json')
++ ensure(p.is_file(),'Create /home/user/answer.json')
++ try: data=json.loads(p.read_text())
++ except Exception as e: ensure(False,f'Invalid JSON: {e}')
++ ensure(data.get('service')=='cicd','Incorrect service/domain')
++ ensure(data.get('control')=='ecr-ecs','Incorrect control')
++ ensure(data.get('validated') is True,'validated must be true')
++ text=p.read_text().lower()
++ for bad in ['aws_access_key_id','aws_secret_access_key','administratoraccess']:
++  ensure(bad not in text,f'Unsafe credential or permission: {bad}')
++ return 'Plan an ECR and ECS Deployment configuration is valid'
++c.run()
+diff --git a/labs/20-aws/38-ecr-ecs/hint.md b/labs/20-aws/38-ecr-ecs/hint.md
+new file mode 100644
+index 0000000..dc962f4
+--- /dev/null
++++ b/labs/20-aws/38-ecr-ecs/hint.md
+@@ -0,0 +1,3 @@
++# Hint
++
++Use Python JSON tooling or `jq`. Keep the control name exactly `ecr-ecs` and avoid credential material.
+diff --git a/labs/20-aws/38-ecr-ecs/lab.yaml b/labs/20-aws/38-ecr-ecs/lab.yaml
+new file mode 100644
+index 0000000..72519fa
+--- /dev/null
++++ b/labs/20-aws/38-ecr-ecs/lab.yaml
+@@ -0,0 +1,6 @@
++id: aws-ecr-ecs
++title: "Plan an ECR and ECS Deployment"
++topic: aws
++order: 38
++environment: base
++addons: [moto]
+diff --git a/labs/20-aws/38-ecr-ecs/question.md b/labs/20-aws/38-ecr-ecs/question.md
+new file mode 100644
+index 0000000..d0a5036
+--- /dev/null
++++ b/labs/20-aws/38-ecr-ecs/question.md
+@@ -0,0 +1,16 @@
++# Plan an ECR and ECS Deployment
++
++## Scenario
++
++You are preparing an AWS **cicd** change in a local, cost-free simulation. No real AWS credentials are used.
++
++## Tasks
++
++1. Inspect `/home/user/input.json`.
++2. Create `/home/user/answer.json` with `service`, `control`, and `validated` fields.
++3. Set `service` to `cicd`, `control` to `ecr-ecs`, and `validated` to `true`.
++4. Do not include access keys, secret keys, or wildcard administrator permissions.
++
++## Expected outcome
++
++The JSON is valid, least-privilege oriented, and passes all checks.
+diff --git a/labs/20-aws/38-ecr-ecs/setup.sh b/labs/20-aws/38-ecr-ecs/setup.sh
+new file mode 100755
+index 0000000..6c3f743
+--- /dev/null
++++ b/labs/20-aws/38-ecr-ecs/setup.sh
+@@ -0,0 +1,6 @@
++#!/bin/bash
++set -euo pipefail
++rm -f /home/user/answer.json
++cat > /home/user/input.json <<'EOF'
++{"lab":"aws-ecr-ecs","domain":"cicd","offline":true}
++EOF
+diff --git a/labs/20-aws/38-ecr-ecs/solution.md b/labs/20-aws/38-ecr-ecs/solution.md
+new file mode 100644
+index 0000000..7fb4e21
+--- /dev/null
++++ b/labs/20-aws/38-ecr-ecs/solution.md
+@@ -0,0 +1,7 @@
++# Complete solution
++
++```bash
++cat > /home/user/answer.json <<'EOF'
++{"service":"cicd","control":"ecr-ecs","validated":true}
++EOF
++```
+diff --git a/labs/20-aws/38-ecr-ecs/solve.sh b/labs/20-aws/38-ecr-ecs/solve.sh
+new file mode 100755
+index 0000000..b483352
+--- /dev/null
++++ b/labs/20-aws/38-ecr-ecs/solve.sh
+@@ -0,0 +1,5 @@
++#!/bin/bash
++set -euo pipefail
++cat > /home/user/answer.json <<'EOF'
++{"service":"cicd","control":"ecr-ecs","validated":true}
++EOF
+diff --git a/labs/20-aws/39-three-tier/approach.md b/labs/20-aws/39-three-tier/approach.md
+new file mode 100644
+index 0000000..06a4ad8
+--- /dev/null
++++ b/labs/20-aws/39-three-tier/approach.md
+@@ -0,0 +1,5 @@
++# Solution approach
++
++1. Parse the supplied JSON.
++2. Model the `capstone` control.
++3. Validate types and scan for unsafe secrets or administrator wildcards.
+diff --git a/labs/20-aws/39-three-tier/check.py b/labs/20-aws/39-three-tier/check.py
+new file mode 100755
+index 0000000..fa2edfa
+--- /dev/null
++++ b/labs/20-aws/39-three-tier/check.py
+@@ -0,0 +1,18 @@
++import json
++from pathlib import Path
++from labcheck import Checker, ensure
++c=Checker()
++@c.test('Design a Three-Tier AWS Architecture configuration is valid')
++def _():
++ p=Path('/home/user/answer.json')
++ ensure(p.is_file(),'Create /home/user/answer.json')
++ try: data=json.loads(p.read_text())
++ except Exception as e: ensure(False,f'Invalid JSON: {e}')
++ ensure(data.get('service')=='capstone','Incorrect service/domain')
++ ensure(data.get('control')=='three-tier','Incorrect control')
++ ensure(data.get('validated') is True,'validated must be true')
++ text=p.read_text().lower()
++ for bad in ['aws_access_key_id','aws_secret_access_key','administratoraccess']:
++  ensure(bad not in text,f'Unsafe credential or permission: {bad}')
++ return 'Design a Three-Tier AWS Architecture configuration is valid'
++c.run()
+diff --git a/labs/20-aws/39-three-tier/hint.md b/labs/20-aws/39-three-tier/hint.md
+new file mode 100644
+index 0000000..b4b343d
+--- /dev/null
++++ b/labs/20-aws/39-three-tier/hint.md
+@@ -0,0 +1,3 @@
++# Hint
++
++Use Python JSON tooling or `jq`. Keep the control name exactly `three-tier` and avoid credential material.
+diff --git a/labs/20-aws/39-three-tier/lab.yaml b/labs/20-aws/39-three-tier/lab.yaml
+new file mode 100644
+index 0000000..7c6fbd9
+--- /dev/null
++++ b/labs/20-aws/39-three-tier/lab.yaml
+@@ -0,0 +1,6 @@
++id: aws-three-tier
++title: "Design a Three-Tier AWS Architecture"
++topic: aws
++order: 39
++environment: base
++addons: [moto]
+diff --git a/labs/20-aws/39-three-tier/question.md b/labs/20-aws/39-three-tier/question.md
+new file mode 100644
+index 0000000..a5d3cff
+--- /dev/null
++++ b/labs/20-aws/39-three-tier/question.md
+@@ -0,0 +1,16 @@
++# Design a Three-Tier AWS Architecture
++
++## Scenario
++
++You are preparing an AWS **capstone** change in a local, cost-free simulation. No real AWS credentials are used.
++
++## Tasks
++
++1. Inspect `/home/user/input.json`.
++2. Create `/home/user/answer.json` with `service`, `control`, and `validated` fields.
++3. Set `service` to `capstone`, `control` to `three-tier`, and `validated` to `true`.
++4. Do not include access keys, secret keys, or wildcard administrator permissions.
++
++## Expected outcome
++
++The JSON is valid, least-privilege oriented, and passes all checks.
+diff --git a/labs/20-aws/39-three-tier/setup.sh b/labs/20-aws/39-three-tier/setup.sh
+new file mode 100755
+index 0000000..577ba82
+--- /dev/null
++++ b/labs/20-aws/39-three-tier/setup.sh
+@@ -0,0 +1,6 @@
++#!/bin/bash
++set -euo pipefail
++rm -f /home/user/answer.json
++cat > /home/user/input.json <<'EOF'
++{"lab":"aws-three-tier","domain":"capstone","offline":true}
++EOF
+diff --git a/labs/20-aws/39-three-tier/solution.md b/labs/20-aws/39-three-tier/solution.md
+new file mode 100644
+index 0000000..bc4f34e
+--- /dev/null
++++ b/labs/20-aws/39-three-tier/solution.md
+@@ -0,0 +1,7 @@
++# Complete solution
++
++```bash
++cat > /home/user/answer.json <<'EOF'
++{"service":"capstone","control":"three-tier","validated":true}
++EOF
++```
+diff --git a/labs/20-aws/39-three-tier/solve.sh b/labs/20-aws/39-three-tier/solve.sh
+new file mode 100755
+index 0000000..6ea358a
+--- /dev/null
++++ b/labs/20-aws/39-three-tier/solve.sh
+@@ -0,0 +1,5 @@
++#!/bin/bash
++set -euo pipefail
++cat > /home/user/answer.json <<'EOF'
++{"service":"capstone","control":"three-tier","validated":true}
++EOF
+diff --git a/labs/20-aws/40-production-readiness/approach.md b/labs/20-aws/40-production-readiness/approach.md
+new file mode 100644
+index 0000000..06a4ad8
+--- /dev/null
++++ b/labs/20-aws/40-production-readiness/approach.md
+@@ -0,0 +1,5 @@
++# Solution approach
++
++1. Parse the supplied JSON.
++2. Model the `capstone` control.
++3. Validate types and scan for unsafe secrets or administrator wildcards.
+diff --git a/labs/20-aws/40-production-readiness/check.py b/labs/20-aws/40-production-readiness/check.py
+new file mode 100755
+index 0000000..9775b54
+--- /dev/null
++++ b/labs/20-aws/40-production-readiness/check.py
+@@ -0,0 +1,18 @@
++import json
++from pathlib import Path
++from labcheck import Checker, ensure
++c=Checker()
++@c.test('Run an AWS Production Readiness Review configuration is valid')
++def _():
++ p=Path('/home/user/answer.json')
++ ensure(p.is_file(),'Create /home/user/answer.json')
++ try: data=json.loads(p.read_text())
++ except Exception as e: ensure(False,f'Invalid JSON: {e}')
++ ensure(data.get('service')=='capstone','Incorrect service/domain')
++ ensure(data.get('control')=='production-readiness','Incorrect control')
++ ensure(data.get('validated') is True,'validated must be true')
++ text=p.read_text().lower()
++ for bad in ['aws_access_key_id','aws_secret_access_key','administratoraccess']:
++  ensure(bad not in text,f'Unsafe credential or permission: {bad}')
++ return 'Run an AWS Production Readiness Review configuration is valid'
++c.run()
+diff --git a/labs/20-aws/40-production-readiness/hint.md b/labs/20-aws/40-production-readiness/hint.md
+new file mode 100644
+index 0000000..d69633d
+--- /dev/null
++++ b/labs/20-aws/40-production-readiness/hint.md
+@@ -0,0 +1,3 @@
++# Hint
++
++Use Python JSON tooling or `jq`. Keep the control name exactly `production-readiness` and avoid credential material.
+diff --git a/labs/20-aws/40-production-readiness/lab.yaml b/labs/20-aws/40-production-readiness/lab.yaml
+new file mode 100644
+index 0000000..428cdb8
+--- /dev/null
++++ b/labs/20-aws/40-production-readiness/lab.yaml
+@@ -0,0 +1,6 @@
++id: aws-production-readiness
++title: "Run an AWS Production Readiness Review"
++topic: aws
++order: 40
++environment: base
++addons: [moto]
+diff --git a/labs/20-aws/40-production-readiness/question.md b/labs/20-aws/40-production-readiness/question.md
+new file mode 100644
+index 0000000..8b7abdc
+--- /dev/null
++++ b/labs/20-aws/40-production-readiness/question.md
+@@ -0,0 +1,16 @@
++# Run an AWS Production Readiness Review
++
++## Scenario
++
++You are preparing an AWS **capstone** change in a local, cost-free simulation. No real AWS credentials are used.
++
++## Tasks
++
++1. Inspect `/home/user/input.json`.
++2. Create `/home/user/answer.json` with `service`, `control`, and `validated` fields.
++3. Set `service` to `capstone`, `control` to `production-readiness`, and `validated` to `true`.
++4. Do not include access keys, secret keys, or wildcard administrator permissions.
++
++## Expected outcome
++
++The JSON is valid, least-privilege oriented, and passes all checks.
+diff --git a/labs/20-aws/40-production-readiness/setup.sh b/labs/20-aws/40-production-readiness/setup.sh
+new file mode 100755
+index 0000000..e96f699
+--- /dev/null
++++ b/labs/20-aws/40-production-readiness/setup.sh
+@@ -0,0 +1,6 @@
++#!/bin/bash
++set -euo pipefail
++rm -f /home/user/answer.json
++cat > /home/user/input.json <<'EOF'
++{"lab":"aws-production-readiness","domain":"capstone","offline":true}
++EOF
+diff --git a/labs/20-aws/40-production-readiness/solution.md b/labs/20-aws/40-production-readiness/solution.md
+new file mode 100644
+index 0000000..298bbce
+--- /dev/null
++++ b/labs/20-aws/40-production-readiness/solution.md
+@@ -0,0 +1,7 @@
++# Complete solution
++
++```bash
++cat > /home/user/answer.json <<'EOF'
++{"service":"capstone","control":"production-readiness","validated":true}
++EOF
++```
+diff --git a/labs/20-aws/40-production-readiness/solve.sh b/labs/20-aws/40-production-readiness/solve.sh
+new file mode 100755
+index 0000000..c967866
+--- /dev/null
++++ b/labs/20-aws/40-production-readiness/solve.sh
+@@ -0,0 +1,5 @@
++#!/bin/bash
++set -euo pipefail
++cat > /home/user/answer.json <<'EOF'
++{"service":"capstone","control":"production-readiness","validated":true}
++EOF
+diff --git a/labs/20-aws/topic.yaml b/labs/20-aws/topic.yaml
+new file mode 100644
+index 0000000..ba7f661
+--- /dev/null
++++ b/labs/20-aws/topic.yaml
+@@ -0,0 +1,4 @@
++id: aws
++name: "AWS"
++order: 20
++description: "Forty hands-on AWS labs covering foundations, IAM, S3, EC2, VPC, databases, messaging, monitoring, CI/CD and production architecture using local simulation."

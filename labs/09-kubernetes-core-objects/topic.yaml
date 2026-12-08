@@ -1,4 +1,4 @@
 id: kubernetes-core-objects
 name: "Kubernetes Core Objects"
-order: 9
+order: 10
 description: "Pods, Deployments, scaling, rolling updates and rollbacks."

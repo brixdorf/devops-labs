@@ -1,0 +1,6 @@
+id: aws-security-group
+title: "Configure a Security Group"
+topic: aws
+order: 21
+environment: base
+addons: [moto]

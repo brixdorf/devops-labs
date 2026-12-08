@@ -1,0 +1,6 @@
+id: aws-route-tables
+title: "Configure Route Tables"
+topic: aws
+order: 27
+environment: base
+addons: [moto]

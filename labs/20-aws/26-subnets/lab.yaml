@@ -1,0 +1,6 @@
+id: aws-subnets
+title: "Create Public and Private Subnets"
+topic: aws
+order: 26
+environment: base
+addons: [moto]

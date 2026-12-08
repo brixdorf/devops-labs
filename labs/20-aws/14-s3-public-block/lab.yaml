@@ -1,0 +1,6 @@
+id: aws-s3-public-block
+title: "Block Public S3 Access"
+topic: aws
+order: 14
+environment: base
+addons: [moto]

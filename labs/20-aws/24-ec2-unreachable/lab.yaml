@@ -1,0 +1,6 @@
+id: aws-ec2-unreachable
+title: "Diagnose an Unreachable EC2 Service"
+topic: aws
+order: 24
+environment: base
+addons: [moto]

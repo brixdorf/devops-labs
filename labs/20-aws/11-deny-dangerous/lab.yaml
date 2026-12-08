@@ -1,0 +1,6 @@
+id: aws-deny-dangerous
+title: "Deny Dangerous IAM Actions"
+topic: aws
+order: 11
+environment: base
+addons: [moto]

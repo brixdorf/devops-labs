@@ -1,0 +1,6 @@
+id: aws-access-denied
+title: "Diagnose AccessDenied"
+topic: aws
+order: 12
+environment: base
+addons: [moto]

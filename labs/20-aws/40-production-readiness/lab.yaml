@@ -1,0 +1,6 @@
+id: aws-production-readiness
+title: "Run an AWS Production Readiness Review"
+topic: aws
+order: 40
+environment: base
+addons: [moto]

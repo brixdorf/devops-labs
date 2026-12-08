@@ -1,0 +1,6 @@
+id: aws-rds-design
+title: "Design an RDS Deployment"
+topic: aws
+order: 32
+environment: base
+addons: [moto]

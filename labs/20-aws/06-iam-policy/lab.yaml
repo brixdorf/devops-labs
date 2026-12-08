@@ -1,0 +1,6 @@
+id: aws-iam-policy
+title: "Create an IAM Policy"
+topic: aws
+order: 6
+environment: base
+addons: [moto]

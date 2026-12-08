@@ -1,0 +1,6 @@
+id: aws-trust-policy
+title: "Create a Role Trust Policy"
+topic: aws
+order: 9
+environment: base
+addons: [moto]

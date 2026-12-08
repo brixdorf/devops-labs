@@ -1,0 +1,6 @@
+id: aws-log-metric
+title: "Create a Log Metric Filter"
+topic: aws
+order: 36
+environment: base
+addons: [moto]

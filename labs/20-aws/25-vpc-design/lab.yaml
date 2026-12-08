@@ -1,0 +1,6 @@
+id: aws-vpc-design
+title: "Design a VPC"
+topic: aws
+order: 25
+environment: base
+addons: [moto]

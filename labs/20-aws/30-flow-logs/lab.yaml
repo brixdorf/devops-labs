@@ -1,0 +1,6 @@
+id: aws-flow-logs
+title: "Analyze VPC Flow Logs"
+topic: aws
+order: 30
+environment: base
+addons: [moto]

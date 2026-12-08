@@ -1,0 +1,6 @@
+id: aws-sqs-sns
+title: "Choose SQS or SNS"
+topic: aws
+order: 34
+environment: base
+addons: [moto]

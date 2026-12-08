@@ -1,4 +1,4 @@
 id: helm
 name: "Helm"
-order: 14
+order: 15
 description: "Writing charts, configurable values, upgrades and rollbacks."
