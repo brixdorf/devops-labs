@@ -1,0 +1,6 @@
+id: linux-sudo-access
+title: "Configure Sudo Access"
+topic: linux
+order: 63
+environment: base
+addons: []

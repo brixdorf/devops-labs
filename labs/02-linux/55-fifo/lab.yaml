@@ -1,0 +1,6 @@
+id: linux-fifo
+title: "Create a Named Pipe"
+topic: linux
+order: 55
+environment: base
+addons: []

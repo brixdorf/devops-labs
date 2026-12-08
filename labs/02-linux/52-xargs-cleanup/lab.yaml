@@ -1,0 +1,6 @@
+id: linux-xargs-cleanup
+title: "Delete Listed Temporary Files"
+topic: linux
+order: 52
+environment: base
+addons: []

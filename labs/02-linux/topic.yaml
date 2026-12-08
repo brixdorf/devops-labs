@@ -1,4 +1,4 @@
 id: linux
 name: "Linux"
 order: 2
-description: "Navigating the file system, files and directories, users, groups, permissions and services."
+description: "Seventy-eight hands-on labs covering files, text, permissions, processes, archives, administration, systemd, storage and networking."

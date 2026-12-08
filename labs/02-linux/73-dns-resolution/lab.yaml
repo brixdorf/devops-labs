@@ -1,0 +1,6 @@
+id: linux-dns-resolution
+title: "Test DNS Resolution"
+topic: linux
+order: 73
+environment: base
+addons: []

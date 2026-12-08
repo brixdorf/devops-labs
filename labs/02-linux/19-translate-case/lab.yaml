@@ -1,0 +1,6 @@
+id: linux-translate-case
+title: "Normalize Environment Names"
+topic: linux
+order: 19
+environment: base
+addons: []

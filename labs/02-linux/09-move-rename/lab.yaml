@@ -1,0 +1,6 @@
+id: linux-move-rename
+title: "Move and Rename an Artifact"
+topic: linux
+order: 9
+environment: base
+addons: []

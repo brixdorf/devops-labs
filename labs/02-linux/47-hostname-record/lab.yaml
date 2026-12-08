@@ -1,0 +1,6 @@
+id: linux-hostname-record
+title: "Record the Hostname"
+topic: linux
+order: 47
+environment: base
+addons: []

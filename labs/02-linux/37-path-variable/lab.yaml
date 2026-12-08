@@ -1,0 +1,6 @@
+id: linux-path-variable
+title: "Extend PATH Safely"
+topic: linux
+order: 37
+environment: base
+addons: []

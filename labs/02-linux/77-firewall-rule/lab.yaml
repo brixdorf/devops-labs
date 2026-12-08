@@ -1,0 +1,6 @@
+id: linux-firewall-rule
+title: "Configure a Local Firewall Rule"
+topic: linux
+order: 77
+environment: base
+addons: []

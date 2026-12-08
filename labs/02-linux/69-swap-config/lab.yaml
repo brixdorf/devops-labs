@@ -1,0 +1,6 @@
+id: linux-swap-config
+title: "Configure Persistent Swap"
+topic: linux
+order: 69
+environment: base
+addons: []

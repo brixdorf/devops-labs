@@ -1,0 +1,6 @@
+id: linux-cleanup-old-files
+title: "Delete Old Cache Files"
+topic: linux
+order: 60
+environment: base
+addons: []

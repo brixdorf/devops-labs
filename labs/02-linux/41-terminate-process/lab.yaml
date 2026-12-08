@@ -1,0 +1,6 @@
+id: linux-terminate-process
+title: "Terminate a Stale Process"
+topic: linux
+order: 41
+environment: base
+addons: []

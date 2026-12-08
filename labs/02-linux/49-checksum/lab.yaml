@@ -1,0 +1,6 @@
+id: linux-checksum
+title: "Create and Verify a Checksum"
+topic: linux
+order: 49
+environment: base
+addons: []

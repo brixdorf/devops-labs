@@ -1,0 +1,6 @@
+id: linux-environment-variable
+title: "Persist an Environment Variable"
+topic: linux
+order: 36
+environment: base
+addons: []

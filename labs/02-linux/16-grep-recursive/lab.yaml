@@ -1,0 +1,6 @@
+id: linux-grep-recursive
+title: "Search Configurations Recursively"
+topic: linux
+order: 16
+environment: base
+addons: []

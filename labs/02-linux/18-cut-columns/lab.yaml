@@ -1,0 +1,6 @@
+id: linux-cut-columns
+title: "Extract User Names"
+topic: linux
+order: 18
+environment: base
+addons: []

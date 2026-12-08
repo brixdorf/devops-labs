@@ -1,0 +1,6 @@
+id: linux-hosts-entry
+title: "Add a Hosts Entry"
+topic: linux
+order: 59
+environment: base
+addons: []

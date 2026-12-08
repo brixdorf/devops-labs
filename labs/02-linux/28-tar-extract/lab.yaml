@@ -1,0 +1,6 @@
+id: linux-tar-extract
+title: "Extract an Archive"
+topic: linux
+order: 28
+environment: base
+addons: []

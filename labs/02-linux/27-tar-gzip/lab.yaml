@@ -1,0 +1,6 @@
+id: linux-tar-gzip
+title: "Create a Compressed Archive"
+topic: linux
+order: 27
+environment: base
+addons: []

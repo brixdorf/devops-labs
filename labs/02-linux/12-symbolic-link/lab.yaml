@@ -1,0 +1,6 @@
+id: linux-symbolic-link
+title: "Create a Symbolic Link"
+topic: linux
+order: 12
+environment: base
+addons: []

@@ -1,0 +1,6 @@
+id: linux-ssh-permissions
+title: "Secure SSH Files"
+topic: linux
+order: 58
+environment: base
+addons: []
