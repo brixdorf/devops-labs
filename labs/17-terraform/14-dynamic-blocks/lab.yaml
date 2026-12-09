@@ -1,0 +1,6 @@
+id: terraform-dynamic-blocks
+title: "Generate Dynamic Blocks"
+topic: terraform
+order: 14
+environment: terraform
+addons: []

@@ -1,0 +1,6 @@
+id: terraform-for-each-resources
+title: "Create Resources with For Each"
+topic: terraform
+order: 16
+environment: terraform
+addons: []

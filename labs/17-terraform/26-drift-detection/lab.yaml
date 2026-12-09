@@ -1,0 +1,6 @@
+id: terraform-drift-detection
+title: "Detect Configuration Drift"
+topic: terraform
+order: 26
+environment: terraform
+addons: []

@@ -1,0 +1,6 @@
+id: terraform-local-module
+title: "Create a Local Module"
+topic: terraform
+order: 28
+environment: terraform
+addons: []

@@ -1,0 +1,6 @@
+id: terraform-collections
+title: "Work with Lists Sets and Maps"
+topic: terraform
+order: 10
+environment: terraform
+addons: []

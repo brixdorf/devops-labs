@@ -1,0 +1,6 @@
+id: terraform-locals-naming
+title: "Build Names with Locals"
+topic: terraform
+order: 7
+environment: terraform
+addons: []

@@ -1,0 +1,6 @@
+id: terraform-typed-variables
+title: "Use Typed Input Variables"
+topic: terraform
+order: 5
+environment: terraform
+addons: []

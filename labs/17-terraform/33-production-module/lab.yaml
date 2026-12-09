@@ -1,0 +1,6 @@
+id: terraform-production-module
+title: "Design a Reusable Module"
+topic: terraform
+order: 33
+environment: terraform
+addons: []

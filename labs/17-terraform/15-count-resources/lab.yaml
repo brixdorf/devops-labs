@@ -1,0 +1,6 @@
+id: terraform-count-resources
+title: "Create Resources with Count"
+topic: terraform
+order: 15
+environment: terraform
+addons: []

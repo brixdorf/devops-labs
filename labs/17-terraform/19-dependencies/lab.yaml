@@ -1,0 +1,6 @@
+id: terraform-dependencies
+title: "Model Resource Dependencies"
+topic: terraform
+order: 19
+environment: terraform
+addons: []

@@ -1,0 +1,6 @@
+id: terraform-format-validate
+title: "Format and Validate Configuration"
+topic: terraform
+order: 4
+environment: terraform
+addons: []

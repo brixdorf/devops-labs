@@ -1,0 +1,6 @@
+id: terraform-environment-layout
+title: "Separate Environment Directories"
+topic: terraform
+order: 36
+environment: terraform
+addons: []

@@ -1,0 +1,6 @@
+id: terraform-conditionals
+title: "Use Conditional Expressions"
+topic: terraform
+order: 9
+environment: terraform
+addons: []
