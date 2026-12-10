@@ -1,0 +1,6 @@
+id: git-init-main
+title: "Init Main"
+topic: git
+order: 6
+environment: base
+addons: []

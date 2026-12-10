@@ -1,0 +1,6 @@
+id: linux-find-exec-permissions
+title: "Fix Shell Script Modes"
+topic: linux
+order: 53
+environment: base
+addons: []

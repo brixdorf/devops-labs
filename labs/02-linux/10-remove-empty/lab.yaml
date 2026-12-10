@@ -1,0 +1,6 @@
+id: linux-remove-empty
+title: "Remove Empty Staging Directories"
+topic: linux
+order: 10
+environment: base
+addons: []

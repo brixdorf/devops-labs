@@ -1,0 +1,6 @@
+id: git-two-file-conflict
+title: "Two File Conflict"
+topic: git
+order: 47
+environment: base
+addons: []

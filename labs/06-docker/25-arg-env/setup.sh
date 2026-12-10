@@ -1,0 +1,7 @@
+#!/bin/bash
+set -euo pipefail
+docker rm -f dlab-arg-env >/dev/null 2>&1 || true
+docker network rm dlab-arg-env >/dev/null 2>&1 || true
+docker volume rm dlab-arg-env >/dev/null 2>&1 || true
+rm -rf /home/user/work && mkdir -p /home/user/work
+printf '%s\n' 'arg-env' > /home/user/work/task.txt

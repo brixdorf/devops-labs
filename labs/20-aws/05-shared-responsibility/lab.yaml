@@ -1,0 +1,6 @@
+id: aws-shared-responsibility
+title: "Apply the Shared Responsibility Model"
+topic: aws
+order: 5
+environment: base
+addons: [moto]

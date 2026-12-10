@@ -1,0 +1,6 @@
+id: linux-os-release
+title: "Extract OS Identity"
+topic: linux
+order: 46
+environment: base
+addons: []

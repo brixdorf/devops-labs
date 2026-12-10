@@ -1,0 +1,6 @@
+id: linux-hard-link
+title: "Create a Hard Link"
+topic: linux
+order: 11
+environment: base
+addons: []

@@ -1,0 +1,6 @@
+id: aws-ecr-ecs
+title: "Plan an ECR and ECS Deployment"
+topic: aws
+order: 38
+environment: base
+addons: [moto]

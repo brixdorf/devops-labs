@@ -1,0 +1,6 @@
+id: linux-gzip-file
+title: "Compress a Report"
+topic: linux
+order: 29
+environment: base
+addons: []

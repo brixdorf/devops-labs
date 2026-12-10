@@ -1,0 +1,6 @@
+id: git-reset-hard-safe
+title: "Reset Hard Safe"
+topic: git
+order: 33
+environment: base
+addons: []

@@ -1,4 +1,4 @@
 id: shell-scripting
 name: "Shell Scripting"
 order: 3
-description: "Writing bash scripts with arguments, checks, functions and loops."
+description: "Thirty hands-on Bash labs covering arguments, validation, loops, functions, strict mode, cleanup, signals and DevOps automation scenarios."

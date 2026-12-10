@@ -1,0 +1,6 @@
+id: linux-wc-report
+title: "Create a Line Count Report"
+topic: linux
+order: 21
+environment: base
+addons: []

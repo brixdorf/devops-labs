@@ -1,0 +1,6 @@
+id: docker-networking-volumes-named-volume
+title: "Create a Named Volume"
+topic: docker-networking-volumes
+order: 19
+environment: docker
+addons: []

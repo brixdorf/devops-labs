@@ -1,0 +1,6 @@
+id: git-local-identity
+title: "Local Identity"
+topic: git
+order: 10
+environment: base
+addons: []

@@ -1,0 +1,6 @@
+id: linux-tee-config
+title: "Write and Display a Setting"
+topic: linux
+order: 24
+environment: base
+addons: []

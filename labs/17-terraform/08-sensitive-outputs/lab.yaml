@@ -1,0 +1,6 @@
+id: terraform-sensitive-outputs
+title: "Protect Sensitive Outputs"
+topic: terraform
+order: 8
+environment: terraform
+addons: []

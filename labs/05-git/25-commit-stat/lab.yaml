@@ -1,0 +1,6 @@
+id: git-commit-stat
+title: "Commit Stat"
+topic: git
+order: 25
+environment: base
+addons: []

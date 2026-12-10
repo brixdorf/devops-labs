@@ -1,0 +1,6 @@
+id: aws-cli-profile
+title: "Configure an AWS CLI Profile"
+topic: aws
+order: 2
+environment: base
+addons: [moto]

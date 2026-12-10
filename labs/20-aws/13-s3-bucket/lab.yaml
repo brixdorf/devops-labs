@@ -1,0 +1,6 @@
+id: aws-s3-bucket
+title: "Create an S3 Bucket Definition"
+topic: aws
+order: 13
+environment: base
+addons: [moto]

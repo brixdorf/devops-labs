@@ -1,0 +1,6 @@
+id: shell-positional-arguments
+title: "Process Positional Arguments"
+topic: shell-scripting
+order: 7
+environment: base
+addons: []

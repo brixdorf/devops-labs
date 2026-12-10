@@ -1,0 +1,6 @@
+id: aws-tagging-standard
+title: "Define a Tagging Standard"
+topic: aws
+order: 4
+environment: base
+addons: [moto]

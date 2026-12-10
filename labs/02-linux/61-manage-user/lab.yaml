@@ -1,0 +1,6 @@
+id: linux-manage-user
+title: "Create and Manage a User"
+topic: linux
+order: 61
+environment: base
+addons: []

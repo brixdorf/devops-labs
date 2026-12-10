@@ -1,0 +1,6 @@
+id: networking-routing-table
+title: "Inspect the Routing Table"
+topic: networking
+order: 7
+environment: base
+addons: []

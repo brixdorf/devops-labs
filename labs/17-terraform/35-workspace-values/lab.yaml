@@ -1,0 +1,6 @@
+id: terraform-workspace-values
+title: "Configure Workspace Values"
+topic: terraform
+order: 35
+environment: terraform
+addons: []

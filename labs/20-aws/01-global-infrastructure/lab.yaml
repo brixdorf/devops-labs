@@ -1,0 +1,6 @@
+id: aws-global-infrastructure
+title: "AWS Global Infrastructure"
+topic: aws
+order: 1
+environment: base
+addons: [moto]

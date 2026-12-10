@@ -1,0 +1,6 @@
+id: devops-cicd-quality-gates
+title: "Design CI/CD Quality Gates"
+topic: devops-foundations
+order: 6
+environment: base
+addons: []

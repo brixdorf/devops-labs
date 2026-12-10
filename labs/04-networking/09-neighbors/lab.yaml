@@ -1,0 +1,6 @@
+id: networking-neighbors
+title: "Analyze a Neighbor Table"
+topic: networking
+order: 9
+environment: base
+addons: []

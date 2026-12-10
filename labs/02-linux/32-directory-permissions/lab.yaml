@@ -1,0 +1,6 @@
+id: linux-directory-permissions
+title: "Create a Shared Directory Mode"
+topic: linux
+order: 32
+environment: base
+addons: []

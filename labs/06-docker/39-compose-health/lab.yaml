@@ -1,0 +1,6 @@
+id: docker-compose-health
+title: "Use Healthy Dependencies"
+topic: docker
+order: 39
+environment: docker
+addons: []

@@ -1,0 +1,6 @@
+id: shell-strict-mode
+title: "Use Bash Strict Mode"
+topic: shell-scripting
+order: 24
+environment: base
+addons: []

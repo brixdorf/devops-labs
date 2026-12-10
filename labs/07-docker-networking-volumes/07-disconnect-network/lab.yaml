@@ -1,0 +1,6 @@
+id: docker-networking-volumes-disconnect-network
+title: "Disconnect a Container"
+topic: docker-networking-volumes
+order: 7
+environment: docker
+addons: []

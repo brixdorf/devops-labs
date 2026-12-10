@@ -1,0 +1,6 @@
+id: git-ignore-negation
+title: "Ignore Negation"
+topic: git
+order: 12
+environment: base
+addons: []

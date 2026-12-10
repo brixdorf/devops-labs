@@ -1,0 +1,6 @@
+id: linux-head-tail
+title: "Extract a Log Window"
+topic: linux
+order: 20
+environment: base
+addons: []

@@ -1,4 +1,4 @@
 id: storage-autoscaling-probes
 name: "Storage, Autoscaling and Probes"
-order: 12
+order: 13
 description: "Persistent volumes, health probes and the Horizontal Pod Autoscaler."

@@ -1,0 +1,6 @@
+id: git-remove-restore
+title: "Remove Restore"
+topic: git
+order: 9
+environment: base
+addons: []

@@ -1,0 +1,6 @@
+id: linux-sed-replace
+title: "Update a Configuration Value"
+topic: linux
+order: 22
+environment: base
+addons: []

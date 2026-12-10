@@ -1,0 +1,6 @@
+id: linux-tar-create
+title: "Create a Tar Archive"
+topic: linux
+order: 26
+environment: base
+addons: []

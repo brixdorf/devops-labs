@@ -1,0 +1,6 @@
+id: docker-copy-add
+title: "Compare COPY and ADD"
+topic: docker
+order: 23
+environment: docker
+addons: []

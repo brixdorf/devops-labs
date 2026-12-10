@@ -1,0 +1,6 @@
+id: docker-pull-inspect
+title: "Pull and Inspect an Image"
+topic: docker
+order: 15
+environment: docker
+addons: []

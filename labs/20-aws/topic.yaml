@@ -1,0 +1,4 @@
+id: aws
+name: "AWS"
+order: 7
+description: "Forty hands-on AWS labs covering foundations, IAM, S3, EC2, VPC, databases, messaging, monitoring, CI/CD and production architecture using local simulation."

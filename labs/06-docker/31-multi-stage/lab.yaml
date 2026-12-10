@@ -1,0 +1,6 @@
+id: docker-multi-stage
+title: "Use Multi-Stage Builds"
+topic: docker
+order: 31
+environment: docker
+addons: []

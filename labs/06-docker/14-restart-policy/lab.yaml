@@ -1,0 +1,6 @@
+id: docker-restart-policy
+title: "Configure Restart Policies"
+topic: docker
+order: 14
+environment: docker
+addons: []

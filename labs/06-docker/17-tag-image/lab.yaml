@@ -1,0 +1,6 @@
+id: docker-tag-image
+title: "Tag an Image"
+topic: docker
+order: 17
+environment: docker
+addons: []

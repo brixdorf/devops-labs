@@ -1,0 +1,6 @@
+id: aws-permission-boundary
+title: "Create a Permissions Boundary"
+topic: aws
+order: 10
+environment: base
+addons: [moto]

@@ -1,0 +1,6 @@
+id: aws-ec2-user-data
+title: "Create EC2 User Data"
+topic: aws
+order: 20
+environment: base
+addons: [moto]

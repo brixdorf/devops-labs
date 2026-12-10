@@ -1,0 +1,6 @@
+id: terraform-for-expressions
+title: "Transform Data with For Expressions"
+topic: terraform
+order: 12
+environment: terraform
+addons: []

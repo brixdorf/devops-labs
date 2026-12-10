@@ -1,0 +1,6 @@
+id: aws-igw-nat
+title: "Compare Internet and NAT Gateways"
+topic: aws
+order: 28
+environment: base
+addons: [moto]

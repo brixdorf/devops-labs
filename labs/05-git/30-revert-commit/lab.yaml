@@ -1,0 +1,6 @@
+id: git-revert-commit
+title: "Revert Commit"
+topic: git
+order: 30
+environment: base
+addons: []

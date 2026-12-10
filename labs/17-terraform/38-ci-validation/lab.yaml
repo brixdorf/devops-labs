@@ -1,0 +1,6 @@
+id: terraform-ci-validation
+title: "Build a Terraform CI Gate"
+topic: terraform
+order: 38
+environment: terraform
+addons: []

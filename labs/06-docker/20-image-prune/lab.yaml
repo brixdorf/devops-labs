@@ -1,0 +1,6 @@
+id: docker-image-prune
+title: "Remove Unused Images"
+topic: docker
+order: 20
+environment: docker
+addons: []

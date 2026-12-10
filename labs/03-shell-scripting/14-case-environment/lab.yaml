@@ -1,0 +1,6 @@
+id: shell-case-environment
+title: "Select an Environment with Case"
+topic: shell-scripting
+order: 14
+environment: base
+addons: []

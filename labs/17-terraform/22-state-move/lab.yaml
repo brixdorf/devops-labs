@@ -1,0 +1,6 @@
+id: terraform-state-move
+title: "Move a Resource in State"
+topic: terraform
+order: 22
+environment: terraform
+addons: []

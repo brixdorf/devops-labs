@@ -1,0 +1,6 @@
+id: shell-read-lines
+title: "Read a File Line by Line"
+topic: shell-scripting
+order: 18
+environment: base
+addons: []

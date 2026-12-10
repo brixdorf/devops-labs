@@ -1,0 +1,6 @@
+id: aws-s3-permission
+title: "Diagnose S3 Permissions"
+topic: aws
+order: 18
+environment: base
+addons: [moto]

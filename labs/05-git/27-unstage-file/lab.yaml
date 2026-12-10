@@ -1,0 +1,6 @@
+id: git-unstage-file
+title: "Unstage File"
+topic: git
+order: 27
+environment: base
+addons: []

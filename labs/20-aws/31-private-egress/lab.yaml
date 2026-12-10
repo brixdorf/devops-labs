@@ -1,0 +1,6 @@
+id: aws-private-egress
+title: "Troubleshoot Private Subnet Egress"
+topic: aws
+order: 31
+environment: base
+addons: [moto]

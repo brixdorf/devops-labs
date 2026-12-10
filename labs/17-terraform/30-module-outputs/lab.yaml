@@ -1,0 +1,6 @@
+id: terraform-module-outputs
+title: "Consume Module Outputs"
+topic: terraform
+order: 30
+environment: terraform
+addons: []

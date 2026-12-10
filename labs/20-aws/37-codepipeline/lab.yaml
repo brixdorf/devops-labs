@@ -1,0 +1,6 @@
+id: aws-codepipeline
+title: "Define a CodePipeline Workflow"
+topic: aws
+order: 37
+environment: base
+addons: [moto]

@@ -1,0 +1,6 @@
+id: aws-rds-resilience
+title: "Configure RDS Backups and Multi-AZ"
+topic: aws
+order: 33
+environment: base
+addons: [moto]

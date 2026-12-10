@@ -1,0 +1,6 @@
+id: git-amend-message
+title: "Amend Message"
+topic: git
+order: 28
+environment: base
+addons: []

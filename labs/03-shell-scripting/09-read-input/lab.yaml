@@ -1,0 +1,6 @@
+id: shell-read-input
+title: "Validate Interactive Input"
+topic: shell-scripting
+order: 9
+environment: base
+addons: []

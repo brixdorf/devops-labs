@@ -1,0 +1,6 @@
+id: git-choose-ours
+title: "Choose Ours"
+topic: git
+order: 49
+environment: base
+addons: []

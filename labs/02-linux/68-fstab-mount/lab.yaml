@@ -1,0 +1,6 @@
+id: linux-fstab-mount
+title: "Configure a Persistent Mount"
+topic: linux
+order: 68
+environment: base
+addons: []

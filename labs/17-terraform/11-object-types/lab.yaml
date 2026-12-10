@@ -1,0 +1,6 @@
+id: terraform-object-types
+title: "Use Object and Tuple Types"
+topic: terraform
+order: 11
+environment: terraform
+addons: []

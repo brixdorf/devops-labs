@@ -1,0 +1,6 @@
+id: git-three-way-merge
+title: "Three Way Merge"
+topic: git
+order: 40
+environment: base
+addons: []

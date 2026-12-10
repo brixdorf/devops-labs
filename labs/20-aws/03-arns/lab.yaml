@@ -1,0 +1,6 @@
+id: aws-arns
+title: "Understand AWS ARNs"
+topic: aws
+order: 3
+environment: base
+addons: [moto]

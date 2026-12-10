@@ -1,0 +1,6 @@
+id: linux-network-interfaces
+title: "Inspect Network Interfaces"
+topic: linux
+order: 71
+environment: base
+addons: []

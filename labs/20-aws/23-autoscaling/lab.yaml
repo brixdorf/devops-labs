@@ -1,0 +1,6 @@
+id: aws-autoscaling
+title: "Configure Auto Scaling"
+topic: aws
+order: 23
+environment: base
+addons: [moto]

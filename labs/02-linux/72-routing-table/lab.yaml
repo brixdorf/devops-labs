@@ -1,0 +1,6 @@
+id: linux-routing-table
+title: "Inspect Routing"
+topic: linux
+order: 72
+environment: base
+addons: []

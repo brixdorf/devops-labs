@@ -1,0 +1,6 @@
+id: docker-lifecycle
+title: "Manage Container Lifecycle"
+topic: docker
+order: 9
+environment: docker
+addons: []

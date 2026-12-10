@@ -1,0 +1,6 @@
+id: terraform-lifecycle-rules
+title: "Apply Lifecycle Rules"
+topic: terraform
+order: 20
+environment: terraform
+addons: []

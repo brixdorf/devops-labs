@@ -1,0 +1,6 @@
+id: docker-networking-volumes-bind-config
+title: "Bind-Mount Configuration"
+topic: docker-networking-volumes
+order: 23
+environment: docker
+addons: []

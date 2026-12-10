@@ -1,0 +1,6 @@
+id: linux-chmod-numeric
+title: "Secure a Secret File"
+topic: linux
+order: 31
+environment: base
+addons: []

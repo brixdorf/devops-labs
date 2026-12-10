@@ -1,0 +1,6 @@
+id: docker-remove-container
+title: "Remove Containers Safely"
+topic: docker
+order: 12
+environment: docker
+addons: []

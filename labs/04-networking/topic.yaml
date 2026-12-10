@@ -1,4 +1,4 @@
 id: networking
 name: "Networking"
 order: 4
-description: "Inspecting interfaces and routes, troubleshooting services, DNS and HTTP."
+description: "Thirty hands-on labs covering interfaces, subnetting, routing, DNS, TCP, HTTP, firewalls, traffic analysis and end-to-end troubleshooting."

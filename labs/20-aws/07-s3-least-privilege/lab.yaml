@@ -1,0 +1,6 @@
+id: aws-s3-least-privilege
+title: "Create a Least-Privilege S3 Policy"
+topic: aws
+order: 7
+environment: base
+addons: [moto]

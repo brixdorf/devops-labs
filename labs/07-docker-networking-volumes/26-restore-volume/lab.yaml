@@ -1,0 +1,6 @@
+id: docker-networking-volumes-restore-volume
+title: "Restore a Volume"
+topic: docker-networking-volumes
+order: 26
+environment: docker
+addons: []

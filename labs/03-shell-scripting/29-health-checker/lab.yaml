@@ -1,0 +1,6 @@
+id: shell-health-checker
+title: "Check Multiple Service Endpoints"
+topic: shell-scripting
+order: 29
+environment: base
+addons: []

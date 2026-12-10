@@ -1,0 +1,6 @@
+id: linux-chmod-symbolic
+title: "Set Script Permissions"
+topic: linux
+order: 30
+environment: base
+addons: []

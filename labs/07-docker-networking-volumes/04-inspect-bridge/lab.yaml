@@ -1,0 +1,6 @@
+id: docker-networking-volumes-inspect-bridge
+title: "Inspect the Default Bridge"
+topic: docker-networking-volumes
+order: 4
+environment: docker
+addons: []

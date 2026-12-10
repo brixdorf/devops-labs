@@ -1,0 +1,6 @@
+id: networking-interfaces
+title: "Inspect Network Interfaces"
+topic: networking
+order: 4
+environment: base
+addons: []

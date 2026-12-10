@@ -1,0 +1,6 @@
+id: aws-s3-versioning
+title: "Enable S3 Versioning"
+topic: aws
+order: 15
+environment: base
+addons: [moto]

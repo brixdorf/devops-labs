@@ -1,0 +1,6 @@
+id: aws-load-balancer
+title: "Plan an Application Load Balancer"
+topic: aws
+order: 22
+environment: base
+addons: [moto]

@@ -1,0 +1,6 @@
+id: networking-firewall-block
+title: "Diagnose a Firewall Block"
+topic: networking
+order: 28
+environment: base
+addons: []

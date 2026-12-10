@@ -1,0 +1,6 @@
+id: docker-tags-digests
+title: "Work with Tags and Digests"
+topic: docker
+order: 16
+environment: docker
+addons: []

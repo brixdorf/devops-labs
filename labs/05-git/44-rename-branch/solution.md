@@ -1,0 +1,10 @@
+# Complete solution
+
+```bash
+cd /home/user/git-lab
+git add task.txt
+git commit -qm "feat: complete rename-branch"
+printf '%s\n' "branching" "rename-branch" > competency.txt
+git add competency.txt
+git commit -qm "docs: record competency"
+```

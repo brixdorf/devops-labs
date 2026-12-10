@@ -1,0 +1,6 @@
+id: aws-ec2-instance
+title: "Choose an EC2 Instance"
+topic: aws
+order: 19
+environment: base
+addons: [moto]

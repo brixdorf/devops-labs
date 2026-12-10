@@ -1,0 +1,6 @@
+id: shell-retry-loop
+title: "Implement a Bounded Retry Loop"
+topic: shell-scripting
+order: 17
+environment: base
+addons: []

@@ -1,0 +1,6 @@
+id: git-short-hash
+title: "Short Hash"
+topic: git
+order: 24
+environment: base
+addons: []

@@ -1,0 +1,6 @@
+id: linux-umask
+title: "Apply a Secure Umask"
+topic: linux
+order: 33
+environment: base
+addons: []

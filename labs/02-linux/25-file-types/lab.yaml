@@ -1,0 +1,6 @@
+id: linux-file-types
+title: "Identify File Types"
+topic: linux
+order: 25
+environment: base
+addons: []

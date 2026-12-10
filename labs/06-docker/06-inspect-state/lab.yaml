@@ -1,0 +1,6 @@
+id: docker-inspect-state
+title: "Inspect Container State"
+topic: docker
+order: 6
+environment: docker
+addons: []

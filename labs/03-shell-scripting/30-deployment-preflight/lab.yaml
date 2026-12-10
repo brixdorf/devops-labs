@@ -1,0 +1,6 @@
+id: shell-deployment-preflight
+title: "Run a Deployment Preflight"
+topic: shell-scripting
+order: 30
+environment: base
+addons: []

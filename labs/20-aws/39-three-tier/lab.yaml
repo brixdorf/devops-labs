@@ -1,0 +1,6 @@
+id: aws-three-tier
+title: "Design a Three-Tier AWS Architecture"
+topic: aws
+order: 39
+environment: base
+addons: [moto]
